@@ -4,182 +4,156 @@ target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:
 target triple = "x86_64-unknown-linux-gnu"
 
 %"core::sync::atomic::AtomicUsize" = type { i64 }
-%"core::fmt::Arguments<'_>" = type { { ptr, i64 }, { ptr, i64 }, { ptr, i64 } }
-%"core::fmt::rt::v1::Argument" = type { %"core::fmt::rt::v1::FormatSpec", i64 }
-%"core::fmt::rt::v1::FormatSpec" = type { { i64, i64 }, { i64, i64 }, i32, i32, i8, [7 x i8] }
-%"std::sync::mutex::Mutex<src::driver::HouseT>" = type { %"std::sys::unix::locks::futex_mutex::Mutex", %"std::sync::poison::Flag", [3 x i8], %"core::cell::UnsafeCell<src::driver::HouseT>" }
-%"std::sys::unix::locks::futex_mutex::Mutex" = type { %"core::sync::atomic::AtomicU32" }
-%"core::sync::atomic::AtomicU32" = type { i32 }
-%"std::sync::poison::Flag" = type { %"core::sync::atomic::AtomicBool" }
-%"core::sync::atomic::AtomicBool" = type { i8 }
-%"core::cell::UnsafeCell<src::driver::HouseT>" = type { %"src::driver::HouseT" }
-%"src::driver::HouseT" = type { i32, i32, double }
-%"core::fmt::builders::DebugStruct<'_, '_>" = type { ptr, i8, i8, [6 x i8] }
 
-@_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E = external local_unnamed_addr global %"core::sync::atomic::AtomicUsize"
-@alloc_513570631223a12912d85da2bec3b15a = private unnamed_addr constant <{}> zeroinitializer, align 8
-@alloc_00ae4b301f7fab8ac9617c03fcbd7274 = private unnamed_addr constant <{ [43 x i8] }> <{ [43 x i8] c"called `Result::unwrap()` on an `Err` value" }>, align 1
-@vtable.0 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E", [16 x i8] c"\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN76_$LT$std..sync..poison..PoisonError$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17hcd9b7264d41c7796E" }>, align 8
-@alloc_8e2410b80645266732854088d21653bc = private unnamed_addr constant <{ [11 x i8] }> <{ [11 x i8] c"PoisonError" }>, align 1
-@_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E = internal global <{ [5 x i8], [3 x i8], [16 x i8] }> <{ [5 x i8] zeroinitializer, [3 x i8] undef, [16 x i8] c"\02\00\00\00\05\00\00\00\00\00\00\00\00\00\04@" }>, align 8
-@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant <{ [13 x i8] }> <{ [13 x i8] c"src/driver.rs" }>, align 1
-@alloc_4f099bed015f57a3c80e46cad05f1585 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00#\00\00\00&\00\00\00" }>, align 8
-@alloc_48170db0f258fda9efd118ce476dbf19 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00'\00\00\00\22\00\00\00" }>, align 8
-@alloc_6cd42ea5103a3fc63b8edab95bb315a5 = private unnamed_addr constant <{ [14 x i8] }> <{ [14 x i8] c"The house has " }>, align 1
-@alloc_383d5a05d82133a478bdabae62c15519 = private unnamed_addr constant <{ [9 x i8] }> <{ [9 x i8] c" floors, " }>, align 1
-@alloc_1adcba0f8c111e6973c7476521a376b0 = private unnamed_addr constant <{ [15 x i8] }> <{ [15 x i8] c" bedrooms, and " }>, align 1
-@alloc_24b5ae97c4482b83b7d9b78bc9056b48 = private unnamed_addr constant <{ [11 x i8] }> <{ [11 x i8] c" bathrooms\0A" }>, align 1
-@alloc_1819828f617093f2e72a86ee9316c0e5 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @alloc_6cd42ea5103a3fc63b8edab95bb315a5, [8 x i8] c"\0E\00\00\00\00\00\00\00", ptr @alloc_383d5a05d82133a478bdabae62c15519, [8 x i8] c"\09\00\00\00\00\00\00\00", ptr @alloc_1adcba0f8c111e6973c7476521a376b0, [8 x i8] c"\0F\00\00\00\00\00\00\00", ptr @alloc_24b5ae97c4482b83b7d9b78bc9056b48, [8 x i8] c"\0B\00\00\00\00\00\00\00" }>, align 8
-@alloc_2bb3bcd38441dd2633f1be70ace11208 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\002\00\00\00*\00\00\00" }>, align 8
-@alloc_e3dea6d15e2f251089f00f316c684864 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\007\00\00\00*\00\00\00" }>, align 8
-@alloc_8196f04dc760f93a54fbcca2dd569a0d = private unnamed_addr constant <{ [18 x i8] }> <{ [18 x i8] c"An error occurred\0A" }>, align 1
-@alloc_65fa4baacd446f3f846f1616e704d2d7 = private unnamed_addr constant <{ ptr, [8 x i8] }> <{ ptr @alloc_8196f04dc760f93a54fbcca2dd569a0d, [8 x i8] c"\12\00\00\00\00\00\00\00" }>, align 8
-@alloc_d8b5b68ca8256b886219382d7c005d81 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00r\00\00\00\08\00\00\00" }>, align 8
+@_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E = external local_unnamed_addr global %"core::sync::atomic::AtomicUsize"
+@vtable.0 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E", [16 x i8] c"\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN76_$LT$std..sync..poison..PoisonError$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h526d2dcbc6bb64c4E" }>, align 8
+@alloc_00ae4b301f7fab8ac9617c03fcbd7274 = private unnamed_addr constant [43 x i8] c"called `Result::unwrap()` on an `Err` value", align 1
+@alloc_8e2410b80645266732854088d21653bc = private unnamed_addr constant [11 x i8] c"PoisonError", align 1
+@_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E = internal global <{ [5 x i8], [3 x i8], [16 x i8] }> <{ [5 x i8] zeroinitializer, [3 x i8] undef, [16 x i8] c"\02\00\00\00\05\00\00\00\00\00\00\00\00\00\04@" }>, align 8
+@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant [13 x i8] c"src/driver.rs", align 1
+@alloc_19752339618614f7d8256b5d646657ad = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00#\00\00\00&\00\00\00" }>, align 8
+@alloc_5d29e49d41ce9e7cd53b1d97e23a1947 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00'\00\00\00\22\00\00\00" }>, align 8
+@alloc_6cd42ea5103a3fc63b8edab95bb315a5 = private unnamed_addr constant [14 x i8] c"The house has ", align 1
+@alloc_383d5a05d82133a478bdabae62c15519 = private unnamed_addr constant [9 x i8] c" floors, ", align 1
+@alloc_1adcba0f8c111e6973c7476521a376b0 = private unnamed_addr constant [15 x i8] c" bedrooms, and ", align 1
+@alloc_24b5ae97c4482b83b7d9b78bc9056b48 = private unnamed_addr constant [11 x i8] c" bathrooms\0A", align 1
+@alloc_e36fe44e641e63016fa8ec1bd5a9f829 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @alloc_6cd42ea5103a3fc63b8edab95bb315a5, [8 x i8] c"\0E\00\00\00\00\00\00\00", ptr @alloc_383d5a05d82133a478bdabae62c15519, [8 x i8] c"\09\00\00\00\00\00\00\00", ptr @alloc_1adcba0f8c111e6973c7476521a376b0, [8 x i8] c"\0F\00\00\00\00\00\00\00", ptr @alloc_24b5ae97c4482b83b7d9b78bc9056b48, [8 x i8] c"\0B\00\00\00\00\00\00\00" }>, align 8
+@alloc_b65707a22f0d29ac2537082f1ec3de4e = private unnamed_addr constant [144 x i8] c"\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00 \00\00\E0\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\00\00\00\00\00\00 \00\00\E0\00\00\00\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00 \00\00\F0\00\00\00\00", align 8
+@alloc_2ca8d18219fe10da82c2319c79e30c9e = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\002\00\00\00*\00\00\00" }>, align 8
+@alloc_f428d88eaec7a4631ecb0cabacb11c89 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\007\00\00\00*\00\00\00" }>, align 8
+@alloc_8196f04dc760f93a54fbcca2dd569a0d = private unnamed_addr constant [18 x i8] c"An error occurred\0A", align 1
+@alloc_9c5708e28fca81b01feedb9ce02b71e3 = private unnamed_addr constant <{ ptr, [8 x i8] }> <{ ptr @alloc_8196f04dc760f93a54fbcca2dd569a0d, [8 x i8] c"\12\00\00\00\00\00\00\00" }>, align 8
 
-; Function Attrs: nonlazybind uwtable
-define void @driver(ptr noundef %in_0) unnamed_addr #0 {
+; Function Attrs: nounwind nonlazybind uwtable
+define void @driver(ptr noundef readonly %in_0) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
-  %_13.i = alloca %"core::fmt::Arguments<'_>", align 8
+  %_13.i = alloca [48 x i8], align 8
   %0 = icmp eq ptr %in_0, null
   br i1 %0, label %bb8.i, label %bb3.i
 
 bb3.i:                                            ; preds = %start
-  %len = tail call noundef i64 @_ZN4core3ffi5c_str4CStr8from_ptr9strlen_rt17h463292534e232c62E(ptr noundef nonnull %in_0)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !2)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !5)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !8)
-  %_536.not.i.i.i = icmp eq i64 %len, 0
-  br i1 %_536.not.i.i.i, label %bb8.i, label %bb5.i.i.i
+  %_6 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %in_0) #11
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3)
+  %_425.not.i.i.i = icmp eq i64 %_6, 0
+  br i1 %_425.not.i.i.i, label %bb8.i, label %bb3.i.i.i
 
-bb5.i.i.i:                                        ; preds = %bb43.i.i.i, %bb3.i
-  %_538.i.i.i = phi i1 [ %_5.i.i.i, %bb43.i.i.i ], [ true, %bb3.i ]
-  %idx.037.i.i.i = phi i64 [ %2, %bb43.i.i.i ], [ 0, %bb3.i ]
-  %self1.i.i.i = getelementptr inbounds [0 x i8], ptr %in_0, i64 0, i64 %idx.037.i.i.i
-  %1 = load i8, ptr %self1.i.i.i, align 1, !alias.scope !11, !noalias !12, !noundef !15
-  switch i8 %1, label %bb8.critedge.i.i.i [
-    i8 9, label %bb43.i.i.i
-    i8 10, label %bb43.i.i.i
-    i8 12, label %bb43.i.i.i
-    i8 13, label %bb43.i.i.i
-    i8 32, label %bb43.i.i.i
+bb3.i.i.i:                                        ; preds = %bb35.i.i.i, %bb3.i
+  %idx.sroa.0.026.i.i.i = phi i64 [ %3, %bb35.i.i.i ], [ 0, %bb3.i ]
+  %1 = getelementptr inbounds nuw i8, ptr %in_0, i64 %idx.sroa.0.026.i.i.i
+  %2 = load i8, ptr %1, align 1, !alias.scope !6, !noalias !11, !noundef !14
+  switch i8 %2, label %bb15.i.i.i [
+    i8 9, label %bb35.i.i.i
+    i8 10, label %bb35.i.i.i
+    i8 12, label %bb35.i.i.i
+    i8 13, label %bb35.i.i.i
+    i8 32, label %bb35.i.i.i
+    i8 43, label %bb9.i.i.i
+    i8 45, label %bb12.i.i.i
   ]
 
-bb43.i.i.i:                                       ; preds = %bb5.i.i.i, %bb5.i.i.i, %bb5.i.i.i, %bb5.i.i.i, %bb5.i.i.i
-  %2 = add nuw i64 %idx.037.i.i.i, 1
-  %_5.i.i.i = icmp ult i64 %2, %len
-  %exitcond.not.i.i.i = icmp eq i64 %2, %len
-  br i1 %exitcond.not.i.i.i, label %bb8.i, label %bb5.i.i.i
+bb35.i.i.i:                                       ; preds = %bb3.i.i.i, %bb3.i.i.i, %bb3.i.i.i, %bb3.i.i.i, %bb3.i.i.i
+  %3 = add nuw i64 %idx.sroa.0.026.i.i.i, 1
+  %exitcond.not.i.i.i = icmp eq i64 %3, %_6
+  br i1 %exitcond.not.i.i.i, label %bb8.i, label %bb3.i.i.i
 
-bb8.critedge.i.i.i:                               ; preds = %bb5.i.i.i
-  %_13.i.i.i = icmp eq i64 %idx.037.i.i.i, %len
-  br i1 %_13.i.i.i, label %bb8.i, label %bb10.i.i.i
+bb9.i.i.i:                                        ; preds = %bb3.i.i.i
+  %4 = add nuw i64 %idx.sroa.0.026.i.i.i, 1
+  br label %bb15.i.i.i
 
-bb10.i.i.i:                                       ; preds = %bb8.critedge.i.i.i
-  br i1 %_538.i.i.i, label %bb11.i.i.i, label %panic2.i.i.i, !prof !16
+bb15.i.i.i:                                       ; preds = %bb12.i.i.i, %bb9.i.i.i, %bb3.i.i.i
+  %sign.sroa.0.0.i.i.i = phi i64 [ 1, %bb9.i.i.i ], [ -1, %bb12.i.i.i ], [ 1, %bb3.i.i.i ]
+  %idx.sroa.0.1.i.i.i = phi i64 [ %4, %bb9.i.i.i ], [ %5, %bb12.i.i.i ], [ %idx.sroa.0.026.i.i.i, %bb3.i.i.i ]
+  %_2027.i.i.i = icmp ult i64 %idx.sroa.0.1.i.i.i, %_6
+  br i1 %_2027.i.i.i, label %bb18.i.i.i, label %bb8.i
 
-bb11.i.i.i:                                       ; preds = %bb10.i.i.i
-  switch i8 %1, label %bb17.i.i.i [
-    i8 43, label %bb12.i.i.i
-    i8 45, label %bb15.i.i.i
-  ]
+bb12.i.i.i:                                       ; preds = %bb3.i.i.i
+  %5 = add nuw i64 %idx.sroa.0.026.i.i.i, 1
+  br label %bb15.i.i.i
 
-panic2.i.i.i:                                     ; preds = %bb10.i.i.i
-  tail call void @_ZN4core9panicking18panic_bounds_check17h8fef77d0859e3526E(i64 noundef %idx.037.i.i.i, i64 noundef %len, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_d8b5b68ca8256b886219382d7c005d81) #9, !noalias !17
+bb24.i.i.i:                                       ; preds = %bb43.i.i.i, %bb18.i.i.i
+  %acc.sroa.0.0.lcssa.i.i.i = phi i64 [ %_51.0.i.i.i, %bb43.i.i.i ], [ %acc.sroa.0.028.i.i.i, %bb18.i.i.i ]
+  %idx.sroa.0.2.lcssa.i.i.i = phi i64 [ %_6, %bb43.i.i.i ], [ %idx.sroa.0.229.i.i.i, %bb18.i.i.i ]
+  %_34.i.i.i = icmp eq i64 %idx.sroa.0.2.lcssa.i.i.i, %idx.sroa.0.1.i.i.i
+  br i1 %_34.i.i.i, label %bb8.i, label %bb26.i.i.i
+
+bb18.i.i.i:                                       ; preds = %bb43.i.i.i, %bb15.i.i.i
+  %idx.sroa.0.229.i.i.i = phi i64 [ %13, %bb43.i.i.i ], [ %idx.sroa.0.1.i.i.i, %bb15.i.i.i ]
+  %acc.sroa.0.028.i.i.i = phi i64 [ %_51.0.i.i.i, %bb43.i.i.i ], [ 0, %bb15.i.i.i ]
+  %6 = getelementptr inbounds nuw i8, ptr %in_0, i64 %idx.sroa.0.229.i.i.i
+  %7 = load i8, ptr %6, align 1, !alias.scope !6, !noalias !11, !noundef !14
+  %8 = add i8 %7, -48
+  %or.cond19.i.i.i = icmp ult i8 %8, 10
+  br i1 %or.cond19.i.i.i, label %bb20.i.i.i, label %bb24.i.i.i
+
+bb26.i.i.i:                                       ; preds = %bb24.i.i.i
+  %9 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %acc.sroa.0.0.lcssa.i.i.i, i64 %sign.sroa.0.0.i.i.i)
+  %_55.0.i.i.i = extractvalue { i64, i1 } %9, 0
+  %_55.1.i.i.i = extractvalue { i64, i1 } %9, 1
+  %10 = add i64 %_55.0.i.i.i, -2147483648
+  %or.cond.i.i.i = icmp ult i64 %10, -4294967296
+  %or.cond21.not.i.i.i = or i1 %_55.1.i.i.i, %or.cond.i.i.i
+  br i1 %or.cond21.not.i.i.i, label %bb8.i, label %bb5.i, !prof !15
+
+bb20.i.i.i:                                       ; preds = %bb18.i.i.i
+  %11 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %acc.sroa.0.028.i.i.i, i64 10)
+  %_46.1.i.i.i = extractvalue { i64, i1 } %11, 1
+  br i1 %_46.1.i.i.i, label %bb8.i, label %bb40.i.i.i, !prof !16
+
+bb40.i.i.i:                                       ; preds = %bb20.i.i.i
+  %_46.0.i.i.i = extractvalue { i64, i1 } %11, 0
+  %digit.i.i.i = zext nneg i8 %8 to i64
+  %12 = tail call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %_46.0.i.i.i, i64 %digit.i.i.i)
+  %_51.1.i.i.i = extractvalue { i64, i1 } %12, 1
+  br i1 %_51.1.i.i.i, label %bb8.i, label %bb43.i.i.i, !prof !16
+
+bb43.i.i.i:                                       ; preds = %bb40.i.i.i
+  %_51.0.i.i.i = extractvalue { i64, i1 } %12, 0
+  %13 = add i64 %idx.sroa.0.229.i.i.i, 1
+  %exitcond35.not.i.i.i = icmp eq i64 %13, %_6
+  br i1 %exitcond35.not.i.i.i, label %bb24.i.i.i, label %bb18.i.i.i
+
+bb8.i:                                            ; preds = %bb40.i.i.i, %bb20.i.i.i, %bb26.i.i.i, %bb24.i.i.i, %bb15.i.i.i, %bb35.i.i.i, %bb3.i, %start
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_13.i), !noalias !3
+  store ptr @alloc_9c5708e28fca81b01feedb9ce02b71e3, ptr %_13.i, align 8, !noalias !3
+  %14 = getelementptr inbounds nuw i8, ptr %_13.i, i64 8
+  store i64 1, ptr %14, align 8, !noalias !3
+  %15 = getelementptr inbounds nuw i8, ptr %_13.i, i64 32
+  store ptr null, ptr %15, align 8, !noalias !3
+  %16 = getelementptr inbounds nuw i8, ptr %_13.i, i64 16
+  store ptr inttoptr (i64 8 to ptr), ptr %16, align 8, !noalias !3
+  %17 = getelementptr inbounds nuw i8, ptr %_13.i, i64 24
+  store i64 0, ptr %17, align 8, !noalias !3
+  invoke void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_13.i)
+          to label %.noexc unwind label %terminate
+
+.noexc:                                           ; preds = %bb8.i
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_13.i), !noalias !3
+  br label %bb4
+
+bb5.i:                                            ; preds = %bb26.i.i.i
+  %18 = trunc nsw i64 %_55.0.i.i.i to i32
+  tail call fastcc void @_ZN6driver3src6driver3run17h930b874690d1cd85E(i32 noundef %18) #11
+  tail call fastcc void @_ZN6driver3src6driver3run17h930b874690d1cd85E(i32 noundef %18) #11
+  br label %bb4
+
+terminate:                                        ; preds = %bb8.i
+  %19 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  tail call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #12
   unreachable
 
-bb12.i.i.i:                                       ; preds = %bb11.i.i.i
-  %3 = add nuw i64 %idx.037.i.i.i, 1
-  br label %bb17.i.i.i
-
-bb15.i.i.i:                                       ; preds = %bb11.i.i.i
-  %4 = add nuw i64 %idx.037.i.i.i, 1
-  br label %bb17.i.i.i
-
-bb17.i.i.i:                                       ; preds = %bb15.i.i.i, %bb12.i.i.i, %bb11.i.i.i
-  %sign.0.i.i.i = phi i64 [ 1, %bb12.i.i.i ], [ -1, %bb15.i.i.i ], [ 1, %bb11.i.i.i ]
-  %idx.1.i.i.i = phi i64 [ %3, %bb12.i.i.i ], [ %4, %bb15.i.i.i ], [ %idx.037.i.i.i, %bb11.i.i.i ]
-  %_2839.i.i.i = icmp ult i64 %idx.1.i.i.i, %len
-  br i1 %_2839.i.i.i, label %bb22.i.i.i, label %bb8.i
-
-bb22.i.i.i:                                       ; preds = %bb26.i.i.i, %bb17.i.i.i
-  %idx.241.i.i.i = phi i64 [ %10, %bb26.i.i.i ], [ %idx.1.i.i.i, %bb17.i.i.i ]
-  %acc.040.i.i.i = phi i64 [ %_11.0.i.i.i.i, %bb26.i.i.i ], [ 0, %bb17.i.i.i ]
-  %self5.i.i.i = getelementptr inbounds [0 x i8], ptr %in_0, i64 0, i64 %idx.241.i.i.i
-  %5 = load i8, ptr %self5.i.i.i, align 1, !alias.scope !11, !noalias !12, !noundef !15
-  %6 = add i8 %5, -48
-  %or.cond.i.i.i = icmp ult i8 %6, 10
-  br i1 %or.cond.i.i.i, label %bb25.i.i.i, label %bb28.critedge.i.i.i
-
-bb28.critedge.i.i.i.split.loop.exit25:            ; preds = %bb26.i.i.i
-  %_11.0.i.i.i.i.le = extractvalue { i64, i1 } %9, 0
-  br label %bb28.critedge.i.i.i
-
-bb28.critedge.i.i.i:                              ; preds = %bb28.critedge.i.i.i.split.loop.exit25, %bb22.i.i.i
-  %acc.0.lcssa.i.i.i = phi i64 [ %_11.0.i.i.i.i.le, %bb28.critedge.i.i.i.split.loop.exit25 ], [ %acc.040.i.i.i, %bb22.i.i.i ]
-  %idx.2.lcssa.i.i.i = phi i64 [ %len, %bb28.critedge.i.i.i.split.loop.exit25 ], [ %idx.241.i.i.i, %bb22.i.i.i ]
-  %_49.i.i.i = icmp eq i64 %idx.2.lcssa.i.i.i, %idx.1.i.i.i
-  br i1 %_49.i.i.i, label %bb8.i, label %bb30.i.i.i
-
-bb25.i.i.i:                                       ; preds = %bb22.i.i.i
-  %7 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %acc.040.i.i.i, i64 10)
-  %_70.1.i.i.i = extractvalue { i64, i1 } %7, 1
-  br i1 %_70.1.i.i.i, label %bb8.i, label %bb55.i.i.i
-
-bb55.i.i.i:                                       ; preds = %bb25.i.i.i
-  %_70.0.i.i.i = extractvalue { i64, i1 } %7, 0
-  %8 = zext i8 %6 to i64
-  %9 = tail call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %_70.0.i.i.i, i64 %8)
-  %_11.1.i.i.i.i = extractvalue { i64, i1 } %9, 1
-  br i1 %_11.1.i.i.i.i, label %bb8.i, label %bb26.i.i.i
-
-bb26.i.i.i:                                       ; preds = %bb55.i.i.i
-  %_11.0.i.i.i.i = extractvalue { i64, i1 } %9, 0
-  %10 = add i64 %idx.241.i.i.i, 1
-  %exitcond54.not.i.i.i = icmp eq i64 %10, %len
-  br i1 %exitcond54.not.i.i.i, label %bb28.critedge.i.i.i.split.loop.exit25, label %bb22.i.i.i
-
-bb30.i.i.i:                                       ; preds = %bb28.critedge.i.i.i
-  %11 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %acc.0.lcssa.i.i.i, i64 %sign.0.i.i.i)
-  %_80.0.i.i.i = extractvalue { i64, i1 } %11, 0
-  %_80.1.i.i.i = extractvalue { i64, i1 } %11, 1
-  %12 = add i64 %_80.0.i.i.i, -2147483648
-  %_56.0.i.i.i = icmp ult i64 %12, -4294967296
-  %or.cond30.not.i.i.i = or i1 %_80.1.i.i.i, %_56.0.i.i.i
-  br i1 %or.cond30.not.i.i.i, label %bb8.i, label %bb5.i
-
-bb8.i:                                            ; preds = %bb30.i.i.i, %bb55.i.i.i, %bb25.i.i.i, %bb28.critedge.i.i.i, %bb17.i.i.i, %bb8.critedge.i.i.i, %bb43.i.i.i, %bb3.i, %start
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_13.i), !noalias !2
-  %13 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 1
-  store ptr @alloc_65fa4baacd446f3f846f1616e704d2d7, ptr %13, align 8, !alias.scope !18, !noalias !2
-  %14 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 1, i32 1
-  store i64 1, ptr %14, align 8, !alias.scope !18, !noalias !2
-  store ptr null, ptr %_13.i, align 8, !alias.scope !18, !noalias !2
-  %15 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 2
-  store ptr @alloc_513570631223a12912d85da2bec3b15a, ptr %15, align 8, !alias.scope !18, !noalias !2
-  %16 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 2, i32 1
-  store i64 0, ptr %16, align 8, !alias.scope !18, !noalias !2
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_13.i)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_13.i), !noalias !2
-  br label %_ZN6driver3src6driver16driver_from_cstr17h1498d1a53b108a6fE.exit
-
-bb5.i:                                            ; preds = %bb30.i.i.i
-  %17 = trunc i64 %_80.0.i.i.i to i32
-  tail call fastcc void @_ZN6driver3src6driver3run17h07a60c493f14838cE(i32 noundef %17)
-  tail call fastcc void @_ZN6driver3src6driver3run17h07a60c493f14838cE(i32 noundef %17)
-  br label %_ZN6driver3src6driver16driver_from_cstr17h1498d1a53b108a6fE.exit
-
-_ZN6driver3src6driver16driver_from_cstr17h1498d1a53b108a6fE.exit: ; preds = %bb5.i, %bb8.i
+bb4:                                              ; preds = %bb5.i, %.noexc
   ret void
 }
 
-; Function Attrs: nonlazybind uwtable
-declare noundef i64 @_ZN4core3ffi5c_str4CStr8from_ptr9strlen_rt17h463292534e232c62E(ptr noundef) unnamed_addr #0
+; Function Attrs: nounwind nonlazybind uwtable
+declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
+
+; Function Attrs: mustprogress nofree nounwind nonlazybind willreturn memory(argmem: read) uwtable
+declare noundef i64 @strlen(ptr nocapture noundef) unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #1
-
-; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core9panicking18panic_bounds_check17h8fef77d0859e3526E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #2
+declare void @llvm.experimental.noalias.scope.decl(metadata) #2
 
 ; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
 declare { i64, i1 } @llvm.smul.with.overflow.i64(i64, i64) #3
@@ -191,688 +165,636 @@ declare { i64, i1 } @llvm.sadd.with.overflow.i64(i64, i64) #3
 declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #4
 
 ; Function Attrs: nonlazybind uwtable
-declare void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef readonly dereferenceable(48)) unnamed_addr #0
+declare void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef align 8 dereferenceable(48)) unnamed_addr #5
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #4
 
-; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_ZN6driver3src6driver3run17h07a60c493f14838cE(i32 noundef %extra_bedrooms) unnamed_addr #0 personality ptr @rust_eh_personality {
+; Function Attrs: nounwind nonlazybind uwtable
+define internal fastcc void @_ZN6driver3src6driver3run17h930b874690d1cd85E(i32 noundef %extra_bedrooms) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
-  %e.i33 = alloca { ptr, i8 }, align 8
-  %e.i = alloca { ptr, i8 }, align 8
-  %e.i.i = alloca { ptr, i8 }, align 8
-  tail call fastcc void @_ZN6driver3src6driver15print_the_house17h3d1c8026c74267eaE()
-  %0 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0, i32 1 acquire monotonic, align 4, !noalias !21
-  %1 = extractvalue { i32, i1 } %0, 1
-  br i1 %1, label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i.i, label %bb1.i.i.i
+  %e.i.i = alloca [16 x i8], align 8
+  %e.i2 = alloca [16 x i8], align 8
+  %e.i = alloca [16 x i8], align 8
+  invoke fastcc void @_ZN6driver3src6driver15print_the_house17h9ca992eea4486a18E()
+          to label %bb1 unwind label %terminate
 
-bb1.i.i.i:                                        ; preds = %start
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex14lock_contended17hebf822500a669985E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !21
-  br label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i.i
+terminate:                                        ; preds = %bb10, %bb6.i.i31, %bb1.i28, %bb6, %bb6.i.i, %bb1.i, %bb2, %bb2.i.i.i, %bb6.i.i.i.i, %bb6.i.i.i, %bb1.i.i, %start
+  %0 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  br label %terminate.body
 
-_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i.i: ; preds = %bb1.i.i.i, %start
-  %2 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !24
-  %_1.i.i.i.i.i = and i64 %2, 9223372036854775807
-  %3 = icmp eq i64 %_1.i.i.i.i.i, 0
-  br i1 %3, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread.i, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.i
+terminate.body:                                   ; preds = %cleanup.i.i, %terminate
+  call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #12
+  unreachable
 
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.i: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i.i
-  %4 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !24
-  %5 = xor i1 %4, true
-  %6 = zext i1 %5 to i8
-  %7 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !24
-  %.not.i.i.i = icmp eq i8 %7, 0
-  br i1 %.not.i.i.i, label %bb4.i, label %bb1.i.i
+bb1:                                              ; preds = %start
+  %1 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0, i32 1 acquire monotonic, align 4, !noalias !17
+  %2 = extractvalue { i32, i1 } %1, 1
+  br i1 %2, label %bb3.i.i, label %bb1.i.i, !prof !20
 
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread.i: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i.i
-  %8 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !24
-  %.not.i.i13.i = icmp eq i8 %8, 0
-  br i1 %.not.i.i13.i, label %bb4.thread.i, label %bb1.i.i
+bb1.i.i:                                          ; preds = %bb1
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex14lock_contended17h7054636368693160E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb3.i.i unwind label %terminate
 
-bb4.thread.i:                                     ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread.i
-  %9 = load i32, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 0), align 8, !alias.scope !27, !noundef !15
-  %10 = add i32 %9, 1
-  store i32 %10, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 0), align 8, !alias.scope !27
-  br label %bb2.i.i.i.i
+bb3.i.i:                                          ; preds = %bb1.i.i, %bb1
+  %3 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8, !noalias !17
+  %_6.i.i.i = and i64 %3, 9223372036854775807
+  %4 = icmp eq i64 %_6.i.i.i, 0
+  br i1 %4, label %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit.i", label %bb6.i.i.i, !prof !20
 
-bb1.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread.i, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.i
-  %.0.i.i.i.i14.i = phi i8 [ 0, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread.i ], [ %6, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.i ]
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i.i), !noalias !30
-  store ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, ptr %e.i.i, align 8, !noalias !30
-  %11 = getelementptr inbounds { ptr, i8 }, ptr %e.i.i, i64 0, i32 1
-  store i8 %.0.i.i.i.i14.i, ptr %11, align 8, !noalias !30
-  invoke void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_4f099bed015f57a3c80e46cad05f1585) #9
-          to label %unreachable.i.i unwind label %cleanup.i.i, !noalias !34
+bb6.i.i.i:                                        ; preds = %bb3.i.i
+  %5 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %.noexc16 unwind label %terminate
 
-cleanup.i.i:                                      ; preds = %bb1.i.i
-  %12 = landingpad { ptr, i32 }
-          cleanup
-  invoke void @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E"(ptr noundef nonnull %e.i.i) #10
-          to label %common.resume unwind label %terminate.i.i, !noalias !34
+.noexc16:                                         ; preds = %bb6.i.i.i
+  %6 = xor i1 %5, true
+  %7 = zext i1 %6 to i8
+  br label %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit.i"
 
-unreachable.i.i:                                  ; preds = %bb1.i.i
+"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit.i": ; preds = %.noexc16, %bb3.i.i
+  %_5.sroa.0.0.i.i.i = phi i8 [ %7, %.noexc16 ], [ 0, %bb3.i.i ]
+  %8 = load atomic i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4, !noalias !17
+  %.not.i = icmp eq i8 %8, 0
+  br i1 %.not.i, label %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit.i", label %bb2.i.i, !prof !20
+
+bb2.i.i:                                          ; preds = %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit.i"
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i.i), !noalias !21
+  store ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, ptr %e.i.i, align 8, !noalias !21
+  %9 = getelementptr inbounds nuw i8, ptr %e.i.i, i64 8
+  store i8 %_5.sroa.0.0.i.i.i, ptr %9, align 8, !noalias !21
+  invoke void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_19752339618614f7d8256b5d646657ad) #13
+          to label %unreachable.i.i unwind label %cleanup.i.i, !noalias !25
+
+cleanup.i.i:                                      ; preds = %bb2.i.i
+  %10 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  invoke void @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E"(ptr noalias noundef nonnull align 8 dereferenceable(16) %e.i.i) #14
+          to label %terminate.body unwind label %terminate.i.i, !noalias !25
+
+unreachable.i.i:                                  ; preds = %bb2.i.i
   unreachable
 
 terminate.i.i:                                    ; preds = %cleanup.i.i
-  %13 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #11, !noalias !34
+  %11 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() #12, !noalias !25
   unreachable
 
-common.resume:                                    ; preds = %cleanup.i37, %cleanup.i, %cleanup.i.i
-  %common.resume.op = phi { ptr, i32 } [ %12, %cleanup.i.i ], [ %33, %cleanup.i ], [ %54, %cleanup.i37 ]
-  resume { ptr, i32 } %common.resume.op
+"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit.i": ; preds = %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit.i"
+  %t.1.i.i = trunc nuw i8 %_5.sroa.0.0.i.i.i to i1
+  %12 = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 8), align 8, !noundef !14
+  %13 = add i32 %12, 1
+  store i32 %13, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 8), align 8
+  br i1 %t.1.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i, label %bb1.i.i.i.i
 
-bb4.i:                                            ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.i
-  %14 = load i32, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 0), align 8, !alias.scope !27, !noundef !15
-  %15 = add i32 %14, 1
-  store i32 %15, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 0), align 8, !alias.scope !27
-  br i1 %4, label %bb2.i.i.i.i, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i
+bb1.i.i.i.i:                                      ; preds = %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit.i"
+  %14 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i.i.i = and i64 %14, 9223372036854775807
+  %15 = icmp eq i64 %_7.i.i.i.i, 0
+  br i1 %15, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i, label %bb6.i.i.i.i, !prof !20
 
-bb2.i.i.i.i:                                      ; preds = %bb4.i, %bb4.thread.i
-  %16 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !35
-  %_1.i.i.i.i5.i = and i64 %16, 9223372036854775807
-  %17 = icmp eq i64 %_1.i.i.i.i5.i, 0
-  br i1 %17, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i.i
+bb6.i.i.i.i:                                      ; preds = %bb1.i.i.i.i
+  %_6.i.i.i.i18 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %_6.i.i.i.i.noexc unwind label %terminate
 
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i.i: ; preds = %bb2.i.i.i.i
-  %18 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !35
-  br i1 %18, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i, label %bb4.i.i.i.i
+_6.i.i.i.i.noexc:                                 ; preds = %bb6.i.i.i.i
+  br i1 %_6.i.i.i.i18, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i, label %bb2.i.i.i.i
 
-bb4.i.i.i.i:                                      ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i.i
-  store atomic i8 1, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !35
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i
+bb2.i.i.i.i:                                      ; preds = %_6.i.i.i.i.noexc
+  store atomic i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i
 
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i: ; preds = %bb4.i.i.i.i, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i.i, %bb2.i.i.i.i, %bb4.i
-  %19 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0 release, align 4, !noalias !35
-  %20 = icmp eq i32 %19, 2
-  br i1 %20, label %bb3.i.i.i, label %_ZN6driver3src6driver22add_floor_to_the_house17hd1058b732c40b99fE.exit
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i: ; preds = %bb2.i.i.i.i, %_6.i.i.i.i.noexc, %bb1.i.i.i.i, %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit.i"
+  %16 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0 release, align 4
+  %_8.i.i.i = icmp eq i32 %16, 2
+  br i1 %_8.i.i.i, label %bb2.i.i.i, label %bb2, !prof !16
 
-bb3.i.i.i:                                        ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !35
-  br label %_ZN6driver3src6driver22add_floor_to_the_house17hd1058b732c40b99fE.exit
+bb2.i.i.i:                                        ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb2 unwind label %terminate
 
-_ZN6driver3src6driver22add_floor_to_the_house17hd1058b732c40b99fE.exit: ; preds = %bb3.i.i.i, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i.i
-  tail call fastcc void @_ZN6driver3src6driver15print_the_house17h3d1c8026c74267eaE()
-  %21 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0, i32 1 acquire monotonic, align 4, !noalias !38
-  %22 = extractvalue { i32, i1 } %21, 1
-  br i1 %22, label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i, label %bb1.i.i16
+bb2:                                              ; preds = %bb2.i.i.i, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i.i
+  invoke fastcc void @_ZN6driver3src6driver15print_the_house17h9ca992eea4486a18E()
+          to label %bb3 unwind label %terminate
 
-bb1.i.i16:                                        ; preds = %_ZN6driver3src6driver22add_floor_to_the_house17hd1058b732c40b99fE.exit
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex14lock_contended17hebf822500a669985E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !38
-  br label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
+bb3:                                              ; preds = %bb2
+  %17 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0, i32 1 acquire monotonic, align 4, !noalias !26
+  %18 = extractvalue { i32, i1 } %17, 1
+  br i1 %18, label %bb3.i, label %bb1.i, !prof !20
 
-_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i: ; preds = %bb1.i.i16, %_ZN6driver3src6driver22add_floor_to_the_house17hd1058b732c40b99fE.exit
-  %23 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !41
-  %_1.i.i.i.i = and i64 %23, 9223372036854775807
-  %24 = icmp eq i64 %_1.i.i.i.i, 0
-  br i1 %24, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
+bb1.i:                                            ; preds = %bb3
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex14lock_contended17h7054636368693160E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb3.i unwind label %terminate
 
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
-  %25 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !41
-  %26 = xor i1 %25, true
-  %27 = zext i1 %26 to i8
-  %28 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !41
-  %.not.i.i = icmp eq i8 %28, 0
-  br i1 %.not.i.i, label %bb6, label %bb1.i
+bb3.i:                                            ; preds = %bb1.i, %bb3
+  %19 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8, !noalias !26
+  %_6.i.i = and i64 %19, 9223372036854775807
+  %20 = icmp eq i64 %_6.i.i, 0
+  br i1 %20, label %bb4, label %bb6.i.i, !prof !20
 
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
-  %29 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !41
-  %.not.i.i65 = icmp eq i8 %29, 0
-  br i1 %.not.i.i65, label %bb6.thread, label %bb1.i
+bb6.i.i:                                          ; preds = %bb3.i
+  %21 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %.noexc21 unwind label %terminate
 
-bb6.thread:                                       ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread
-  %30 = load double, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 8), align 8, !noundef !15
-  %31 = fadd double %30, 1.000000e+00
-  store double %31, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 8), align 8
-  br label %bb2.i.i.i
+.noexc21:                                         ; preds = %bb6.i.i
+  %22 = xor i1 %21, true
+  %23 = zext i1 %22 to i8
+  br label %bb4
 
-bb1.i:                                            ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
-  %.0.i.i.i.i66 = phi i8 [ 0, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i.thread ], [ %27, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i ]
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !44
-  store ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, ptr %e.i, align 8, !noalias !44
-  %32 = getelementptr inbounds { ptr, i8 }, ptr %e.i, i64 0, i32 1
-  store i8 %.0.i.i.i.i66, ptr %32, align 8, !noalias !44
-  invoke void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_2bb3bcd38441dd2633f1be70ace11208) #9
-          to label %unreachable.i unwind label %cleanup.i, !noalias !48
+bb4:                                              ; preds = %.noexc21, %bb3.i
+  %_5.sroa.0.0.i.i = phi i8 [ %23, %.noexc21 ], [ 0, %bb3.i ]
+  %24 = load atomic i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4, !noalias !26
+  %.not = icmp eq i8 %24, 0
+  br i1 %.not, label %bb5, label %bb2.i6, !prof !20
 
-cleanup.i:                                        ; preds = %bb1.i
-  %33 = landingpad { ptr, i32 }
+bb2.i6:                                           ; preds = %bb4
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i2), !noalias !29
+  store ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, ptr %e.i2, align 8, !noalias !29
+  %25 = getelementptr inbounds nuw i8, ptr %e.i2, i64 8
+  store i8 %_5.sroa.0.0.i.i, ptr %25, align 8, !noalias !29
+  invoke void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i2, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_2ca8d18219fe10da82c2319c79e30c9e) #13
+          to label %unreachable.i10 unwind label %cleanup.i7, !noalias !33
+
+cleanup.i7:                                       ; preds = %bb2.i6
+  %26 = landingpad { ptr, i32 }
           cleanup
-  invoke void @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E"(ptr noundef nonnull %e.i) #10
-          to label %common.resume unwind label %terminate.i, !noalias !48
+  invoke void @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E"(ptr noalias noundef nonnull align 8 dereferenceable(16) %e.i2) #14
+          to label %cleanup.body unwind label %terminate.i8, !noalias !33
 
-unreachable.i:                                    ; preds = %bb1.i
+unreachable.i10:                                  ; preds = %bb2.i6
+  unreachable
+
+terminate.i8:                                     ; preds = %cleanup.i7
+  %27 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() #12, !noalias !33
+  unreachable
+
+cleanup:                                          ; preds = %bb2.i.i46, %bb6.i.i.i41, %bb2.i.i25, %bb6.i.i.i22
+  %28 = landingpad { ptr, i32 }
+          cleanup
+  br label %cleanup.body
+
+cleanup.body:                                     ; preds = %cleanup.i, %cleanup, %cleanup.i7
+  call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #12
+  unreachable
+
+bb5:                                              ; preds = %bb4
+  %t.1.i5 = trunc nuw i8 %_5.sroa.0.0.i.i to i1
+  %29 = load double, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 16), align 8, !noundef !14
+  %30 = fadd double %29, 1.000000e+00
+  store double %30, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 16), align 8
+  br i1 %t.1.i5, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb1.i.i.i
+
+bb1.i.i.i:                                        ; preds = %bb5
+  %31 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i.i = and i64 %31, 9223372036854775807
+  %32 = icmp eq i64 %_7.i.i.i, 0
+  br i1 %32, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb6.i.i.i22, !prof !20
+
+bb6.i.i.i22:                                      ; preds = %bb1.i.i.i
+  %_6.i.i.i2326 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %_6.i.i.i23.noexc unwind label %cleanup
+
+_6.i.i.i23.noexc:                                 ; preds = %bb6.i.i.i22
+  br i1 %_6.i.i.i2326, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb2.i.i.i24
+
+bb2.i.i.i24:                                      ; preds = %_6.i.i.i23.noexc
+  store atomic i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
+
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i: ; preds = %bb2.i.i.i24, %_6.i.i.i23.noexc, %bb1.i.i.i, %bb5
+  %33 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0 release, align 4
+  %_8.i.i = icmp eq i32 %33, 2
+  br i1 %_8.i.i, label %bb2.i.i25, label %bb6, !prof !16
+
+bb2.i.i25:                                        ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb6 unwind label %cleanup
+
+bb6:                                              ; preds = %bb2.i.i25, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
+  invoke fastcc void @_ZN6driver3src6driver15print_the_house17h9ca992eea4486a18E()
+          to label %bb7 unwind label %terminate
+
+bb7:                                              ; preds = %bb6
+  %34 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0, i32 1 acquire monotonic, align 4, !noalias !34
+  %35 = extractvalue { i32, i1 } %34, 1
+  br i1 %35, label %bb3.i29, label %bb1.i28, !prof !20
+
+bb1.i28:                                          ; preds = %bb7
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex14lock_contended17h7054636368693160E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb3.i29 unwind label %terminate
+
+bb3.i29:                                          ; preds = %bb1.i28, %bb7
+  %36 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8, !noalias !34
+  %_6.i.i30 = and i64 %36, 9223372036854775807
+  %37 = icmp eq i64 %_6.i.i30, 0
+  br i1 %37, label %bb8, label %bb6.i.i31, !prof !20
+
+bb6.i.i31:                                        ; preds = %bb3.i29
+  %38 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %.noexc35 unwind label %terminate
+
+.noexc35:                                         ; preds = %bb6.i.i31
+  %39 = xor i1 %38, true
+  %40 = zext i1 %39 to i8
+  br label %bb8
+
+bb8:                                              ; preds = %.noexc35, %bb3.i29
+  %_5.sroa.0.0.i.i32 = phi i8 [ %40, %.noexc35 ], [ 0, %bb3.i29 ]
+  %41 = load atomic i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4, !noalias !34
+  %.not52 = icmp eq i8 %41, 0
+  br i1 %.not52, label %bb9, label %bb2.i, !prof !20
+
+bb2.i:                                            ; preds = %bb8
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !37
+  store ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, ptr %e.i, align 8, !noalias !37
+  %42 = getelementptr inbounds nuw i8, ptr %e.i, i64 8
+  store i8 %_5.sroa.0.0.i.i32, ptr %42, align 8, !noalias !37
+  invoke void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_f428d88eaec7a4631ecb0cabacb11c89) #13
+          to label %unreachable.i unwind label %cleanup.i, !noalias !41
+
+cleanup.i:                                        ; preds = %bb2.i
+  %43 = landingpad { ptr, i32 }
+          cleanup
+  invoke void @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E"(ptr noalias noundef nonnull align 8 dereferenceable(16) %e.i) #14
+          to label %cleanup.body unwind label %terminate.i, !noalias !41
+
+unreachable.i:                                    ; preds = %bb2.i
   unreachable
 
 terminate.i:                                      ; preds = %cleanup.i
-  %34 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #11, !noalias !48
+  %44 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() #12, !noalias !41
   unreachable
 
-bb6:                                              ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
-  %35 = load double, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 8), align 8, !noundef !15
-  %36 = fadd double %35, 1.000000e+00
-  store double %36, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 8), align 8
-  br i1 %25, label %bb2.i.i.i, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+bb9:                                              ; preds = %bb8
+  %t.1.i = trunc nuw i8 %_5.sroa.0.0.i.i32 to i1
+  %45 = load i32, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 12), align 4, !noundef !14
+  %46 = add i32 %45, %extra_bedrooms
+  store i32 %46, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 12), align 4
+  br i1 %t.1.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44, label %bb1.i.i.i39
 
-bb2.i.i.i:                                        ; preds = %bb6, %bb6.thread
-  %37 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !49
-  %_1.i.i.i.i20 = and i64 %37, 9223372036854775807
-  %38 = icmp eq i64 %_1.i.i.i.i20, 0
-  br i1 %38, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
+bb1.i.i.i39:                                      ; preds = %bb9
+  %47 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i.i40 = and i64 %47, 9223372036854775807
+  %48 = icmp eq i64 %_7.i.i.i40, 0
+  br i1 %48, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44, label %bb6.i.i.i41, !prof !20
 
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i: ; preds = %bb2.i.i.i
-  %39 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !49
-  br i1 %39, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %bb4.i.i.i
+bb6.i.i.i41:                                      ; preds = %bb1.i.i.i39
+  %_6.i.i.i4247 = invoke noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+          to label %_6.i.i.i42.noexc unwind label %cleanup
 
-bb4.i.i.i:                                        ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
-  store atomic i8 1, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !49
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+_6.i.i.i42.noexc:                                 ; preds = %bb6.i.i.i41
+  br i1 %_6.i.i.i4247, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44, label %bb2.i.i.i43
 
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i: ; preds = %bb4.i.i.i, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i, %bb2.i.i.i, %bb6
-  %40 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0 release, align 4, !noalias !49
-  %41 = icmp eq i32 %40, 2
-  br i1 %41, label %bb3.i.i, label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
+bb2.i.i.i43:                                      ; preds = %_6.i.i.i42.noexc
+  store atomic i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44
 
-bb3.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !49
-  br label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44: ; preds = %bb2.i.i.i43, %_6.i.i.i42.noexc, %bb1.i.i.i39, %bb9
+  %49 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0 release, align 4
+  %_8.i.i45 = icmp eq i32 %49, 2
+  br i1 %_8.i.i45, label %bb2.i.i46, label %bb10, !prof !16
 
-"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit": ; preds = %bb3.i.i, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
-  tail call fastcc void @_ZN6driver3src6driver15print_the_house17h3d1c8026c74267eaE()
-  %42 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0, i32 1 acquire monotonic, align 4, !noalias !52
-  %43 = extractvalue { i32, i1 } %42, 1
-  br i1 %43, label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i23, label %bb1.i.i21
+bb2.i.i46:                                        ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44
+  invoke void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+          to label %bb10 unwind label %cleanup
 
-bb1.i.i21:                                        ; preds = %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex14lock_contended17hebf822500a669985E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !52
-  br label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i23
+bb10:                                             ; preds = %bb2.i.i46, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i44
+  invoke fastcc void @_ZN6driver3src6driver15print_the_house17h9ca992eea4486a18E()
+          to label %bb11 unwind label %terminate
 
-_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i23: ; preds = %bb1.i.i21, %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
-  %44 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !55
-  %_1.i.i.i.i22 = and i64 %44, 9223372036854775807
-  %45 = icmp eq i64 %_1.i.i.i.i22, 0
-  br i1 %45, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27.thread, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27
-
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i23
-  %46 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !55
-  %47 = xor i1 %46, true
-  %48 = zext i1 %47 to i8
-  %49 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !55
-  %.not.i.i26 = icmp eq i8 %49, 0
-  br i1 %.not.i.i26, label %bb12, label %bb1.i36
-
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27.thread: ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i23
-  %50 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !55
-  %.not.i.i2671 = icmp eq i8 %50, 0
-  br i1 %.not.i.i2671, label %bb12.thread, label %bb1.i36
-
-bb12.thread:                                      ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27.thread
-  %51 = load i32, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 4), align 4, !alias.scope !58, !noundef !15
-  %52 = add i32 %51, %extra_bedrooms
-  store i32 %52, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 4), align 4, !alias.scope !58
-  br label %bb2.i.i.i46
-
-bb1.i36:                                          ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27.thread, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27
-  %.0.i.i.i.i2572 = phi i8 [ 0, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27.thread ], [ %48, %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27 ]
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i33), !noalias !61
-  store ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, ptr %e.i33, align 8, !noalias !61
-  %53 = getelementptr inbounds { ptr, i8 }, ptr %e.i33, i64 0, i32 1
-  store i8 %.0.i.i.i.i2572, ptr %53, align 8, !noalias !61
-  invoke void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i33, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_e3dea6d15e2f251089f00f316c684864) #9
-          to label %unreachable.i38 unwind label %cleanup.i37, !noalias !65
-
-cleanup.i37:                                      ; preds = %bb1.i36
-  %54 = landingpad { ptr, i32 }
-          cleanup
-  invoke void @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E"(ptr noundef nonnull %e.i33) #10
-          to label %common.resume unwind label %terminate.i39, !noalias !65
-
-unreachable.i38:                                  ; preds = %bb1.i36
-  unreachable
-
-terminate.i39:                                    ; preds = %cleanup.i37
-  %55 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #11, !noalias !65
-  unreachable
-
-bb12:                                             ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i27
-  %56 = load i32, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 4), align 4, !alias.scope !58, !noundef !15
-  %57 = add i32 %56, %extra_bedrooms
-  store i32 %57, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 4), align 4, !alias.scope !58
-  br i1 %46, label %bb2.i.i.i46, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49
-
-bb2.i.i.i46:                                      ; preds = %bb12, %bb12.thread
-  %58 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !66
-  %_1.i.i.i.i45 = and i64 %58, 9223372036854775807
-  %59 = icmp eq i64 %_1.i.i.i.i45, 0
-  br i1 %59, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i47
-
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i47: ; preds = %bb2.i.i.i46
-  %60 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !66
-  br i1 %60, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49, label %bb4.i.i.i48
-
-bb4.i.i.i48:                                      ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i47
-  store atomic i8 1, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !66
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49
-
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49: ; preds = %bb4.i.i.i48, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i47, %bb2.i.i.i46, %bb12
-  %61 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0 release, align 4, !noalias !66
-  %62 = icmp eq i32 %61, 2
-  br i1 %62, label %bb3.i.i50, label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit51"
-
-bb3.i.i50:                                        ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !66
-  br label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit51"
-
-"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit51": ; preds = %bb3.i.i50, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i49
-  tail call fastcc void @_ZN6driver3src6driver15print_the_house17h3d1c8026c74267eaE()
+bb11:                                             ; preds = %bb10
   ret void
 }
 
-; Function Attrs: nonlazybind uwtable
-declare noundef i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
+; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
+declare void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() unnamed_addr #6
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_ZN6driver3src6driver15print_the_house17h3d1c8026c74267eaE() unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc void @_ZN6driver3src6driver15print_the_house17h9ca992eea4486a18E() unnamed_addr #5 personality ptr @rust_eh_personality {
 start:
-  %e.i = alloca { ptr, i8 }, align 8
-  %_24 = alloca [3 x %"core::fmt::rt::v1::Argument"], align 8
-  %_9 = alloca [3 x { ptr, ptr }], align 8
-  %_5 = alloca %"core::fmt::Arguments<'_>", align 8
-  %0 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0, i32 1 acquire monotonic, align 4, !noalias !69
+  %e.i = alloca [16 x i8], align 8
+  %_8 = alloca [48 x i8], align 8
+  %_4 = alloca [48 x i8], align 8
+  %0 = cmpxchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0, i32 1 acquire monotonic, align 4, !noalias !42
   %1 = extractvalue { i32, i1 } %0, 1
-  br i1 %1, label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i, label %bb1.i.i
+  br i1 %1, label %bb3.i, label %bb1.i, !prof !20
 
-bb1.i.i:                                          ; preds = %start
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex14lock_contended17hebf822500a669985E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !69
-  br label %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
+bb1.i:                                            ; preds = %start
+  tail call void @_ZN3std3sys4sync5mutex5futex5Mutex14lock_contended17h7054636368693160E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E), !noalias !42
+  br label %bb3.i
 
-_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i: ; preds = %bb1.i.i, %start
-  %2 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !72
-  %_1.i.i.i.i = and i64 %2, 9223372036854775807
-  %3 = icmp eq i64 %_1.i.i.i.i, 0
-  br i1 %3, label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i, label %bb2.i.i.i.i
+bb3.i:                                            ; preds = %bb1.i, %start
+  %2 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8, !noalias !42
+  %_6.i.i = and i64 %2, 9223372036854775807
+  %3 = icmp eq i64 %_6.i.i, 0
+  br i1 %3, label %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit", label %bb6.i.i, !prof !20
 
-bb2.i.i.i.i:                                      ; preds = %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
-  %4 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !72
+bb6.i.i:                                          ; preds = %bb3.i
+  %4 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E(), !noalias !42
   %5 = xor i1 %4, true
   %6 = zext i1 %5 to i8
-  br label %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
+  br label %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit"
 
-_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i: ; preds = %bb2.i.i.i.i, %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i
-  %.0.i.i.i.i = phi i8 [ %6, %bb2.i.i.i.i ], [ 0, %_ZN3std3sys4unix5locks11futex_mutex5Mutex4lock17h6c52fd0f4762b066E.exit.i ]
-  %7 = load atomic i8, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !72
-  %.not.i.i = icmp eq i8 %7, 0
-  br i1 %.not.i.i, label %bb6, label %bb1.i
+"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit": ; preds = %bb6.i.i, %bb3.i
+  %_5.sroa.0.0.i.i = phi i8 [ %6, %bb6.i.i ], [ 0, %bb3.i ]
+  %7 = load atomic i8, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4, !noalias !42
+  %.not = icmp eq i8 %7, 0
+  br i1 %.not, label %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit", label %bb2.i, !prof !20
 
-bb1.i:                                            ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !75
-  store ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, ptr %e.i, align 8, !noalias !75
-  %8 = getelementptr inbounds { ptr, i8 }, ptr %e.i, i64 0, i32 1
-  store i8 %.0.i.i.i.i, ptr %8, align 8, !noalias !75
-  invoke void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_48170db0f258fda9efd118ce476dbf19) #9
-          to label %unreachable.i unwind label %cleanup.i, !noalias !79
+bb2.i:                                            ; preds = %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit"
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !45
+  store ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, ptr %e.i, align 8, !noalias !45
+  %8 = getelementptr inbounds nuw i8, ptr %e.i, i64 8
+  store i8 %_5.sroa.0.0.i.i, ptr %8, align 8, !noalias !45
+  invoke void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1 @alloc_00ae4b301f7fab8ac9617c03fcbd7274, i64 noundef 43, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_5d29e49d41ce9e7cd53b1d97e23a1947) #13
+          to label %unreachable.i unwind label %cleanup.i, !noalias !49
 
-cleanup.i:                                        ; preds = %bb1.i
+cleanup.i:                                        ; preds = %bb2.i
   %9 = landingpad { ptr, i32 }
           cleanup
-  invoke void @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E"(ptr noundef nonnull %e.i) #10
-          to label %common.resume unwind label %terminate.i, !noalias !79
+  invoke void @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E"(ptr noalias noundef nonnull align 8 dereferenceable(16) %e.i) #14
+          to label %common.resume unwind label %terminate.i, !noalias !49
 
-unreachable.i:                                    ; preds = %bb1.i
+unreachable.i:                                    ; preds = %bb2.i
   unreachable
 
 terminate.i:                                      ; preds = %cleanup.i
   %10 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #11, !noalias !79
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() #12, !noalias !49
   unreachable
 
 common.resume:                                    ; preds = %cleanup, %cleanup.i
-  %common.resume.op = phi { ptr, i32 } [ %9, %cleanup.i ], [ %11, %cleanup ]
+  %common.resume.op = phi { ptr, i32 } [ %9, %cleanup.i ], [ %18, %cleanup ]
   resume { ptr, i32 } %common.resume.op
 
-cleanup:                                          ; preds = %bb6
-  %11 = landingpad { ptr, i32 }
+"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit": ; preds = %"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E.exit"
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_4)
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_8)
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 8), ptr %_8, align 8
+  %_9.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %_8, i64 8
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_9.sroa.4.0..sroa_idx, align 8
+  %11 = getelementptr inbounds nuw i8, ptr %_8, i64 16
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 12), ptr %11, align 8
+  %_10.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %_8, i64 24
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_10.sroa.4.0..sroa_idx, align 8
+  %12 = getelementptr inbounds nuw i8, ptr %_8, i64 32
+  store ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 16), ptr %12, align 8
+  %_11.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %_8, i64 40
+  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E", ptr %_11.sroa.4.0..sroa_idx, align 8
+  store ptr @alloc_e36fe44e641e63016fa8ec1bd5a9f829, ptr %_4, align 8
+  %13 = getelementptr inbounds nuw i8, ptr %_4, i64 8
+  store i64 4, ptr %13, align 8
+  %14 = getelementptr inbounds nuw i8, ptr %_4, i64 32
+  store ptr @alloc_b65707a22f0d29ac2537082f1ec3de4e, ptr %14, align 8
+  %15 = getelementptr inbounds nuw i8, ptr %_4, i64 40
+  store i64 3, ptr %15, align 8
+  %16 = getelementptr inbounds nuw i8, ptr %_4, i64 16
+  store ptr %_8, ptr %16, align 8
+  %17 = getelementptr inbounds nuw i8, ptr %_4, i64 24
+  store i64 3, ptr %17, align 8
+  invoke void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_4)
+          to label %bb3 unwind label %cleanup
+
+cleanup:                                          ; preds = %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit"
+  %18 = landingpad { ptr, i32 }
           cleanup
-  invoke fastcc void @"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E"(ptr nonnull @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i8 %.0.i.i.i.i) #10
+  invoke fastcc void @"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E"(ptr nonnull @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i8 %_5.sroa.0.0.i.i) #14
           to label %common.resume unwind label %terminate
 
-bb6:                                              ; preds = %_ZN3std4sync6poison4Flag5guard17h25574ff39ce2ce03E.exit.i.i
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_5)
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_9)
-  store ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 0), ptr %_9, align 8
-  %12 = getelementptr inbounds { ptr, ptr }, ptr %_9, i64 0, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %12, align 8
-  %13 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_9, i64 0, i64 1
-  store ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 4), ptr %13, align 8
-  %14 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_9, i64 0, i64 1, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %14, align 8
-  %15 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_9, i64 0, i64 2
-  store ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 2, i64 8), ptr %15, align 8
-  %16 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_9, i64 0, i64 2, i32 1
-  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E", ptr %16, align 8
-  call void @llvm.lifetime.start.p0(i64 168, ptr nonnull %_24)
-  store i64 2, ptr %_24, align 8
-  %_25.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds i8, ptr %_24, i64 16
-  store i64 2, ptr %_25.sroa.0.sroa.5.0..sroa_idx, align 8
-  %_25.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds i8, ptr %_24, i64 32
-  store i32 0, ptr %_25.sroa.0.sroa.7.0..sroa_idx, align 8
-  %_25.sroa.0.sroa.8.0..sroa_idx = getelementptr inbounds i8, ptr %_24, i64 36
-  store i32 32, ptr %_25.sroa.0.sroa.8.0..sroa_idx, align 4
-  %_25.sroa.0.sroa.9.0..sroa_idx = getelementptr inbounds i8, ptr %_24, i64 40
-  store i8 3, ptr %_25.sroa.0.sroa.9.0..sroa_idx, align 8
-  %_25.sroa.4.0..sroa_idx = getelementptr inbounds i8, ptr %_24, i64 48
-  store i64 0, ptr %_25.sroa.4.0..sroa_idx, align 8
-  %17 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1
-  store i64 2, ptr %17, align 8
-  %_29.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1, i32 0, i32 1
-  store i64 2, ptr %_29.sroa.0.sroa.5.0..sroa_idx, align 8
-  %_29.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1, i32 0, i32 2
-  store i32 0, ptr %_29.sroa.0.sroa.7.0..sroa_idx, align 8
-  %_29.sroa.0.sroa.8.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1, i32 0, i32 3
-  store i32 32, ptr %_29.sroa.0.sroa.8.0..sroa_idx, align 4
-  %_29.sroa.0.sroa.9.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1, i32 0, i32 4
-  store i8 3, ptr %_29.sroa.0.sroa.9.0..sroa_idx, align 8
-  %_29.sroa.4.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 1, i32 1
-  store i64 1, ptr %_29.sroa.4.0..sroa_idx, align 8
-  %18 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2
-  store i64 0, ptr %18, align 8
-  %_33.sroa.0.sroa.4.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 0, i32 0, i32 1
-  store i64 1, ptr %_33.sroa.0.sroa.4.0..sroa_idx, align 8
-  %_33.sroa.0.sroa.5.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 0, i32 1
-  store i64 2, ptr %_33.sroa.0.sroa.5.0..sroa_idx, align 8
-  %_33.sroa.0.sroa.7.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 0, i32 2
-  store i32 0, ptr %_33.sroa.0.sroa.7.0..sroa_idx, align 8
-  %_33.sroa.0.sroa.8.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 0, i32 3
-  store i32 32, ptr %_33.sroa.0.sroa.8.0..sroa_idx, align 4
-  %_33.sroa.0.sroa.9.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 0, i32 4
-  store i8 3, ptr %_33.sroa.0.sroa.9.0..sroa_idx, align 8
-  %_33.sroa.4.0..sroa_idx = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_24, i64 0, i64 2, i32 1
-  store i64 2, ptr %_33.sroa.4.0..sroa_idx, align 8
-  %19 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_5, i64 0, i32 1
-  store ptr @alloc_1819828f617093f2e72a86ee9316c0e5, ptr %19, align 8
-  %20 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_5, i64 0, i32 1, i32 1
-  store i64 4, ptr %20, align 8
-  store ptr %_24, ptr %_5, align 8
-  %21 = getelementptr inbounds { ptr, i64 }, ptr %_5, i64 0, i32 1
-  store i64 3, ptr %21, align 8
-  %22 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_5, i64 0, i32 2
-  store ptr %_9, ptr %22, align 8
-  %23 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_5, i64 0, i32 2, i32 1
-  store i64 3, ptr %23, align 8
-  invoke void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_5)
-          to label %bb7 unwind label %cleanup
+bb3:                                              ; preds = %"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E.exit"
+  %t.1.i = trunc nuw i8 %_5.sroa.0.0.i.i to i1
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_4)
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_8)
+  br i1 %t.1.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb1.i.i.i
 
-bb7:                                              ; preds = %bb6
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_5)
-  call void @llvm.lifetime.end.p0(i64 168, ptr nonnull %_24)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_9)
-  %_5.not.i.i.i = icmp eq i8 %.0.i.i.i.i, 0
-  br i1 %_5.not.i.i.i, label %bb2.i.i.i, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+bb1.i.i.i:                                        ; preds = %bb3
+  %19 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i.i = and i64 %19, 9223372036854775807
+  %20 = icmp eq i64 %_7.i.i.i, 0
+  br i1 %20, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb6.i.i.i, !prof !20
 
-bb2.i.i.i:                                        ; preds = %bb7
-  %24 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !80
-  %_1.i.i.i.i13 = and i64 %24, 9223372036854775807
-  %25 = icmp eq i64 %_1.i.i.i.i13, 0
-  br i1 %25, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
+bb6.i.i.i:                                        ; preds = %bb1.i.i.i
+  %_6.i.i.i = call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+  br i1 %_6.i.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb2.i.i.i
 
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i: ; preds = %bb2.i.i.i
-  %26 = call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !80
-  br i1 %26, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %bb4.i.i.i
+bb2.i.i.i:                                        ; preds = %bb6.i.i.i
+  store atomic i8 1, ptr getelementptr inbounds nuw (i8, ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i64 4) monotonic, align 4
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
 
-bb4.i.i.i:                                        ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
-  store atomic i8 1, ptr getelementptr inbounds (<{ [5 x i8], [3 x i8], [16 x i8] }>, ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i64 0, i32 0, i64 4) monotonic, align 4, !noalias !80
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i: ; preds = %bb2.i.i.i, %bb6.i.i.i, %bb1.i.i.i, %bb3
+  %21 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E, i32 0 release, align 4
+  %_8.i.i = icmp eq i32 %21, 2
+  br i1 %_8.i.i, label %bb2.i.i, label %"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit", !prof !16
 
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i: ; preds = %bb4.i.i.i, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i, %bb2.i.i.i, %bb7
-  %27 = atomicrmw xchg ptr @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E, i32 0 release, align 4, !noalias !80
-  %28 = icmp eq i32 %27, 2
-  br i1 %28, label %bb3.i.i, label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
+bb2.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
+  call void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17ha0099c0f3b9d0174E)
+  br label %"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit"
 
-bb3.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
-  call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 @_ZN6driver3src6driver9THE_HOUSE17hf2811b2f52c9bdf3E), !noalias !80
-  br label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
-
-"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit": ; preds = %bb3.i.i, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit": ; preds = %bb2.i.i, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
   ret void
 
 terminate:                                        ; preds = %cleanup
-  %29 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #11
+  %22 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() #12
   unreachable
 }
 
 ; Function Attrs: cold nonlazybind uwtable
-declare void @_ZN3std3sys4unix5locks11futex_mutex5Mutex14lock_contended17hebf822500a669985E(ptr noundef nonnull align 4) unnamed_addr #5
+declare void @_ZN3std3sys4sync5mutex5futex5Mutex14lock_contended17h7054636368693160E(ptr noundef nonnull align 4) unnamed_addr #7
 
 ; Function Attrs: cold noinline nonlazybind uwtable
-declare noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E() unnamed_addr #6
+declare noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E() unnamed_addr #8
 
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(24), ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #2
+declare void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(32), ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #9
 
 ; Function Attrs: nonlazybind uwtable
-define internal void @"_ZN4core3ptr122drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h163e3efdba569df6E"(ptr nocapture noundef readonly %_1) unnamed_addr #0 {
+define internal void @"_ZN4core3ptr130drop_in_place$LT$std..sync..poison..PoisonError$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$$GT$17h081b6dddae740a09E"(ptr noalias nocapture noundef readonly align 8 dereferenceable(16) %_1) unnamed_addr #5 {
 start:
-  %_1.val = load ptr, ptr %_1, align 8, !alias.scope !83, !nonnull !15, !align !86, !noundef !15
-  %0 = getelementptr i8, ptr %_1, i64 8
-  %_1.val1 = load i8, ptr %0, align 8, !range !87, !alias.scope !83, !noundef !15
-  %_3.i.i = getelementptr inbounds %"std::sync::mutex::Mutex<src::driver::HouseT>", ptr %_1.val, i64 0, i32 1
-  %_5.not.i.i.i = icmp eq i8 %_1.val1, 0
-  br i1 %_5.not.i.i.i, label %bb2.i.i.i, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+  %_1.val = load ptr, ptr %_1, align 8, !nonnull !14, !align !50, !noundef !14
+  %0 = getelementptr inbounds nuw i8, ptr %_1, i64 8
+  %_1.val1 = load i8, ptr %0, align 8, !range !51, !noundef !14
+  %_3.i.i = getelementptr inbounds nuw i8, ptr %_1.val, i64 4
+  %_3.i.i.i = trunc nuw i8 %_1.val1 to i1
+  br i1 %_3.i.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb1.i.i.i
 
-bb2.i.i.i:                                        ; preds = %start
-  %1 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !88
-  %_1.i.i.i.i = and i64 %1, 9223372036854775807
-  %2 = icmp eq i64 %_1.i.i.i.i, 0
-  br i1 %2, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
+bb1.i.i.i:                                        ; preds = %start
+  %1 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i.i = and i64 %1, 9223372036854775807
+  %2 = icmp eq i64 %_7.i.i.i, 0
+  br i1 %2, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb6.i.i.i, !prof !20
 
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i: ; preds = %bb2.i.i.i
-  %3 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !88
-  br i1 %3, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i, label %bb4.i.i.i
+bb6.i.i.i:                                        ; preds = %bb1.i.i.i
+  %_6.i.i.i = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+  br i1 %_6.i.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i, label %bb2.i.i.i
 
-bb4.i.i.i:                                        ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i
-  store atomic i8 1, ptr %_3.i.i monotonic, align 4, !noalias !88
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+bb2.i.i.i:                                        ; preds = %bb6.i.i.i
+  store atomic i8 1, ptr %_3.i.i monotonic, align 4
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
 
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i: ; preds = %bb4.i.i.i, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i.i, %bb2.i.i.i, %start
-  %4 = atomicrmw xchg ptr %_1.val, i32 0 release, align 4, !noalias !88
-  %5 = icmp eq i32 %4, 2
-  br i1 %5, label %bb3.i.i, label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i: ; preds = %bb2.i.i.i, %bb6.i.i.i, %bb1.i.i.i, %start
+  %3 = atomicrmw xchg ptr %_1.val, i32 0 release, align 4
+  %_8.i.i = icmp eq i32 %3, 2
+  br i1 %_8.i.i, label %bb2.i.i, label %"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit", !prof !16
 
-bb3.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 %_1.val), !noalias !88
-  br label %"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit"
+bb2.i.i:                                          ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
+  tail call void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 %_1.val)
+  br label %"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit"
 
-"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E.exit": ; preds = %bb3.i.i, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i.i
+"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E.exit": ; preds = %bb2.i.i, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i.i
   ret void
 }
 
-; Function Attrs: cold noinline noreturn nounwind nonlazybind uwtable
-declare void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() unnamed_addr #7
+; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
+declare void @_ZN4core9panicking16panic_in_cleanup17h3a71e11aab290168E() unnamed_addr #6
 
 ; Function Attrs: cold nonlazybind uwtable
-declare void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4) unnamed_addr #5
+declare void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4) unnamed_addr #7
 
 ; Function Attrs: nonlazybind uwtable
-define internal noundef zeroext i1 @"_ZN76_$LT$std..sync..poison..PoisonError$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17hcd9b7264d41c7796E"(ptr noalias nocapture readonly align 8 %self, ptr noalias noundef align 8 dereferenceable(64) %f) unnamed_addr #0 {
+define internal noundef zeroext i1 @"_ZN76_$LT$std..sync..poison..PoisonError$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h526d2dcbc6bb64c4E"(ptr noalias nocapture readonly align 8 %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #5 {
 start:
-  %_4 = alloca %"core::fmt::builders::DebugStruct<'_, '_>", align 8
+  %_4 = alloca [16 x i8], align 8
   call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %_4)
-  call void @_ZN4core3fmt9Formatter12debug_struct17h25d18a4919a4601dE(ptr noalias nocapture noundef nonnull sret(%"core::fmt::builders::DebugStruct<'_, '_>") dereferenceable(16) %_4, ptr noalias noundef nonnull align 8 dereferenceable(64) %f, ptr noalias noundef nonnull readonly align 1 @alloc_8e2410b80645266732854088d21653bc, i64 noundef 11)
-  %0 = call noundef zeroext i1 @_ZN4core3fmt8builders11DebugStruct21finish_non_exhaustive17hbbf976ff9776bd36E(ptr noalias noundef nonnull align 8 dereferenceable(16) %_4)
+  call void @_ZN4core3fmt9Formatter12debug_struct17h3cf7ec2b63636bfbE(ptr noalias nocapture noundef nonnull sret([16 x i8]) align 8 dereferenceable(16) %_4, ptr noalias noundef nonnull align 8 dereferenceable(24) %f, ptr noalias noundef nonnull readonly align 1 @alloc_8e2410b80645266732854088d21653bc, i64 noundef 11)
+  %_0 = call noundef zeroext i1 @_ZN4core3fmt8builders11DebugStruct21finish_non_exhaustive17hb47d4b892255f260E(ptr noalias noundef nonnull align 8 dereferenceable(16) %_4)
   call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %_4)
-  ret i1 %0
+  ret i1 %_0
 }
 
 ; Function Attrs: nonlazybind uwtable
-declare void @_ZN4core3fmt9Formatter12debug_struct17h25d18a4919a4601dE(ptr noalias nocapture noundef sret(%"core::fmt::builders::DebugStruct<'_, '_>") dereferenceable(16), ptr noalias noundef align 8 dereferenceable(64), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #0
+declare void @_ZN4core3fmt9Formatter12debug_struct17h3cf7ec2b63636bfbE(ptr dead_on_unwind noalias nocapture noundef writable sret([16 x i8]) align 8 dereferenceable(16), ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #5
 
 ; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @_ZN4core3fmt8builders11DebugStruct21finish_non_exhaustive17hbbf976ff9776bd36E(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #0
+declare noundef zeroext i1 @_ZN4core3fmt8builders11DebugStruct21finish_non_exhaustive17hb47d4b892255f260E(ptr noalias noundef align 8 dereferenceable(16)) unnamed_addr #5
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @"_ZN4core3ptr84drop_in_place$LT$std..sync..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h4af61b2e0de4b3f5E"(ptr %_1.0.val, i8 %_1.8.val) unnamed_addr #0 {
+declare noundef zeroext i1 @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E"(ptr noalias noundef readonly align 4 dereferenceable(4), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #5
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #5
+
+; Function Attrs: nonlazybind uwtable
+define internal fastcc void @"_ZN4core3ptr92drop_in_place$LT$std..sync..poison..mutex..MutexGuard$LT$driver..src..driver..HouseT$GT$$GT$17h31dfbf85c2f2f5f2E"(ptr %_1.0.val, i8 %_1.8.val) unnamed_addr #5 {
 start:
   %0 = icmp ne ptr %_1.0.val, null
   tail call void @llvm.assume(i1 %0)
-  %_3.i = getelementptr inbounds %"std::sync::mutex::Mutex<src::driver::HouseT>", ptr %_1.0.val, i64 0, i32 1
-  %_5.not.i.i = icmp eq i8 %_1.8.val, 0
-  br i1 %_5.not.i.i, label %bb2.i.i, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i
+  %_3.i = getelementptr inbounds nuw i8, ptr %_1.0.val, i64 4
+  %_3.i.i = trunc nuw i8 %_1.8.val to i1
+  br i1 %_3.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i, label %bb1.i.i
 
-bb2.i.i:                                          ; preds = %start
-  %1 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h3a54c5bda48c7da9E monotonic, align 8, !noalias !83
-  %_1.i.i.i = and i64 %1, 9223372036854775807
-  %2 = icmp eq i64 %_1.i.i.i, 0
-  br i1 %2, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i, label %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i
+bb1.i.i:                                          ; preds = %start
+  %1 = load atomic i64, ptr @_ZN3std9panicking11panic_count18GLOBAL_PANIC_COUNT17h68513fe1f52737d0E monotonic, align 8
+  %_7.i.i = and i64 %1, 9223372036854775807
+  %2 = icmp eq i64 %_7.i.i, 0
+  br i1 %2, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i, label %bb6.i.i, !prof !20
 
-_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i: ; preds = %bb2.i.i
-  %3 = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17h3429ce5c53077a80E(), !noalias !83
-  br i1 %3, label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i, label %bb4.i.i
+bb6.i.i:                                          ; preds = %bb1.i.i
+  %_6.i.i = tail call noundef zeroext i1 @_ZN3std9panicking11panic_count17is_zero_slow_path17hcac29b5a5f725478E()
+  br i1 %_6.i.i, label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i, label %bb2.i.i
 
-bb4.i.i:                                          ; preds = %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i
-  store atomic i8 1, ptr %_3.i monotonic, align 4, !noalias !83
-  br label %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i
+bb2.i.i:                                          ; preds = %bb6.i.i
+  store atomic i8 1, ptr %_3.i monotonic, align 1
+  br label %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i
 
-_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i: ; preds = %bb4.i.i, %_ZN3std9panicking11panic_count13count_is_zero17ha5671c4a6c54af4aE.exit.i.i, %bb2.i.i, %start
-  %4 = atomicrmw xchg ptr %_1.0.val, i32 0 release, align 4, !noalias !83
-  %5 = icmp eq i32 %4, 2
-  br i1 %5, label %bb3.i, label %"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E.exit"
+_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i: ; preds = %bb2.i.i, %bb6.i.i, %bb1.i.i, %start
+  %3 = atomicrmw xchg ptr %_1.0.val, i32 0 release, align 4
+  %_8.i = icmp eq i32 %3, 2
+  br i1 %_8.i, label %bb2.i, label %"_ZN87_$LT$std..sync..poison..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hb3a17befa868d6aaE.exit", !prof !16
 
-bb3.i:                                            ; preds = %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i
-  tail call void @_ZN3std3sys4unix5locks11futex_mutex5Mutex4wake17heeac318d850ee859E(ptr noundef nonnull align 4 %_1.0.val), !noalias !83
-  br label %"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E.exit"
+bb2.i:                                            ; preds = %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i
+  tail call void @_ZN3std3sys4sync5mutex5futex5Mutex4wake17h59069fe120ac72ecE(ptr noundef nonnull align 4 %_1.0.val)
+  br label %"_ZN87_$LT$std..sync..poison..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hb3a17befa868d6aaE.exit"
 
-"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E.exit": ; preds = %bb3.i, %_ZN3std4sync6poison4Flag4done17h5022d2ee3d5965afE.exit.i
+"_ZN87_$LT$std..sync..poison..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17hb3a17befa868d6aaE.exit": ; preds = %bb2.i, %_ZN3std4sync6poison4Flag4done17h92e6f23703149bd8E.exit.i
   ret void
 }
-
-; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE"(ptr noalias noundef readonly align 4 dereferenceable(4), ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
-
-; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #8
+declare void @llvm.assume(i1 noundef) #10
 
-; Function Attrs: nonlazybind uwtable
+; Function Attrs: nounwind nonlazybind uwtable
 define void @run(i32 noundef %extra_bedrooms) unnamed_addr #0 {
 start:
-  tail call fastcc void @_ZN6driver3src6driver3run17h07a60c493f14838cE(i32 noundef %extra_bedrooms)
+  tail call fastcc void @_ZN6driver3src6driver3run17h930b874690d1cd85E(i32 noundef %extra_bedrooms) #11
   ret void
 }
 
-attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #1 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #2 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #1 = { mustprogress nofree nounwind nonlazybind willreturn memory(argmem: read) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #2 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
 attributes #3 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
 attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #6 = { cold noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #7 = { cold noinline noreturn nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #8 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #9 = { noreturn }
-attributes #10 = { noinline }
-attributes #11 = { noinline noreturn nounwind }
+attributes #5 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #6 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #7 = { cold nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #8 = { cold noinline nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #9 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #10 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #11 = { nounwind }
+attributes #12 = { cold noreturn nounwind }
+attributes #13 = { noreturn }
+attributes #14 = { cold }
 
-!llvm.module.flags = !{!0, !1}
+!llvm.ident = !{!0}
+!llvm.module.flags = !{!1, !2}
 
-!0 = !{i32 8, !"PIC Level", i32 2}
-!1 = !{i32 2, !"RtLibUseGOT", i32 1}
-!2 = !{!3}
-!3 = distinct !{!3, !4, !"_ZN6driver3src6driver16driver_from_cstr17h1498d1a53b108a6fE: argument 0"}
-!4 = distinct !{!4, !"_ZN6driver3src6driver16driver_from_cstr17h1498d1a53b108a6fE"}
-!5 = !{!6}
-!6 = distinct !{!6, !7, !"_ZN6driver3src6driver9parse_val17h85c4af774015232dE: %s.0"}
-!7 = distinct !{!7, !"_ZN6driver3src6driver9parse_val17h85c4af774015232dE"}
-!8 = !{!9}
-!9 = distinct !{!9, !10, !"_ZN6driver3src6driver11parse_bytes17h04964986aab61b07E: %bytes.0"}
-!10 = distinct !{!10, !"_ZN6driver3src6driver11parse_bytes17h04964986aab61b07E"}
-!11 = !{!9, !6, !3}
-!12 = !{!13, !14}
-!13 = distinct !{!13, !10, !"_ZN6driver3src6driver11parse_bytes17h04964986aab61b07E: %val"}
-!14 = distinct !{!14, !7, !"_ZN6driver3src6driver9parse_val17h85c4af774015232dE: %val"}
-!15 = !{}
-!16 = !{!"branch_weights", i32 2000, i32 1}
-!17 = !{!9, !13, !6, !14}
-!18 = !{!19}
-!19 = distinct !{!19, !20, !"_ZN4core3fmt9Arguments9new_const17h00a508d8cf4830ceE: argument 0"}
-!20 = distinct !{!20, !"_ZN4core3fmt9Arguments9new_const17h00a508d8cf4830ceE"}
-!21 = !{!22}
-!22 = distinct !{!22, !23, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE: argument 0"}
-!23 = distinct !{!23, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE"}
-!24 = !{!25, !22}
-!25 = distinct !{!25, !26, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E: argument 0"}
-!26 = distinct !{!26, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E"}
-!27 = !{!28}
-!28 = distinct !{!28, !29, !"_ZN6driver3src6driver9add_floor17he85eb5f3e469ae8cE: %house"}
-!29 = distinct !{!29, !"_ZN6driver3src6driver9add_floor17he85eb5f3e469ae8cE"}
-!30 = !{!31, !33}
-!31 = distinct !{!31, !32, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: %self"}
-!32 = distinct !{!32, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E"}
-!33 = distinct !{!33, !32, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: argument 1"}
-!34 = !{!31}
-!35 = !{!36}
-!36 = distinct !{!36, !37, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!37 = distinct !{!37, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
-!38 = !{!39}
-!39 = distinct !{!39, !40, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE: argument 0"}
-!40 = distinct !{!40, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE"}
-!41 = !{!42, !39}
-!42 = distinct !{!42, !43, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E: argument 0"}
-!43 = distinct !{!43, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E"}
-!44 = !{!45, !47}
-!45 = distinct !{!45, !46, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: %self"}
-!46 = distinct !{!46, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E"}
-!47 = distinct !{!47, !46, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: argument 1"}
-!48 = !{!45}
-!49 = !{!50}
-!50 = distinct !{!50, !51, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!51 = distinct !{!51, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
-!52 = !{!53}
-!53 = distinct !{!53, !54, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE: argument 0"}
-!54 = distinct !{!54, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE"}
-!55 = !{!56, !53}
-!56 = distinct !{!56, !57, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E: argument 0"}
-!57 = distinct !{!57, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E"}
-!58 = !{!59}
-!59 = distinct !{!59, !60, !"_ZN6driver3src6driver12add_bedrooms17h372b766cc7aab3f2E: %house"}
-!60 = distinct !{!60, !"_ZN6driver3src6driver12add_bedrooms17h372b766cc7aab3f2E"}
-!61 = !{!62, !64}
-!62 = distinct !{!62, !63, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: %self"}
-!63 = distinct !{!63, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E"}
-!64 = distinct !{!64, !63, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: argument 1"}
-!65 = !{!62}
-!66 = !{!67}
-!67 = distinct !{!67, !68, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!68 = distinct !{!68, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
-!69 = !{!70}
-!70 = distinct !{!70, !71, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE: argument 0"}
-!71 = distinct !{!71, !"_ZN3std4sync5mutex14Mutex$LT$T$GT$4lock17he602fbb6bd54bedeE"}
-!72 = !{!73, !70}
-!73 = distinct !{!73, !74, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E: argument 0"}
-!74 = distinct !{!74, !"_ZN3std4sync5mutex19MutexGuard$LT$T$GT$3new17h66f9ece7b372df00E"}
-!75 = !{!76, !78}
-!76 = distinct !{!76, !77, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: %self"}
-!77 = distinct !{!77, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E"}
-!78 = distinct !{!78, !77, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h9c1b301d6b469585E: argument 1"}
-!79 = !{!76}
-!80 = !{!81}
-!81 = distinct !{!81, !82, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!82 = distinct !{!82, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
-!83 = !{!84}
-!84 = distinct !{!84, !85, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!85 = distinct !{!85, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
-!86 = !{i64 8}
-!87 = !{i8 0, i8 2}
-!88 = !{!89}
-!89 = distinct !{!89, !90, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E: %self"}
-!90 = distinct !{!90, !"_ZN79_$LT$std..sync..mutex..MutexGuard$LT$T$GT$$u20$as$u20$core..ops..drop..Drop$GT$4drop17h7406ef8cde001e66E"}
+!0 = !{!"rustc version 1.89.0-nightly (4d08223c0 2025-05-31)"}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 2, !"RtLibUseGOT", i32 1}
+!3 = !{!4}
+!4 = distinct !{!4, !5, !"_ZN6driver3src6driver16driver_from_cstr17hb272b24c6066e348E: argument 0"}
+!5 = distinct !{!5, !"_ZN6driver3src6driver16driver_from_cstr17hb272b24c6066e348E"}
+!6 = !{!7, !9, !4}
+!7 = distinct !{!7, !8, !"_ZN6driver3src6driver11parse_bytes17h89ad6d2778f2e3d2E: %bytes.0"}
+!8 = distinct !{!8, !"_ZN6driver3src6driver11parse_bytes17h89ad6d2778f2e3d2E"}
+!9 = distinct !{!9, !10, !"_ZN6driver3src6driver9parse_val17he1853c42aa21eccaE: %s.0"}
+!10 = distinct !{!10, !"_ZN6driver3src6driver9parse_val17he1853c42aa21eccaE"}
+!11 = !{!12, !13}
+!12 = distinct !{!12, !8, !"_ZN6driver3src6driver11parse_bytes17h89ad6d2778f2e3d2E: %val"}
+!13 = distinct !{!13, !10, !"_ZN6driver3src6driver9parse_val17he1853c42aa21eccaE: %val"}
+!14 = !{}
+!15 = !{!"branch_weights", i32 2002, i32 2000}
+!16 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!17 = !{!18}
+!18 = distinct !{!18, !19, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E: %_0"}
+!19 = distinct !{!19, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E"}
+!20 = !{!"branch_weights", !"expected", i32 2000, i32 1}
+!21 = !{!22, !24}
+!22 = distinct !{!22, !23, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: %self"}
+!23 = distinct !{!23, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E"}
+!24 = distinct !{!24, !23, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: argument 1"}
+!25 = !{!22}
+!26 = !{!27}
+!27 = distinct !{!27, !28, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E: %_0"}
+!28 = distinct !{!28, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E"}
+!29 = !{!30, !32}
+!30 = distinct !{!30, !31, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: %self"}
+!31 = distinct !{!31, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E"}
+!32 = distinct !{!32, !31, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: argument 1"}
+!33 = !{!30}
+!34 = !{!35}
+!35 = distinct !{!35, !36, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E: %_0"}
+!36 = distinct !{!36, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E"}
+!37 = !{!38, !40}
+!38 = distinct !{!38, !39, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: %self"}
+!39 = distinct !{!39, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E"}
+!40 = distinct !{!40, !39, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: argument 1"}
+!41 = !{!38}
+!42 = !{!43}
+!43 = distinct !{!43, !44, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E: %_0"}
+!44 = distinct !{!44, !"_ZN3std4sync6poison5mutex14Mutex$LT$T$GT$4lock17h09c2c7af7758a0e8E"}
+!45 = !{!46, !48}
+!46 = distinct !{!46, !47, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: %self"}
+!47 = distinct !{!47, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E"}
+!48 = distinct !{!48, !47, !"_ZN4core6result19Result$LT$T$C$E$GT$6unwrap17h5ec0d2e675a6c497E: argument 1"}
+!49 = !{!46}
+!50 = !{i64 8}
+!51 = !{i8 0, i8 2}

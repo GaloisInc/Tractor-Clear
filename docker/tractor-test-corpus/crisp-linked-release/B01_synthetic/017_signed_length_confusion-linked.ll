@@ -3,21 +3,16 @@ source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
-%"core::fmt::Arguments<'_>" = type { { ptr, i64 }, { ptr, i64 }, { ptr, i64 } }
-%"alloc::borrow::Cow<'_, str>" = type { i64, [3 x i64] }
-%"alloc::vec::Vec<u8>" = type { { i64, ptr }, i64 }
-%"alloc::borrow::Cow<'_, str>::Owned" = type { [1 x i64], %"alloc::string::String" }
-%"alloc::string::String" = type { %"alloc::vec::Vec<u8>" }
-%"alloc::borrow::Cow<'_, str>::Borrowed" = type { [1 x i64], { ptr, i64 } }
+@alloc_7d60a25fc0bfd58af0b94503a2e427c2 = private unnamed_addr constant [130 x i8] c"/root/.rustup/toolchains/nightly-2025-06-01-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/iter/traits/iterator.rs", align 1
+@alloc_35569030e71980b015c27f7720aa518b = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_7d60a25fc0bfd58af0b94503a2e427c2, [16 x i8] c"\82\00\00\00\00\00\00\00\EB\07\00\00\09\00\00\00" }>, align 8
+@__rust_no_alloc_shim_is_unstable = external global i8
+@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant [13 x i8] c"src/driver.rs", align 1
+@alloc_49a1e817e911805af64bbc7efb390101 = private unnamed_addr constant [1 x i8] c"\0A", align 1
+@alloc_9771be2481f51be410bd2ac520d18601 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr inttoptr (i64 1 to ptr), [8 x i8] zeroinitializer, ptr @alloc_49a1e817e911805af64bbc7efb390101, [8 x i8] c"\01\00\00\00\00\00\00\00" }>, align 8
+@alloc_afd671cf9aaa87bbe5b36f38aab360df = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00%\00\00\00\0D\00\00\00" }>, align 8
 
-@alloc_513570631223a12912d85da2bec3b15a = private unnamed_addr constant <{}> zeroinitializer, align 8
-@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant <{ [13 x i8] }> <{ [13 x i8] c"src/driver.rs" }>, align 1
-@alloc_49a1e817e911805af64bbc7efb390101 = private unnamed_addr constant <{ [1 x i8] }> <{ [1 x i8] c"\0A" }>, align 1
-@alloc_4ed11f17954caf7854f80f02ae34907e = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @alloc_513570631223a12912d85da2bec3b15a, [8 x i8] zeroinitializer, ptr @alloc_49a1e817e911805af64bbc7efb390101, [8 x i8] c"\01\00\00\00\00\00\00\00" }>, align 8
-@alloc_168723e81cc5988541d34dd0d45c3ffd = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00%\00\00\00\09\00\00\00" }>, align 8
-
-; Function Attrs: nonlazybind uwtable
-define void @driver(i32 noundef %data) unnamed_addr #0 {
+; Function Attrs: nounwind nonlazybind uwtable
+define void @driver(i32 noundef %data) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
   %dest.i = alloca [100 x i8], align 1
   %source.i = alloca [100 x i8], align 1
@@ -25,32 +20,47 @@ start:
   call void @llvm.lifetime.start.p0(i64 100, ptr nonnull %dest.i)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(100) %dest.i, i8 0, i64 100, i1 false)
   call void @llvm.memset.p0.i64(ptr noundef nonnull align 1 dereferenceable(99) %source.i, i8 65, i64 99, i1 false)
-  %source.i.99.sroa_idx = getelementptr inbounds i8, ptr %source.i, i64 99
+  %source.i.99.sroa_idx = getelementptr inbounds nuw i8, ptr %source.i, i64 99
   store i8 0, ptr %source.i.99.sroa_idx, align 1
-  %_15.i = icmp slt i32 %data, 100
-  br i1 %_15.i, label %bb6.i, label %_ZN6driver3src6driver6driver17hc0bc6ac92c19e797E.exit
+  %_8.i = icmp slt i32 %data, 100
+  br i1 %_8.i, label %bb3.i, label %bb6.i
 
-bb6.i:                                            ; preds = %start
+bb6.i:                                            ; preds = %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E.exit.i", %start
+  invoke fastcc void @_ZN6driver3src6driver10print_line17hce5742867a84b987E(ptr noalias noundef nonnull readonly align 1 %dest.i, i64 noundef 100)
+          to label %bb1 unwind label %terminate
+
+bb3.i:                                            ; preds = %start
   %n.i = sext i32 %data to i64
-  %_9.i.i.i = icmp ugt i32 %data, 100
-  br i1 %_9.i.i.i, label %bb3.i.i.i, label %bb8.i
+  %_8.i4.i = icmp ugt i32 %data, 100
+  br i1 %_8.i4.i, label %bb1.i5.i, label %"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E.exit.i", !prof !3
 
-bb3.i.i.i:                                        ; preds = %bb6.i
-  tail call void @_ZN4core5slice5index24slice_end_index_len_fail17h63e54c65524702d3E(i64 noundef %n.i, i64 noundef 100, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_168723e81cc5988541d34dd0d45c3ffd) #13, !noalias !2
+bb1.i5.i:                                         ; preds = %bb3.i
+  invoke void @_ZN4core5slice5index24slice_end_index_len_fail17hd84ff26ab0d77b57E(i64 noundef range(i64 -2147483648, 100) %n.i, i64 noundef 100, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_afd671cf9aaa87bbe5b36f38aab360df) #11
+          to label %.noexc1 unwind label %terminate
+
+.noexc1:                                          ; preds = %bb1.i5.i
   unreachable
 
-bb8.i:                                            ; preds = %bb6.i
-  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %dest.i, ptr nonnull align 1 %source.i, i64 %n.i, i1 false), !alias.scope !7
-  %0 = getelementptr inbounds [100 x i8], ptr %dest.i, i64 0, i64 %n.i
+"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E.exit.i": ; preds = %bb3.i
+  call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %dest.i, ptr nonnull readonly align 1 %source.i, i64 range(i64 -2147483648, 100) %n.i, i1 false), !alias.scope !4
+  %0 = getelementptr inbounds nuw i8, ptr %dest.i, i64 %n.i
   store i8 0, ptr %0, align 1
-  br label %_ZN6driver3src6driver6driver17hc0bc6ac92c19e797E.exit
+  br label %bb6.i
 
-_ZN6driver3src6driver6driver17hc0bc6ac92c19e797E.exit: ; preds = %bb8.i, %start
-  call fastcc void @_ZN6driver3src6driver10print_line17hefe604fbeb35bb21E(ptr noalias noundef nonnull readonly align 1 %dest.i, i64 noundef 100)
+terminate:                                        ; preds = %bb1.i5.i, %bb6.i
+  %1 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #12
+  unreachable
+
+bb1:                                              ; preds = %bb6.i
   call void @llvm.lifetime.end.p0(i64 100, ptr nonnull %dest.i)
   call void @llvm.lifetime.end.p0(i64 100, ptr nonnull %source.i)
   ret void
 }
+
+; Function Attrs: nounwind nonlazybind uwtable
+declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #1
@@ -58,351 +68,267 @@ declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #1
 ; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: write)
 declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #2
 
-; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core5slice5index24slice_end_index_len_fail17h63e54c65524702d3E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #3
-
-; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #4
-
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_ZN6driver3src6driver10print_line17hefe604fbeb35bb21E(ptr noalias noundef nonnull readonly align 1 %line.0, i64 noundef %line.1) unnamed_addr #0 personality ptr @rust_eh_personality {
+define internal fastcc void @_ZN6driver3src6driver10print_line17hce5742867a84b987E(ptr noalias noundef nonnull readonly align 1 %line.0, i64 noundef %line.1) unnamed_addr #3 personality ptr @rust_eh_personality {
 start:
-  %_22 = alloca [1 x { ptr, ptr }], align 8
-  %_18 = alloca %"core::fmt::Arguments<'_>", align 8
-  %s = alloca %"alloc::borrow::Cow<'_, str>", align 8
-  %bytes = alloca %"alloc::vec::Vec<u8>", align 8
-  %0 = getelementptr inbounds i8, ptr %line.0, i64 %line.1
-  %_10.i13.i = icmp eq i64 %line.1, 0
-  br i1 %_10.i13.i, label %.thread, label %bb7.i
+  %_16 = alloca [16 x i8], align 8
+  %_14 = alloca [48 x i8], align 8
+  %s = alloca [24 x i8], align 8
+  %_21 = getelementptr inbounds nuw i8, ptr %line.0, i64 %line.1
+  %_6.i7.i = icmp samesign eq i64 %line.1, 0
+  br i1 %_6.i7.i, label %_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit, label %bb7.i
 
 bb7.i:                                            ; preds = %bb10.i, %start
-  %i.015.i = phi i64 [ %_24.0.i, %bb10.i ], [ 0, %start ]
-  %self1.i1214.i = phi ptr [ %2, %bb10.i ], [ %line.0, %start ]
-  %.val.i = load i8, ptr %self1.i1214.i, align 1, !noalias !11, !noundef !14
-  %1 = icmp eq i8 %.val.i, 0
-  br i1 %1, label %3, label %bb10.i
+  %i.sroa.0.09.i = phi i64 [ %_20.0.i, %bb10.i ], [ 0, %start ]
+  %_18.i68.i = phi ptr [ %_18.i.i, %bb10.i ], [ %line.0, %start ]
+  %.val.i = load i8, ptr %_18.i68.i, align 1, !noalias !8, !noundef !11
+  %_0.i.i = icmp eq i8 %.val.i, 0
+  br i1 %_0.i.i, label %bb9.i, label %bb10.i
 
 bb10.i:                                           ; preds = %bb7.i
-  %2 = getelementptr inbounds i8, ptr %self1.i1214.i, i64 1
-  %_24.0.i = add nuw i64 %i.015.i, 1
-  %_10.i.i = icmp eq ptr %2, %0
-  br i1 %_10.i.i, label %.thread, label %bb7.i
+  %_18.i.i = getelementptr inbounds nuw i8, ptr %_18.i68.i, i64 1
+  %_20.0.i = add nuw i64 %i.sroa.0.09.i, 1
+  %_6.i.i = icmp eq ptr %_18.i.i, %_21
+  br i1 %_6.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit", label %bb7.i
 
-.thread:                                          ; preds = %bb10.i, %start
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %bytes)
-  br label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h7479efb3a80beccaE.exit"
+bb9.i:                                            ; preds = %bb7.i
+  %cond.i = icmp ult i64 %i.sroa.0.09.i, %line.1
+  tail call void @llvm.assume(i1 %cond.i)
+  br label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit"
 
-3:                                                ; preds = %bb7.i
-  %_20.i = icmp ult i64 %i.015.i, %line.1
-  tail call void @llvm.assume(i1 %_20.i)
-  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %bytes)
-  br label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h7479efb3a80beccaE.exit"
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit": ; preds = %bb9.i, %bb10.i
+  %_0.sroa.0.0.i = phi i64 [ %i.sroa.0.09.i, %bb9.i ], [ %line.1, %bb10.i ]
+  %_14.i.i.i.i.i.i.i.i = icmp slt i64 %_0.sroa.0.0.i, 0
+  br i1 %_14.i.i.i.i.i.i.i.i, label %bb3.i.i.i.i.i, label %bb18.i.i.i.i.i.i
 
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h7479efb3a80beccaE.exit": ; preds = %3, %.thread
-  %4 = phi i64 [ %line.1, %.thread ], [ %i.015.i, %3 ]
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !15)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !18)
-  %_5.i.i.i = icmp eq i64 %4, 0
-  br i1 %_5.i.i.i, label %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h5819d0e0bc90b406E.exit.i.i.thread.i.i", label %bb6.i.i.i
+bb18.i.i.i.i.i.i:                                 ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit"
+  %0 = icmp eq i64 %_0.sroa.0.0.i, 0
+  br i1 %0, label %_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17ha864946350da034aE.exit.i.i.i.i.i.i"
 
-"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h5819d0e0bc90b406E.exit.i.i.thread.i.i": ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h7479efb3a80beccaE.exit"
-  store i64 0, ptr %bytes, align 8, !alias.scope !21
-  %5 = getelementptr inbounds { i64, ptr }, ptr %bytes, i64 0, i32 1
-  store ptr inttoptr (i64 1 to ptr), ptr %5, align 8, !alias.scope !21
-  br label %"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E.exit"
+"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17ha864946350da034aE.exit.i.i.i.i.i.i": ; preds = %bb18.i.i.i.i.i.i
+  %1 = load volatile i8, ptr @__rust_no_alloc_shim_is_unstable, align 1, !noalias !12
+  %_0.i.i.i.i.i.i.i.i.i = tail call noalias noundef ptr @_RNvCs6pHQJ60SlNr_7___rustc12___rust_alloc(i64 noundef range(i64 1, 0) %_0.sroa.0.0.i, i64 noundef range(i64 1, -9223372036854775807) 1) #13, !noalias !12
+  %2 = icmp eq ptr %_0.i.i.i.i.i.i.i.i.i, null
+  br i1 %2, label %bb3.i.i.i.i.i, label %bb11.i.i.i.i.i.i.preheader.i.i.i
 
-bb6.i.i.i:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h7479efb3a80beccaE.exit"
-  %_5.i.i.i.i = icmp sgt i64 %4, -1
-  %.sroa.2.0.i.i.i.i = zext i1 %_5.i.i.i.i to i64
-  br i1 %_5.i.i.i.i, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17h0ede5791e563b317E.exit.i.i.i", label %bb7.i.i.i
+bb11.i.i.i.i.i.i.preheader.i.i.i:                 ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17ha864946350da034aE.exit.i.i.i.i.i.i"
+  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %_0.i.i.i.i.i.i.i.i.i, ptr nonnull align 1 %line.0, i64 %_0.sroa.0.0.i, i1 false), !noalias !23
+  br label %_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit
 
-bb7.i.i.i:                                        ; preds = %bb6.i.i.i
-  tail call void @_ZN5alloc7raw_vec17capacity_overflow17h485163a5bdbafde6E() #13, !noalias !21
+bb3.i.i.i.i.i:                                    ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17ha864946350da034aE.exit.i.i.i.i.i.i", %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit"
+  %_4.sroa.4.0.ph.i.i.i.i.i = phi i64 [ 1, %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17ha864946350da034aE.exit.i.i.i.i.i.i" ], [ 0, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17h91fe24c3a22f660cE.exit" ]
+  tail call void @_ZN5alloc7raw_vec12handle_error17hf6feaf7a9d148ddbE(i64 noundef %_4.sroa.4.0.ph.i.i.i.i.i, i64 %_0.sroa.0.0.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_35569030e71980b015c27f7720aa518b) #11, !noalias !34
   unreachable
 
-"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17h0ede5791e563b317E.exit.i.i.i": ; preds = %bb6.i.i.i
-  %6 = tail call noundef ptr @__rust_alloc(i64 noundef %4, i64 noundef %.sroa.2.0.i.i.i.i) #14, !noalias !21
-  %7 = icmp eq ptr %6, null
-  br i1 %7, label %bb17.i.i.i, label %bb3.i.i.i.i.i.preheader.i.i
-
-bb17.i.i.i:                                       ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17h0ede5791e563b317E.exit.i.i.i"
-  tail call void @_ZN5alloc5alloc18handle_alloc_error17h944707b833928a89E(i64 noundef %4, i64 noundef %.sroa.2.0.i.i.i.i) #13, !noalias !21
-  unreachable
-
-bb3.i.i.i.i.i.preheader.i.i:                      ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$8allocate17h0ede5791e563b317E.exit.i.i.i"
-  store i64 %4, ptr %bytes, align 8, !alias.scope !21
-  %8 = getelementptr inbounds { i64, ptr }, ptr %bytes, i64 0, i32 1
-  store ptr %6, ptr %8, align 8, !alias.scope !21
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !22)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !25)
-  tail call void @llvm.memcpy.p0.p0.i64(ptr nonnull align 1 %6, ptr nonnull align 1 %line.0, i64 %4, i1 false), !noalias !28
-  br label %"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E.exit"
-
-"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E.exit": ; preds = %bb3.i.i.i.i.i.preheader.i.i, %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h5819d0e0bc90b406E.exit.i.i.thread.i.i"
-  %_1.val1.i = phi ptr [ inttoptr (i64 1 to ptr), %"_ZN5alloc3vec16Vec$LT$T$C$A$GT$7reserve17h5819d0e0bc90b406E.exit.i.i.thread.i.i" ], [ %6, %bb3.i.i.i.i.i.preheader.i.i ]
-  %9 = getelementptr inbounds %"alloc::vec::Vec<u8>", ptr %bytes, i64 0, i32 1
-  store i64 %4, ptr %9, align 8, !alias.scope !35, !noalias !36
-  call void @llvm.lifetime.start.p0(i64 32, ptr nonnull %s)
-  invoke void @_ZN5alloc6string6String15from_utf8_lossy17ha1c038adfffc592eE(ptr noalias nocapture noundef nonnull sret(%"alloc::borrow::Cow<'_, str>") dereferenceable(32) %s, ptr noalias noundef nonnull readonly align 1 %_1.val1.i, i64 noundef %4)
+_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit: ; preds = %bb11.i.i.i.i.i.i.preheader.i.i.i, %bb18.i.i.i.i.i.i, %start
+  %3 = phi i1 [ true, %bb18.i.i.i.i.i.i ], [ false, %bb11.i.i.i.i.i.i.preheader.i.i.i ], [ true, %start ]
+  %_0.sroa.0.0.i2225 = phi i64 [ 0, %bb18.i.i.i.i.i.i ], [ %_0.sroa.0.0.i, %bb11.i.i.i.i.i.i.preheader.i.i.i ], [ 0, %start ]
+  %4 = phi ptr [ inttoptr (i64 1 to ptr), %bb18.i.i.i.i.i.i ], [ %_0.i.i.i.i.i.i.i.i.i, %bb11.i.i.i.i.i.i.preheader.i.i.i ], [ inttoptr (i64 1 to ptr), %start ]
+  call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %s)
+  invoke void @_ZN5alloc6string6String15from_utf8_lossy17h19307853f57efd1aE(ptr noalias nocapture noundef nonnull sret([24 x i8]) align 8 dereferenceable(24) %s, ptr noalias noundef nonnull readonly align 1 %4, i64 noundef %_0.sroa.0.0.i2225)
           to label %bb3 unwind label %cleanup
 
-bb8:                                              ; preds = %cleanup5, %cleanup
-  %.pn = phi { ptr, i32 } [ %10, %cleanup ], [ %11, %cleanup5 ]
-  invoke fastcc void @"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h2f3ab2678dd910f2E"(ptr noundef nonnull %bytes) #15
-          to label %bb9 unwind label %terminate
+bb8:                                              ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i", %cleanup1, %cleanup1, %cleanup
+  %.pn = phi { ptr, i32 } [ %5, %cleanup ], [ %10, %cleanup1 ], [ %10, %cleanup1 ], [ %10, %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i" ]
+  br i1 %3, label %bb9, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i"
 
-cleanup:                                          ; preds = %"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E.exit"
+"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i": ; preds = %bb8
+  call void @_RNvCs6pHQJ60SlNr_7___rustc14___rust_dealloc(ptr noundef nonnull %4, i64 noundef %_0.sroa.0.0.i2225, i64 noundef range(i64 1, -9223372036854775807) 1) #13
+  br label %bb9
+
+cleanup:                                          ; preds = %_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit
+  %5 = landingpad { ptr, i32 }
+          cleanup
+  br label %bb8
+
+bb3:                                              ; preds = %_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE.exit
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_14)
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %_16)
+  store ptr %s, ptr %_16, align 8
+  %_17.sroa.4.0..sroa_idx = getelementptr inbounds nuw i8, ptr %_16, i64 8
+  store ptr @"_ZN66_$LT$alloc..borrow..Cow$LT$B$GT$$u20$as$u20$core..fmt..Display$GT$3fmt17h78b1bc63aa23ccd8E", ptr %_17.sroa.4.0..sroa_idx, align 8
+  store ptr @alloc_9771be2481f51be410bd2ac520d18601, ptr %_14, align 8
+  %6 = getelementptr inbounds nuw i8, ptr %_14, i64 8
+  store i64 2, ptr %6, align 8
+  %7 = getelementptr inbounds nuw i8, ptr %_14, i64 32
+  store ptr null, ptr %7, align 8
+  %8 = getelementptr inbounds nuw i8, ptr %_14, i64 16
+  store ptr %_16, ptr %8, align 8
+  %9 = getelementptr inbounds nuw i8, ptr %_14, i64 24
+  store i64 1, ptr %9, align 8
+  invoke void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_14)
+          to label %bb4 unwind label %cleanup1
+
+cleanup1:                                         ; preds = %bb3
   %10 = landingpad { ptr, i32 }
           cleanup
-  br label %bb8
+  %s.val = load i64, ptr %s, align 8, !range !35, !noundef !11
+  switch i64 %s.val, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i" [
+    i64 -9223372036854775808, label %bb8
+    i64 0, label %bb8
+  ]
 
-cleanup5:                                         ; preds = %bb3
-  %11 = landingpad { ptr, i32 }
-          cleanup
-  call fastcc void @"_ZN4core3ptr50drop_in_place$LT$alloc..borrow..Cow$LT$str$GT$$GT$17h84e8bf7bd79c0738E"(ptr noundef nonnull %s) #15
+"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i": ; preds = %cleanup1
+  %11 = getelementptr inbounds nuw i8, ptr %s, i64 8
+  %s.val7 = load ptr, ptr %11, align 8, !nonnull !11, !noundef !11
+  call void @_RNvCs6pHQJ60SlNr_7___rustc14___rust_dealloc(ptr noundef nonnull %s.val7, i64 noundef %s.val, i64 noundef range(i64 1, -9223372036854775807) 1) #13
   br label %bb8
-
-bb3:                                              ; preds = %"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E.exit"
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_18)
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %_22)
-  store ptr %s, ptr %_22, align 8
-  %12 = getelementptr inbounds { ptr, ptr }, ptr %_22, i64 0, i32 1
-  store ptr @"_ZN66_$LT$alloc..borrow..Cow$LT$B$GT$$u20$as$u20$core..fmt..Display$GT$3fmt17h027a3c0aef3dfa13E", ptr %12, align 8
-  %13 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_18, i64 0, i32 1
-  store ptr @alloc_4ed11f17954caf7854f80f02ae34907e, ptr %13, align 8, !alias.scope !37, !noalias !40
-  %14 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_18, i64 0, i32 1, i32 1
-  store i64 2, ptr %14, align 8, !alias.scope !37, !noalias !40
-  store ptr null, ptr %_18, align 8, !alias.scope !37, !noalias !40
-  %15 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_18, i64 0, i32 2
-  store ptr %_22, ptr %15, align 8, !alias.scope !37, !noalias !40
-  %16 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_18, i64 0, i32 2, i32 1
-  store i64 1, ptr %16, align 8, !alias.scope !37, !noalias !40
-  invoke void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_18)
-          to label %bb4 unwind label %cleanup5
 
 bb4:                                              ; preds = %bb3
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_18)
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %_22)
-  %_2.i = load i64, ptr %s, align 8, !range !42, !noundef !14
-  %17 = icmp eq i64 %_2.i, 0
-  br i1 %17, label %bb5, label %bb2.i
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_14)
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %_16)
+  %s.val8 = load i64, ptr %s, align 8, !range !35, !noundef !11
+  switch i64 %s.val8, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i13" [
+    i64 -9223372036854775808, label %bb5
+    i64 0, label %bb5
+  ]
 
-bb2.i:                                            ; preds = %bb4
-  %18 = getelementptr inbounds %"alloc::borrow::Cow<'_, str>::Owned", ptr %s, i64 0, i32 1
-  %_1.val.i.i.i = load i64, ptr %18, align 8, !noundef !14
-  %_3.i.i.i.i.i.i = icmp eq i64 %_1.val.i.i.i, 0
-  br i1 %_3.i.i.i.i.i.i, label %bb5, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i.i"
-
-"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i.i": ; preds = %bb2.i
-  %19 = getelementptr inbounds %"alloc::borrow::Cow<'_, str>::Owned", ptr %s, i64 0, i32 1, i32 0, i32 0, i32 1
-  %_1.val1.i.i.i = load ptr, ptr %19, align 8, !nonnull !14
-  call void @__rust_dealloc(ptr noundef nonnull %_1.val1.i.i.i, i64 noundef %_1.val.i.i.i, i64 noundef 1) #14
+"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i13": ; preds = %bb4
+  %12 = getelementptr inbounds nuw i8, ptr %s, i64 8
+  %s.val9 = load ptr, ptr %12, align 8, !nonnull !11, !noundef !11
+  call void @_RNvCs6pHQJ60SlNr_7___rustc14___rust_dealloc(ptr noundef nonnull %s.val9, i64 noundef %s.val8, i64 noundef range(i64 1, -9223372036854775807) 1) #13
   br label %bb5
 
-terminate:                                        ; preds = %bb8
-  %20 = landingpad { ptr, i32 }
-          cleanup
-  call void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() #16
-  unreachable
+bb5:                                              ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i.i.i13", %bb4, %bb4
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %s)
+  br i1 %3, label %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h025371873c479429E.exit16", label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i15"
 
-bb5:                                              ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i.i", %bb2.i, %bb4
-  call void @llvm.lifetime.end.p0(i64 32, ptr nonnull %s)
-  %_3.i.i.i.i = icmp eq i64 %4, 0
-  br i1 %_3.i.i.i.i, label %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h2f3ab2678dd910f2E.exit", label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i"
+"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i15": ; preds = %bb5
+  call void @_RNvCs6pHQJ60SlNr_7___rustc14___rust_dealloc(ptr noundef nonnull %4, i64 noundef %_0.sroa.0.0.i2225, i64 noundef range(i64 1, -9223372036854775807) 1) #13
+  br label %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h025371873c479429E.exit16"
 
-"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i": ; preds = %bb5
-  call void @__rust_dealloc(ptr noundef nonnull %_1.val1.i, i64 noundef %4, i64 noundef 1) #14
-  br label %"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h2f3ab2678dd910f2E.exit"
-
-"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h2f3ab2678dd910f2E.exit": ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i", %bb5
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %bytes)
+"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h025371873c479429E.exit16": ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i15", %bb5
   ret void
 
-bb9:                                              ; preds = %bb8
+bb9:                                              ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17h7217d66c53497d6eE.exit.i.i.i4.i", %bb8
   resume { ptr, i32 } %.pn
 }
+
+; Function Attrs: cold noinline noreturn nonlazybind uwtable
+declare void @_ZN4core5slice5index24slice_end_index_len_fail17hd84ff26ab0d77b57E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #4
+
+; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: readwrite)
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #5
+
+; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
+declare void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() unnamed_addr #6
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #1
 
-; Function Attrs: nonlazybind uwtable
-declare noundef i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
-
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #5
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #6
-
-; Function Attrs: noreturn nonlazybind uwtable
-declare void @_ZN5alloc7raw_vec17capacity_overflow17h485163a5bdbafde6E() unnamed_addr #7
+declare void @llvm.assume(i1 noundef) #7
 
 ; Function Attrs: nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable
-declare noalias noundef ptr @__rust_alloc(i64 noundef, i64 allocalign noundef) unnamed_addr #8
+declare noalias noundef ptr @_RNvCs6pHQJ60SlNr_7___rustc12___rust_alloc(i64 noundef, i64 allocalign noundef) unnamed_addr #8
 
-; Function Attrs: cold noreturn nonlazybind uwtable
-declare void @_ZN5alloc5alloc18handle_alloc_error17h944707b833928a89E(i64 noundef, i64 noundef) unnamed_addr #9
-
-; Function Attrs: nonlazybind uwtable
-declare void @_ZN5alloc6string6String15from_utf8_lossy17ha1c038adfffc592eE(ptr noalias nocapture noundef sret(%"alloc::borrow::Cow<'_, str>") dereferenceable(32), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #0
+; Function Attrs: cold minsize noreturn nonlazybind optsize uwtable
+declare void @_ZN5alloc7raw_vec12handle_error17hf6feaf7a9d148ddbE(i64 noundef range(i64 0, -9223372036854775807), i64, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #9
 
 ; Function Attrs: nonlazybind uwtable
-define internal fastcc void @"_ZN4core3ptr46drop_in_place$LT$alloc..vec..Vec$LT$u8$GT$$GT$17h2f3ab2678dd910f2E"(ptr nocapture noundef readonly %_1) unnamed_addr #0 personality ptr @rust_eh_personality {
-bb4:
-  %_1.val = load i64, ptr %_1, align 8, !noundef !14
-  %_3.i.i.i = icmp eq i64 %_1.val, 0
-  br i1 %_3.i.i.i, label %"_ZN4core3ptr53drop_in_place$LT$alloc..raw_vec..RawVec$LT$u8$GT$$GT$17h799fd6c75ecaaf5eE.exit", label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i"
-
-"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i": ; preds = %bb4
-  %0 = getelementptr i8, ptr %_1, i64 8
-  %_1.val1 = load ptr, ptr %0, align 8, !nonnull !14
-  tail call void @__rust_dealloc(ptr noundef nonnull %_1.val1, i64 noundef %_1.val, i64 noundef 1) #14
-  br label %"_ZN4core3ptr53drop_in_place$LT$alloc..raw_vec..RawVec$LT$u8$GT$$GT$17h799fd6c75ecaaf5eE.exit"
-
-"_ZN4core3ptr53drop_in_place$LT$alloc..raw_vec..RawVec$LT$u8$GT$$GT$17h799fd6c75ecaaf5eE.exit": ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i", %bb4
-  ret void
-}
-
-; Function Attrs: nounwind nonlazybind uwtable
-define internal fastcc void @"_ZN4core3ptr50drop_in_place$LT$alloc..borrow..Cow$LT$str$GT$$GT$17h84e8bf7bd79c0738E"(ptr nocapture noundef readonly %_1) unnamed_addr #10 personality ptr @rust_eh_personality {
-start:
-  %_2 = load i64, ptr %_1, align 8, !range !42, !noundef !14
-  %0 = icmp eq i64 %_2, 0
-  br i1 %0, label %bb1, label %bb2
-
-bb1:                                              ; preds = %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i", %bb2, %start
-  ret void
-
-bb2:                                              ; preds = %start
-  %1 = getelementptr inbounds %"alloc::borrow::Cow<'_, str>::Owned", ptr %_1, i64 0, i32 1
-  %_1.val.i.i = load i64, ptr %1, align 8, !noundef !14
-  %_3.i.i.i.i.i = icmp eq i64 %_1.val.i.i, 0
-  br i1 %_3.i.i.i.i.i, label %bb1, label %"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i"
-
-"_ZN63_$LT$alloc..alloc..Global$u20$as$u20$core..alloc..Allocator$GT$10deallocate17he8928256f518c172E.exit.i.i.i.i": ; preds = %bb2
-  %2 = getelementptr %"alloc::borrow::Cow<'_, str>::Owned", ptr %_1, i64 0, i32 1, i32 0, i32 0, i32 1
-  %_1.val1.i.i = load ptr, ptr %2, align 8, !nonnull !14
-  tail call void @__rust_dealloc(ptr noundef nonnull %_1.val1.i.i, i64 noundef %_1.val.i.i, i64 noundef 1) #14
-  br label %bb1
-}
-
-; Function Attrs: nonlazybind uwtable
-define internal noundef zeroext i1 @"_ZN66_$LT$alloc..borrow..Cow$LT$B$GT$$u20$as$u20$core..fmt..Display$GT$3fmt17h027a3c0aef3dfa13E"(ptr noalias nocapture noundef readonly align 8 dereferenceable(32) %self, ptr noalias noundef align 8 dereferenceable(64) %f) unnamed_addr #0 {
-start:
-  %_3 = load i64, ptr %self, align 8, !range !42, !noundef !14
-  %trunc.not = icmp eq i64 %_3, 0
-  %b = getelementptr inbounds %"alloc::borrow::Cow<'_, str>::Borrowed", ptr %self, i64 0, i32 1
-  %b.val = load ptr, ptr %b, align 8
-  %0 = getelementptr %"alloc::borrow::Cow<'_, str>::Borrowed", ptr %self, i64 0, i32 1, i32 1
-  %1 = getelementptr %"alloc::borrow::Cow<'_, str>::Owned", ptr %self, i64 0, i32 1, i32 0, i32 0, i32 1
-  %o.val = load ptr, ptr %1, align 8
-  %2 = getelementptr %"alloc::borrow::Cow<'_, str>::Owned", ptr %self, i64 0, i32 1, i32 0, i32 1
-  %b.val.sink = select i1 %trunc.not, ptr %b.val, ptr %o.val
-  %.val = load i64, ptr %0, align 8
-  %.val3 = load i64, ptr %2, align 8
-  %b.val1 = select i1 %trunc.not, i64 %.val, i64 %.val3
-  %3 = tail call noundef zeroext i1 @"_ZN42_$LT$str$u20$as$u20$core..fmt..Display$GT$3fmt17h3810e0e68cb69985E"(ptr noalias noundef nonnull readonly align 1 %b.val.sink, i64 noundef %b.val1, ptr noalias noundef nonnull align 8 dereferenceable(64) %f)
-  ret i1 %3
-}
-
-; Function Attrs: nonlazybind uwtable
-declare void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef readonly dereferenceable(48)) unnamed_addr #0
+declare void @_ZN5alloc6string6String15from_utf8_lossy17h19307853f57efd1aE(ptr dead_on_unwind noalias nocapture noundef writable sret([24 x i8]) align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #3
 
 ; Function Attrs: nounwind nonlazybind allockind("free") uwtable
-declare void @__rust_dealloc(ptr allocptr noundef, i64 noundef, i64 noundef) unnamed_addr #11
-
-; Function Attrs: cold noinline noreturn nounwind nonlazybind uwtable
-declare void @_ZN4core9panicking19panic_cannot_unwind17h629e1da841ab4abfE() unnamed_addr #12
+declare void @_RNvCs6pHQJ60SlNr_7___rustc14___rust_dealloc(ptr allocptr noundef, i64 noundef, i64 noundef) unnamed_addr #10
 
 ; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN42_$LT$str$u20$as$u20$core..fmt..Display$GT$3fmt17h3810e0e68cb69985E"(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
-
-; Function Attrs: nonlazybind uwtable
-define void @printLine(ptr noundef %line) unnamed_addr #0 {
+define internal noundef zeroext i1 @"_ZN66_$LT$alloc..borrow..Cow$LT$B$GT$$u20$as$u20$core..fmt..Display$GT$3fmt17h78b1bc63aa23ccd8E"(ptr noalias nocapture noundef readonly align 8 dereferenceable(24) %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #3 {
 start:
-  %0 = icmp eq ptr %line, null
-  br i1 %0, label %bb1, label %bb4
-
-bb1:                                              ; preds = %start
-  tail call fastcc void @_ZN6driver3src6driver10print_line17hefe604fbeb35bb21E(ptr noalias noundef nonnull readonly align 1 @alloc_513570631223a12912d85da2bec3b15a, i64 noundef 0)
-  br label %bb8
-
-bb4:                                              ; preds = %bb4, %start
-  %len.0 = phi i64 [ %3, %bb4 ], [ 0, %start ]
-  %1 = getelementptr inbounds i8, ptr %line, i64 %len.0
-  %_5 = load i8, ptr %1, align 1, !noundef !14
-  %2 = icmp eq i8 %_5, 0
-  %3 = add i64 %len.0, 1
-  br i1 %2, label %bb6, label %bb4
-
-bb6:                                              ; preds = %bb4
-  tail call fastcc void @_ZN6driver3src6driver10print_line17hefe604fbeb35bb21E(ptr noalias noundef nonnull readonly align 1 %line, i64 noundef %len.0)
-  br label %bb8
-
-bb8:                                              ; preds = %bb6, %bb1
-  ret void
+  %0 = getelementptr inbounds nuw i8, ptr %self, i64 8
+  %_6.0 = load ptr, ptr %0, align 8, !nonnull !11, !noundef !11
+  %1 = getelementptr inbounds nuw i8, ptr %self, i64 16
+  %_6.1 = load i64, ptr %1, align 8, !noundef !11
+  %2 = tail call noundef zeroext i1 @"_ZN42_$LT$str$u20$as$u20$core..fmt..Display$GT$3fmt17h9d04789eca9f9363E"(ptr noalias noundef nonnull readonly align 1 %_6.0, i64 noundef %_6.1, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  ret i1 %2
 }
 
-attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+; Function Attrs: nonlazybind uwtable
+declare void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef align 8 dereferenceable(48)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN42_$LT$str$u20$as$u20$core..fmt..Display$GT$3fmt17h9d04789eca9f9363E"(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nounwind nonlazybind uwtable
+define void @printLine(ptr noundef %line) unnamed_addr #0 personality ptr @rust_eh_personality {
+start:
+  %0 = icmp eq ptr %line, null
+  br i1 %0, label %bb6.invoke, label %bb4
+
+terminate:                                        ; preds = %bb6.invoke
+  %1 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  tail call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #12
+  unreachable
+
+bb8:                                              ; preds = %bb6.invoke
+  ret void
+
+bb4:                                              ; preds = %bb4, %start
+  %len.sroa.0.0 = phi i64 [ %3, %bb4 ], [ 0, %start ]
+  %_6 = getelementptr inbounds nuw i8, ptr %line, i64 %len.sroa.0.0
+  %_5 = load i8, ptr %_6, align 1, !noundef !11
+  %2 = icmp eq i8 %_5, 0
+  %3 = add i64 %len.sroa.0.0, 1
+  br i1 %2, label %bb6.invoke, label %bb4
+
+bb6.invoke:                                       ; preds = %bb4, %start
+  %4 = phi ptr [ inttoptr (i64 1 to ptr), %start ], [ %line, %bb4 ]
+  %5 = phi i64 [ 0, %start ], [ %len.sroa.0.0, %bb4 ]
+  invoke fastcc void @_ZN6driver3src6driver10print_line17hce5742867a84b987E(ptr noalias noundef nonnull readonly align 1 %4, i64 noundef %5)
+          to label %bb8 unwind label %terminate
+}
+
+attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #1 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
 attributes #2 = { nocallback nofree nounwind willreturn memory(argmem: write) }
-attributes #3 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #4 = { nocallback nofree nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
-attributes #6 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #7 = { noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #3 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #4 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #5 = { nocallback nofree nounwind willreturn memory(argmem: readwrite) }
+attributes #6 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #7 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
 attributes #8 = { nounwind nonlazybind allockind("alloc,uninitialized,aligned") allocsize(0) uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #9 = { cold noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #10 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #11 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #12 = { cold noinline noreturn nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #13 = { noreturn }
-attributes #14 = { nounwind }
-attributes #15 = { noinline }
-attributes #16 = { noinline noreturn nounwind }
+attributes #9 = { cold minsize noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #10 = { nounwind nonlazybind allockind("free") uwtable "alloc-family"="__rust_alloc" "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #11 = { noreturn }
+attributes #12 = { cold noreturn nounwind }
+attributes #13 = { nounwind }
 
-!llvm.module.flags = !{!0, !1}
+!llvm.ident = !{!0}
+!llvm.module.flags = !{!1, !2}
 
-!0 = !{i32 8, !"PIC Level", i32 2}
-!1 = !{i32 2, !"RtLibUseGOT", i32 1}
-!2 = !{!3, !5}
-!3 = distinct !{!3, !4, !"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17hc44c333bdd97ad1eE: %slice.0"}
-!4 = distinct !{!4, !"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17hc44c333bdd97ad1eE"}
-!5 = distinct !{!5, !6, !"_ZN108_$LT$core..ops..range..RangeTo$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17hb1e4f543ab6168dfE: %slice.0"}
-!6 = distinct !{!6, !"_ZN108_$LT$core..ops..range..RangeTo$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$9index_mut17hb1e4f543ab6168dfE"}
-!7 = !{!8, !10}
-!8 = distinct !{!8, !9, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h92e3d33ef814df4bE: %self.0"}
-!9 = distinct !{!9, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h92e3d33ef814df4bE"}
-!10 = distinct !{!10, !9, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h92e3d33ef814df4bE: %src.0"}
-!11 = !{!12}
-!12 = distinct !{!12, !13, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8position17h5bbd106beb73a5b3E: %self"}
-!13 = distinct !{!13, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8position17h5bbd106beb73a5b3E"}
-!14 = !{}
-!15 = !{!16}
-!16 = distinct !{!16, !17, !"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E: argument 0"}
-!17 = distinct !{!17, !"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h319363eb4dd2ecd0E"}
-!18 = !{!19}
-!19 = distinct !{!19, !20, !"_ZN111_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$9from_iter17h35a94a8de6235e47E: %_10"}
-!20 = distinct !{!20, !"_ZN111_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$9from_iter17h35a94a8de6235e47E"}
-!21 = !{!19, !16}
-!22 = !{!23}
-!23 = distinct !{!23, !24, !"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17haac338d5f26e2cbdE: %self"}
-!24 = distinct !{!24, !"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17haac338d5f26e2cbdE"}
-!25 = !{!26}
-!26 = distinct !{!26, !27, !"_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17hcfbb606da60b8be3E: %self"}
-!27 = distinct !{!27, !"_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17hcfbb606da60b8be3E"}
-!28 = !{!29, !31, !33, !26, !23, !19, !16}
-!29 = distinct !{!29, !30, !"_ZN4core4iter6traits8iterator8Iterator4fold17h41ae0d074e36c587E: %f"}
-!30 = distinct !{!30, !"_ZN4core4iter6traits8iterator8Iterator4fold17h41ae0d074e36c587E"}
-!31 = distinct !{!31, !32, !"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h99735706102f6616E: %g"}
-!32 = distinct !{!32, !"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h99735706102f6616E"}
-!33 = distinct !{!33, !34, !"_ZN4core4iter6traits8iterator8Iterator8for_each17hb88b0944edc53072E: %f"}
-!34 = distinct !{!34, !"_ZN4core4iter6traits8iterator8Iterator8for_each17hb88b0944edc53072E"}
-!35 = !{!26, !23, !19, !16}
-!36 = !{!29, !31, !33}
-!37 = !{!38}
-!38 = distinct !{!38, !39, !"_ZN4core3fmt9Arguments6new_v117h6b8d181e540b6a4fE: argument 0"}
-!39 = distinct !{!39, !"_ZN4core3fmt9Arguments6new_v117h6b8d181e540b6a4fE"}
-!40 = !{!41}
-!41 = distinct !{!41, !39, !"_ZN4core3fmt9Arguments6new_v117h6b8d181e540b6a4fE: %args.0"}
-!42 = !{i64 0, i64 2}
+!0 = !{!"rustc version 1.89.0-nightly (4d08223c0 2025-05-31)"}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 2, !"RtLibUseGOT", i32 1}
+!3 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!4 = !{!5, !7}
+!5 = distinct !{!5, !6, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E: %self.0"}
+!6 = distinct !{!6, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E"}
+!7 = distinct !{!7, !6, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h2f37a4b790d81407E: %src.0"}
+!8 = !{!9}
+!9 = distinct !{!9, !10, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8position17hef9e20b4b69119adE: %self"}
+!10 = distinct !{!10, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$8position17hef9e20b4b69119adE"}
+!11 = !{}
+!12 = !{!13, !15, !17, !19, !21}
+!13 = distinct !{!13, !14, !"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$15try_allocate_in17h453c57d8c6e5ed9aE: %_0"}
+!14 = distinct !{!14, !"_ZN5alloc7raw_vec20RawVecInner$LT$A$GT$15try_allocate_in17h453c57d8c6e5ed9aE"}
+!15 = distinct !{!15, !16, !"_ZN111_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$9from_iter17h8142dedfe7b11924E: %_0"}
+!16 = distinct !{!16, !"_ZN111_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter_nested..SpecFromIterNested$LT$T$C$I$GT$$GT$9from_iter17h8142dedfe7b11924E"}
+!17 = distinct !{!17, !18, !"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17he63980cd18d2c167E: %_0"}
+!18 = distinct !{!18, !"_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17he63980cd18d2c167E"}
+!19 = distinct !{!19, !20, !"_ZN95_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$core..iter..traits..collect..FromIterator$LT$T$GT$$GT$9from_iter17h6f7f414ee7d4ab45E: %_0"}
+!20 = distinct !{!20, !"_ZN95_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$core..iter..traits..collect..FromIterator$LT$T$GT$$GT$9from_iter17h6f7f414ee7d4ab45E"}
+!21 = distinct !{!21, !22, !"_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE: %_0"}
+!22 = distinct !{!22, !"_ZN4core4iter6traits8iterator8Iterator7collect17h9c5e0335c7d8994cE"}
+!23 = !{!24, !26, !28, !30, !32, !15, !17, !19, !21}
+!24 = distinct !{!24, !25, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17hae117661f0b67365E: %f"}
+!25 = distinct !{!25, !"_ZN91_$LT$core..slice..iter..Iter$LT$T$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17hae117661f0b67365E"}
+!26 = distinct !{!26, !27, !"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h1f7c3b87cc6e946fE: %g"}
+!27 = distinct !{!27, !"_ZN102_$LT$core..iter..adapters..map..Map$LT$I$C$F$GT$$u20$as$u20$core..iter..traits..iterator..Iterator$GT$4fold17h1f7c3b87cc6e946fE"}
+!28 = distinct !{!28, !29, !"_ZN4core4iter6traits8iterator8Iterator8for_each17he59993eaa5a1096fE: %f"}
+!29 = distinct !{!29, !"_ZN4core4iter6traits8iterator8Iterator8for_each17he59993eaa5a1096fE"}
+!30 = distinct !{!30, !31, !"_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17h9e23f43ba09450d7E: %self"}
+!31 = distinct !{!31, !"_ZN5alloc3vec16Vec$LT$T$C$A$GT$14extend_trusted17h9e23f43ba09450d7E"}
+!32 = distinct !{!32, !33, !"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17hbad7323f16ec36afE: %self"}
+!33 = distinct !{!33, !"_ZN97_$LT$alloc..vec..Vec$LT$T$C$A$GT$$u20$as$u20$alloc..vec..spec_extend..SpecExtend$LT$T$C$I$GT$$GT$11spec_extend17hbad7323f16ec36afE"}
+!34 = !{!15, !17, !19, !21}
+!35 = !{i64 0, i64 -9223372036854775807}

@@ -3,823 +3,888 @@ source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
-; ASSERT EQ: i1 1 = call i1 @run_test_1()
+@alloc_f5ffd2fd1476bab43ad89fb40c72d0c5 = private unnamed_addr constant [10 x i8] c"src/lib.rs", align 1
+@alloc_01834febb96bb3b2ecdf68fdb9883a08 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_f5ffd2fd1476bab43ad89fb40c72d0c5, [16 x i8] c"\0A\00\00\00\00\00\00\002\00\00\00(\00\00\00" }>, align 8
+@alloc_06097f05bdd1e88215a50196fe634b00 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_f5ffd2fd1476bab43ad89fb40c72d0c5, [16 x i8] c"\0A\00\00\00\00\00\00\00@\00\00\00\19\00\00\00" }>, align 8
 
-%"src::lib::TflacMd5" = type { i32, [1 x i32], i64, [72 x i8] }
-%"src::lib::Tflac" = type { %"src::lib::TflacMd5", i32, i32 }
-
-@alloc_f5ffd2fd1476bab43ad89fb40c72d0c5 = private unnamed_addr constant <{ [10 x i8] }> <{ [10 x i8] c"src/lib.rs" }>, align 1
-@alloc_60ace58d293c4f67c90027ee6b5d3871 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_f5ffd2fd1476bab43ad89fb40c72d0c5, [16 x i8] c"\0A\00\00\00\00\00\00\002\00\00\00(\00\00\00" }>, align 8
-@alloc_9d318b027e3578c7a1555638383b7d7e = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_f5ffd2fd1476bab43ad89fb40c72d0c5, [16 x i8] c"\0A\00\00\00\00\00\00\00@\00\00\00\12\00\00\00" }>, align 8
-
-; Function Attrs: nonlazybind uwtable
-define void @tflac_md5_addsample(ptr nocapture noundef %m, i32 noundef %bits, i64 noundef %val) unnamed_addr #0 {
+; Function Attrs: nounwind nonlazybind uwtable
+define void @tflac_md5_addsample(ptr nocapture noundef %m, i32 noundef %bits, i64 noundef %val) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !2)
-  %0 = getelementptr inbounds %"src::lib::TflacMd5", ptr %m, i64 0, i32 2
-  %self.i = load i64, ptr %0, align 8, !alias.scope !2, !noundef !5
-  %rhs.i = zext i32 %bits to i64
-  %_4.i = add i64 %self.i, %rhs.i
-  store i64 %_4.i, ptr %0, align 8, !alias.scope !2
+  %0 = getelementptr inbounds nuw i8, ptr %m, i64 8
+  %_5.i = load i64, ptr %0, align 8, !alias.scope !3, !noundef !6
+  %_6.i = zext i32 %bits to i64
+  %_4.i = add i64 %_5.i, %_6.i
+  store i64 %_4.i, ptr %0, align 8, !alias.scope !3
   %1 = lshr i32 %bits, 3
-  %self1.i = load i32, ptr %m, align 8, !alias.scope !2, !noundef !5
-  %pos2.i = and i32 %self1.i, 63
-  %self2.i = getelementptr inbounds %"src::lib::TflacMd5", ptr %m, i64 0, i32 3
-  %_13.i = zext i32 %pos2.i to i64
-  %2 = getelementptr inbounds i8, ptr %self2.i, i64 %_13.i
-  store i64 %val, ptr %2, align 1, !alias.scope !6
-  %_16.i = add i32 %self1.i, %1
-  store i32 %_16.i, ptr %m, align 8, !alias.scope !2
+  %_9.i = load i32, ptr %m, align 8, !alias.scope !3, !noundef !6
+  %pos2.i = and i32 %_9.i, 63
+  %_12.i = getelementptr inbounds nuw i8, ptr %m, i64 16
+  %_14.i = zext nneg i32 %pos2.i to i64
+  %_15.i.i = getelementptr inbounds nuw i8, ptr %_12.i, i64 %_14.i
+  store i64 %val, ptr %_15.i.i, align 1, !alias.scope !7
+  %_16.i = add i32 %_9.i, %1
+  store i32 %_16.i, ptr %m, align 8, !alias.scope !3
   %_19.i = icmp ugt i32 %_16.i, 63
-  br i1 %_19.i, label %bb2.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit
+  br i1 %_19.i, label %bb2.i, label %bb1
 
 bb2.i:                                            ; preds = %start
   %_21.i = and i32 %_16.i, 63
-  store i32 %_21.i, ptr %m, align 8, !alias.scope !2
-  %3 = icmp eq i32 %_21.i, 0
-  br i1 %3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit, label %bb4.preheader.i
+  store i32 %_21.i, ptr %m, align 8, !alias.scope !3
+  %2 = icmp eq i32 %_21.i, 0
+  br i1 %2, label %bb1, label %bb4.preheader.i
 
 bb4.preheader.i:                                  ; preds = %bb2.i
-  %4 = zext i32 %_21.i to i64
+  %3 = zext nneg i32 %_21.i to i64
+  %_31.i.first_iter = icmp samesign ult i32 %_21.i, 9
   br label %bb4.i
 
 bb4.i:                                            ; preds = %bb6.i, %bb4.preheader.i
-  %indvars.iv.i = phi i64 [ %4, %bb4.preheader.i ], [ %indvars.iv.next.i, %bb6.i ]
-  %5 = add nuw nsw i64 %indvars.iv.i, 63
-  %_32.i = icmp ult i64 %indvars.iv.i, 9
-  br i1 %_32.i, label %bb6.i, label %panic.i, !prof !11
+  %indvars.iv.i = phi i64 [ %3, %bb4.preheader.i ], [ %5, %bb6.i ]
+  %4 = add nuw nsw i64 %indvars.iv.i, 63
+  br i1 %_31.i.first_iter, label %bb6.i, label %panic.i
 
 panic.i:                                          ; preds = %bb4.i
-  tail call void @_ZN4core9panicking18panic_bounds_check17h8fef77d0859e3526E(i64 noundef %5, i64 noundef 72, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_60ace58d293c4f67c90027ee6b5d3871) #6, !noalias !2
+  invoke void @_ZN4core9panicking18panic_bounds_check17h7c2540e5d63c3dbdE(i64 noundef %4, i64 noundef 72, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_01834febb96bb3b2ecdf68fdb9883a08) #6
+          to label %.noexc unwind label %terminate
+
+.noexc:                                           ; preds = %panic.i
   unreachable
 
 bb6.i:                                            ; preds = %bb4.i
-  %indvars.iv.next.i = add nsw i64 %indvars.iv.i, -1
-  %_33.i = and i64 %indvars.iv.next.i, 4294967295
-  %6 = getelementptr inbounds %"src::lib::TflacMd5", ptr %m, i64 0, i32 3, i64 %5
-  %_27.i = load i8, ptr %6, align 1, !alias.scope !2, !noundef !5
-  %7 = getelementptr inbounds %"src::lib::TflacMd5", ptr %m, i64 0, i32 3, i64 %_33.i
-  store i8 %_27.i, ptr %7, align 1, !alias.scope !2
-  %8 = icmp eq i64 %_33.i, 0
-  br i1 %8, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit, label %bb4.i
+  %5 = add nsw i64 %indvars.iv.i, -1
+  %6 = getelementptr inbounds nuw i8, ptr %_12.i, i64 %4
+  %_27.i = load i8, ptr %6, align 1, !alias.scope !3, !noundef !6
+  %7 = getelementptr inbounds nuw i8, ptr %_12.i, i64 %5
+  store i8 %_27.i, ptr %7, align 1, !alias.scope !3
+  %.wide.i = icmp eq i64 %5, 0
+  br i1 %.wide.i, label %bb1, label %bb4.i
 
-_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit: ; preds = %bb6.i, %bb2.i, %start
+terminate:                                        ; preds = %panic.i
+  %8 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  tail call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #7
+  unreachable
+
+bb1:                                              ; preds = %bb6.i, %bb2.i, %start
   ret void
 }
 
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #1
+; Function Attrs: nounwind nonlazybind uwtable
+declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
 
-; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core9panicking18panic_bounds_check17h8fef77d0859e3526E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #2
+; Function Attrs: cold minsize noinline noreturn nonlazybind optsize uwtable
+declare void @_ZN4core9panicking18panic_bounds_check17h7c2540e5d63c3dbdE(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #1
 
-; Function Attrs: mustprogress nofree nosync nounwind nonlazybind willreturn memory(argmem: write, inaccessiblemem: readwrite) uwtable
-define void @tflac_pack_u64le(ptr nocapture noundef writeonly %d, i64 noundef %n) unnamed_addr #3 {
-start:
+; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
+declare void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() unnamed_addr #2
+
+; Function Attrs: mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable
+define void @tflac_pack_u64le(ptr nocapture noundef writeonly initializes((0, 8)) %d, i64 noundef %n) unnamed_addr #3 personality ptr @rust_eh_personality {
+bb1:
   store i64 %n, ptr %d, align 1, !alias.scope !12
   ret void
 }
 
-; Function Attrs: nonlazybind uwtable
-define noundef i32 @update_md5(ptr nocapture noundef %t, ptr nocapture noundef readonly %samples) unnamed_addr #0 {
+; Function Attrs: nounwind nonlazybind uwtable
+define noundef i32 @update_md5(ptr nocapture noundef %t, ptr nocapture noundef readonly %samples) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
-  %0 = getelementptr inbounds %"src::lib::Tflac", ptr %t, i64 0, i32 1
-  %self = load i32, ptr %0, align 8, !noundef !5
-  %1 = getelementptr inbounds %"src::lib::Tflac", ptr %t, i64 0, i32 2
-  %rhs = load i32, ptr %1, align 4, !noundef !5
-  %_5 = mul i32 %rhs, %self
+  %0 = getelementptr inbounds nuw i8, ptr %t, i64 88
+  %_6 = load i32, ptr %0, align 8, !noundef !6
+  %1 = getelementptr inbounds nuw i8, ptr %t, i64 92
+  %_7 = load i32, ptr %1, align 4, !noundef !6
+  %_5 = mul i32 %_7, %_6
+  %sample_len = zext i32 %_5 to i64
   tail call void @llvm.experimental.noalias.scope.decl(metadata !17)
   tail call void @llvm.experimental.noalias.scope.decl(metadata !20)
-  %2 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 2
-  %self2.i.i = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3
-  %_9.i.i = icmp ult i32 %_5, 8
-  br i1 %_9.i.i, label %bb3.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.i"
+  %2 = getelementptr inbounds nuw i8, ptr %t, i64 8
+  %_12.i.i = getelementptr inbounds nuw i8, ptr %t, i64 16
+  %_8.i.i = icmp ult i32 %_5, 8
+  br i1 %_8.i.i, label %bb1.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i", !prof !22
 
-bb3.i.i:                                          ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i, %start
-  %_15.lcssa.i = phi i64 [ 8, %start ], [ 40, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i ], [ 72, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i ], [ 104, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i ], [ 136, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i ]
-  %sample_len = zext i32 %_5 to i64
-  tail call void @_ZN4core5slice5index24slice_end_index_len_fail17h63e54c65524702d3E(i64 noundef %_15.lcssa.i, i64 noundef %sample_len, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_9d318b027e3578c7a1555638383b7d7e) #6, !noalias !22
+bb1.i.i:                                          ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, %start
+  %_13.i.lcssa = phi i64 [ 8, %start ], [ 40, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i ], [ 72, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1 ], [ 104, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2 ], [ 136, %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3 ]
+  invoke void @_ZN4core5slice5index24slice_end_index_len_fail17hd84ff26ab0d77b57E(i64 noundef %_13.i.lcssa, i64 noundef range(i64 0, 4294967296) %sample_len, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_06097f05bdd1e88215a50196fe634b00) #6
+          to label %.noexc unwind label %terminate
+
+.noexc:                                           ; preds = %bb1.i.i
   unreachable
 
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.i": ; preds = %start
-  %.promoted.i = load i64, ptr %2, align 8, !alias.scope !25, !noalias !20
-  %t.promoted.i = load i32, ptr %t, align 8, !alias.scope !25, !noalias !20
-  %3 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 4
-  %_48.i = load i32, ptr %3, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %4 = and i32 %_48.i, 255
-  %_46.i = zext i32 %4 to i64
-  %_45.i = shl nuw nsw i64 %_46.i, 32
-  %_20.i = load i32, ptr %samples, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %5 = and i32 %_20.i, 255
-  %6 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 1
-  %_27.i = load i32, ptr %6, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %7 = shl i32 %_27.i, 8
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i": ; preds = %start
+  %3 = getelementptr inbounds nuw i8, ptr %samples, i64 16
+  %_39.i = load i32, ptr %3, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %4 = and i32 %_39.i, 255
+  %_37.i = zext nneg i32 %4 to i64
+  %_36.i = shl nuw nsw i64 %_37.i, 32
+  %_18.i = load i32, ptr %samples, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %5 = and i32 %_18.i, 255
+  %6 = getelementptr inbounds nuw i8, ptr %samples, i64 4
+  %_24.i = load i32, ptr %6, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %7 = shl i32 %_24.i, 8
   %8 = and i32 %7, 65280
-  %9 = or i32 %8, %5
-  %10 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 2
-  %_34.i = load i32, ptr %10, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %11 = shl i32 %_34.i, 16
+  %9 = or disjoint i32 %8, %5
+  %10 = getelementptr inbounds nuw i8, ptr %samples, i64 8
+  %_29.i = load i32, ptr %10, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %11 = shl i32 %_29.i, 16
   %12 = and i32 %11, 16711680
-  %13 = or i32 %9, %12
-  %14 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 3
-  %_41.i = load i32, ptr %14, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %15 = shl i32 %_41.i, 24
-  %16 = or i32 %13, %15
+  %13 = or disjoint i32 %9, %12
+  %14 = getelementptr inbounds nuw i8, ptr %samples, i64 12
+  %_34.i = load i32, ptr %14, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %15 = shl i32 %_34.i, 24
+  %16 = or disjoint i32 %13, %15
   %17 = zext i32 %16 to i64
-  %18 = or i64 %_45.i, %17
-  %19 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 5
-  %_55.i = load i32, ptr %19, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %20 = and i32 %_55.i, 255
-  %_53.i = zext i32 %20 to i64
-  %_52.i = shl nuw nsw i64 %_53.i, 40
-  %21 = or i64 %18, %_52.i
-  %22 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 6
-  %_62.i = load i32, ptr %22, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %23 = and i32 %_62.i, 255
-  %_60.i = zext i32 %23 to i64
-  %_59.i = shl nuw nsw i64 %_60.i, 48
-  %24 = or i64 %21, %_59.i
-  %25 = getelementptr inbounds [0 x i32], ptr %samples, i64 0, i64 7
-  %_69.i = load i32, ptr %25, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %_67.i = zext i32 %_69.i to i64
-  %_66.i = shl i64 %_67.i, 56
-  %26 = or i64 %24, %_66.i
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !28)
-  %_4.i.i = add i64 %.promoted.i, 64
-  store i64 %_4.i.i, ptr %2, align 8, !alias.scope !25, !noalias !20
-  %pos2.i.i = and i32 %t.promoted.i, 63
-  %_13.i.i = zext i32 %pos2.i.i to i64
-  %27 = getelementptr inbounds i8, ptr %self2.i.i, i64 %_13.i.i
-  store i64 %26, ptr %27, align 1, !alias.scope !29, !noalias !20
-  %_16.i.i = add i32 %t.promoted.i, 8
-  store i32 %_16.i.i, ptr %t, align 8, !alias.scope !25, !noalias !20
+  %18 = or disjoint i64 %_36.i, %17
+  %19 = getelementptr inbounds nuw i8, ptr %samples, i64 20
+  %_44.i = load i32, ptr %19, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %20 = and i32 %_44.i, 255
+  %_42.i = zext nneg i32 %20 to i64
+  %_41.i = shl nuw nsw i64 %_42.i, 40
+  %21 = or disjoint i64 %18, %_41.i
+  %22 = getelementptr inbounds nuw i8, ptr %samples, i64 24
+  %_49.i = load i32, ptr %22, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %23 = and i32 %_49.i, 255
+  %_47.i = zext nneg i32 %23 to i64
+  %_46.i = shl nuw nsw i64 %_47.i, 48
+  %24 = or disjoint i64 %21, %_46.i
+  %25 = getelementptr inbounds nuw i8, ptr %samples, i64 28
+  %_54.i = load i32, ptr %25, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %26 = and i32 %_54.i, 255
+  %_52.i = zext nneg i32 %26 to i64
+  %_51.i = shl nuw i64 %_52.i, 56
+  %27 = or disjoint i64 %24, %_51.i
+  %_5.i.i = load i64, ptr %2, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %_4.i.i = add i64 %_5.i.i, 64
+  store i64 %_4.i.i, ptr %2, align 8, !alias.scope !23, !noalias !20
+  %_9.i.i = load i32, ptr %t, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %pos2.i.i = and i32 %_9.i.i, 63
+  %_14.i19.i = zext nneg i32 %pos2.i.i to i64
+  %_15.i.i.i = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %_14.i19.i
+  store i64 %27, ptr %_15.i.i.i, align 1, !alias.scope !26, !noalias !20
+  %_16.i.i = add i32 %_9.i.i, 8
+  store i32 %_16.i.i, ptr %t, align 8, !alias.scope !23, !noalias !20
   %_19.i.i = icmp ugt i32 %_16.i.i, 63
-  br i1 %_19.i.i, label %bb2.i.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i
+  br i1 %_19.i.i, label %bb2.i.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i
 
-bb2.i.i:                                          ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.i"
+bb2.i.i:                                          ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i"
   %_21.i.i = and i32 %_16.i.i, 63
-  store i32 %_21.i.i, ptr %t, align 8, !alias.scope !25, !noalias !20
+  store i32 %_21.i.i, ptr %t, align 8, !alias.scope !23, !noalias !20
   %28 = icmp eq i32 %_21.i.i, 0
-  br i1 %28, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i, label %bb4.preheader.i.i
+  br i1 %28, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.preheader.i.i
 
 bb4.preheader.i.i:                                ; preds = %bb2.i.i
-  %29 = zext i32 %_21.i.i to i64
-  br label %bb4.i.i
+  %29 = zext nneg i32 %_21.i.i to i64
+  %_31.i.first_iter.i = icmp samesign ult i32 %_21.i.i, 9
+  br i1 %_31.i.first_iter.i, label %bb4.i.i.us.preheader, label %bb4.i.i
 
-bb4.i.i:                                          ; preds = %bb6.i.i, %bb4.preheader.i.i
-  %indvars.iv.i.i = phi i64 [ %29, %bb4.preheader.i.i ], [ %indvars.iv.next.i.i, %bb6.i.i ]
-  %30 = add nuw nsw i64 %indvars.iv.i.i, 63
-  %_32.i.i = icmp ult i64 %indvars.iv.i.i, 9
-  br i1 %_32.i.i, label %bb6.i.i, label %panic.i.i, !prof !11
+bb4.i.i.us.preheader:                             ; preds = %bb4.preheader.i.i
+  %invariant.gep = getelementptr i8, ptr %t, i64 79
+  %30 = add nsw i64 %29, -1
+  %gep = getelementptr i8, ptr %invariant.gep, i64 %29
+  %_27.i.i.us = load i8, ptr %gep, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %31 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %30
+  store i8 %_27.i.i.us, ptr %31, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us = icmp eq i64 %30, 0
+  br i1 %.wide.i.i.us, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.119
 
-panic.i.i:                                        ; preds = %bb4.i.4.i, %bb4.i.3.i.6, %bb4.i.3.i.5, %bb4.i.3.i.4, %bb4.i.3.i.3, %bb4.i.3.i.2, %bb4.i.3.i.1, %bb4.preheader.i.3.i, %bb4.i.2.i, %bb4.i.1.i.6, %bb4.i.1.i.5, %bb4.i.1.i.4, %bb4.i.1.i.3, %bb4.i.1.i.2, %bb4.i.1.i.1, %bb4.preheader.i.1.i, %bb4.i.i
-  %.lcssa.i = phi i64 [ %204, %bb4.i.4.i ], [ %149, %bb4.preheader.i.3.i ], [ %153, %bb4.i.3.i.1 ], [ %157, %bb4.i.3.i.2 ], [ %161, %bb4.i.3.i.3 ], [ %165, %bb4.i.3.i.4 ], [ %169, %bb4.i.3.i.5 ], [ %173, %bb4.i.3.i.6 ], [ %117, %bb4.i.2.i ], [ %62, %bb4.preheader.i.1.i ], [ %66, %bb4.i.1.i.1 ], [ %70, %bb4.i.1.i.2 ], [ %74, %bb4.i.1.i.3 ], [ %78, %bb4.i.1.i.4 ], [ %82, %bb4.i.1.i.5 ], [ %86, %bb4.i.1.i.6 ], [ %30, %bb4.i.i ]
-  tail call void @_ZN4core9panicking18panic_bounds_check17h8fef77d0859e3526E(i64 noundef %.lcssa.i, i64 noundef 72, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_60ace58d293c4f67c90027ee6b5d3871) #6, !noalias !34
+bb4.i.i.us.119:                                   ; preds = %bb4.i.i.us.preheader
+  %32 = add nsw i64 %29, -2
+  %gep.1 = getelementptr i8, ptr %invariant.gep, i64 %30
+  %_27.i.i.us.117 = load i8, ptr %gep.1, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %33 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %32
+  store i8 %_27.i.i.us.117, ptr %33, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.118 = icmp eq i64 %32, 0
+  br i1 %.wide.i.i.us.118, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.223
+
+bb4.i.i.us.223:                                   ; preds = %bb4.i.i.us.119
+  %34 = add nsw i64 %29, -3
+  %gep.2 = getelementptr i8, ptr %invariant.gep, i64 %32
+  %_27.i.i.us.221 = load i8, ptr %gep.2, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %35 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %34
+  store i8 %_27.i.i.us.221, ptr %35, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.222 = icmp eq i64 %34, 0
+  br i1 %.wide.i.i.us.222, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.327
+
+bb4.i.i.us.327:                                   ; preds = %bb4.i.i.us.223
+  %36 = add nsw i64 %29, -4
+  %gep.3 = getelementptr i8, ptr %invariant.gep, i64 %34
+  %_27.i.i.us.325 = load i8, ptr %gep.3, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %37 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %36
+  store i8 %_27.i.i.us.325, ptr %37, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.326 = icmp eq i64 %36, 0
+  br i1 %.wide.i.i.us.326, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.431
+
+bb4.i.i.us.431:                                   ; preds = %bb4.i.i.us.327
+  %38 = add nsw i64 %29, -5
+  %gep.4 = getelementptr i8, ptr %invariant.gep, i64 %36
+  %_27.i.i.us.429 = load i8, ptr %gep.4, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %39 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %38
+  store i8 %_27.i.i.us.429, ptr %39, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.430 = icmp eq i64 %38, 0
+  br i1 %.wide.i.i.us.430, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.5
+
+bb4.i.i.us.5:                                     ; preds = %bb4.i.i.us.431
+  %40 = add nsw i64 %29, -6
+  %gep.5 = getelementptr i8, ptr %invariant.gep, i64 %38
+  %_27.i.i.us.5 = load i8, ptr %gep.5, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %41 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %40
+  store i8 %_27.i.i.us.5, ptr %41, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.5 = icmp eq i64 %40, 0
+  br i1 %.wide.i.i.us.5, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.6
+
+bb4.i.i.us.6:                                     ; preds = %bb4.i.i.us.5
+  %42 = add nsw i64 %29, -7
+  %gep.6 = getelementptr i8, ptr %invariant.gep, i64 %40
+  %_27.i.i.us.6 = load i8, ptr %gep.6, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %43 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %42
+  store i8 %_27.i.i.us.6, ptr %43, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.6 = icmp eq i64 %42, 0
+  br i1 %.wide.i.i.us.6, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i, label %bb4.i.i.us.7
+
+bb4.i.i.us.7:                                     ; preds = %bb4.i.i.us.6
+  %gep.7 = getelementptr i8, ptr %invariant.gep, i64 %42
+  %_27.i.i.us.7 = load i8, ptr %gep.7, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %44 = getelementptr i8, ptr %_12.i.i, i64 %29
+  %45 = getelementptr i8, ptr %44, i64 -8
+  store i8 %_27.i.i.us.7, ptr %45, align 1, !alias.scope !23, !noalias !20
+  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i
+
+bb4.i.i:                                          ; preds = %bb4.preheader.i.i.4, %bb4.preheader.i.i.3, %bb4.preheader.i.i.2, %bb4.preheader.i.i.1, %bb4.preheader.i.i
+  %.lcssa = phi i64 [ %29, %bb4.preheader.i.i ], [ %73, %bb4.preheader.i.i.1 ], [ %116, %bb4.preheader.i.i.2 ], [ %159, %bb4.preheader.i.i.3 ], [ %202, %bb4.preheader.i.i.4 ]
+  %46 = add nuw nsw i64 %.lcssa, 63
+  invoke void @_ZN4core9panicking18panic_bounds_check17h7c2540e5d63c3dbdE(i64 noundef %46, i64 noundef 72, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_01834febb96bb3b2ecdf68fdb9883a08) #6
+          to label %.noexc1 unwind label %terminate
+
+.noexc1:                                          ; preds = %bb4.i.i
   unreachable
 
-bb6.i.i:                                          ; preds = %bb4.i.i
-  %indvars.iv.next.i.i = add nsw i64 %indvars.iv.i.i, -1
-  %_33.i.i = and i64 %indvars.iv.next.i.i, 4294967295
-  %31 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %30
-  %_27.i.i = load i8, ptr %31, align 1, !alias.scope !25, !noalias !20, !noundef !5
-  %32 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.i
-  store i8 %_27.i.i, ptr %32, align 1, !alias.scope !25, !noalias !20
-  %33 = icmp eq i64 %_33.i.i, 0
-  br i1 %33, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i, label %bb4.i.i
+_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i: ; preds = %bb4.i.i.us.7, %bb4.i.i.us.6, %bb4.i.i.us.5, %bb4.i.i.us.431, %bb4.i.i.us.327, %bb4.i.i.us.223, %bb4.i.i.us.119, %bb4.i.i.us.preheader, %bb2.i.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i"
+  %_8.i.i.1 = icmp ult i32 %_5, 40
+  br i1 %_8.i.i.1, label %bb1.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.1", !prof !22
 
-_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i: ; preds = %bb6.i.i, %bb2.i.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.i"
-  %_21.i33.i = phi i32 [ %_16.i.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.i" ], [ 0, %bb2.i.i ], [ %_21.i.i, %bb6.i.i ]
-  %_9.i.1.i = icmp ult i32 %_5, 40
-  br i1 %_9.i.1.i, label %bb3.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.1.i"
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.1": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i
+  %_15.i.i.1 = getelementptr inbounds nuw i8, ptr %samples, i64 128
+  %47 = getelementptr inbounds nuw i8, ptr %samples, i64 144
+  %_39.i.1 = load i32, ptr %47, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %48 = and i32 %_39.i.1, 255
+  %_37.i.1 = zext nneg i32 %48 to i64
+  %_36.i.1 = shl nuw nsw i64 %_37.i.1, 32
+  %_18.i.1 = load i32, ptr %_15.i.i.1, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %49 = and i32 %_18.i.1, 255
+  %50 = getelementptr inbounds nuw i8, ptr %samples, i64 132
+  %_24.i.1 = load i32, ptr %50, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %51 = shl i32 %_24.i.1, 8
+  %52 = and i32 %51, 65280
+  %53 = or disjoint i32 %52, %49
+  %54 = getelementptr inbounds nuw i8, ptr %samples, i64 136
+  %_29.i.1 = load i32, ptr %54, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %55 = shl i32 %_29.i.1, 16
+  %56 = and i32 %55, 16711680
+  %57 = or disjoint i32 %53, %56
+  %58 = getelementptr inbounds nuw i8, ptr %samples, i64 140
+  %_34.i.1 = load i32, ptr %58, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %59 = shl i32 %_34.i.1, 24
+  %60 = or disjoint i32 %57, %59
+  %61 = zext i32 %60 to i64
+  %62 = or disjoint i64 %_36.i.1, %61
+  %63 = getelementptr inbounds nuw i8, ptr %samples, i64 148
+  %_44.i.1 = load i32, ptr %63, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %64 = and i32 %_44.i.1, 255
+  %_42.i.1 = zext nneg i32 %64 to i64
+  %_41.i.1 = shl nuw nsw i64 %_42.i.1, 40
+  %65 = or disjoint i64 %62, %_41.i.1
+  %66 = getelementptr inbounds nuw i8, ptr %samples, i64 152
+  %_49.i.1 = load i32, ptr %66, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %67 = and i32 %_49.i.1, 255
+  %_47.i.1 = zext nneg i32 %67 to i64
+  %_46.i.1 = shl nuw nsw i64 %_47.i.1, 48
+  %68 = or disjoint i64 %65, %_46.i.1
+  %69 = getelementptr inbounds nuw i8, ptr %samples, i64 156
+  %_54.i.1 = load i32, ptr %69, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %70 = and i32 %_54.i.1, 255
+  %_52.i.1 = zext nneg i32 %70 to i64
+  %_51.i.1 = shl nuw i64 %_52.i.1, 56
+  %71 = or disjoint i64 %68, %_51.i.1
+  %_5.i.i.1 = load i64, ptr %2, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %_4.i.i.1 = add i64 %_5.i.i.1, 64
+  store i64 %_4.i.i.1, ptr %2, align 8, !alias.scope !23, !noalias !20
+  %_9.i.i.1 = load i32, ptr %t, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %pos2.i.i.1 = and i32 %_9.i.i.1, 63
+  %_14.i19.i.1 = zext nneg i32 %pos2.i.i.1 to i64
+  %_15.i.i.i.1 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %_14.i19.i.1
+  store i64 %71, ptr %_15.i.i.i.1, align 1, !alias.scope !26, !noalias !20
+  %_16.i.i.1 = add i32 %_9.i.i.1, 8
+  store i32 %_16.i.i.1, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %_19.i.i.1 = icmp ugt i32 %_16.i.i.1, 63
+  br i1 %_19.i.i.1, label %bb2.i.i.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1
 
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.1.i": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.i
-  %34 = getelementptr inbounds i32, ptr %samples, i64 32
-  %35 = getelementptr inbounds i32, ptr %samples, i64 36
-  %_48.1.i = load i32, ptr %35, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %36 = and i32 %_48.1.i, 255
-  %_46.1.i = zext i32 %36 to i64
-  %_45.1.i = shl nuw nsw i64 %_46.1.i, 32
-  %_20.1.i = load i32, ptr %34, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %37 = and i32 %_20.1.i, 255
-  %38 = getelementptr inbounds i32, ptr %samples, i64 33
-  %_27.1.i = load i32, ptr %38, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %39 = shl i32 %_27.1.i, 8
-  %40 = and i32 %39, 65280
-  %41 = or i32 %40, %37
-  %42 = getelementptr inbounds i32, ptr %samples, i64 34
-  %_34.1.i = load i32, ptr %42, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %43 = shl i32 %_34.1.i, 16
-  %44 = and i32 %43, 16711680
-  %45 = or i32 %41, %44
-  %46 = getelementptr inbounds i32, ptr %samples, i64 35
-  %_41.1.i = load i32, ptr %46, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %47 = shl i32 %_41.1.i, 24
-  %48 = or i32 %45, %47
-  %49 = zext i32 %48 to i64
-  %50 = or i64 %_45.1.i, %49
-  %51 = getelementptr inbounds i32, ptr %samples, i64 37
-  %_55.1.i = load i32, ptr %51, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %52 = and i32 %_55.1.i, 255
-  %_53.1.i = zext i32 %52 to i64
-  %_52.1.i = shl nuw nsw i64 %_53.1.i, 40
-  %53 = or i64 %50, %_52.1.i
-  %54 = getelementptr inbounds i32, ptr %samples, i64 38
-  %_62.1.i = load i32, ptr %54, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %55 = and i32 %_62.1.i, 255
-  %_60.1.i = zext i32 %55 to i64
-  %_59.1.i = shl nuw nsw i64 %_60.1.i, 48
-  %56 = or i64 %53, %_59.1.i
-  %57 = getelementptr inbounds i32, ptr %samples, i64 39
-  %_69.1.i = load i32, ptr %57, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %_67.1.i = zext i32 %_69.1.i to i64
-  %_66.1.i = shl i64 %_67.1.i, 56
-  %58 = or i64 %56, %_66.1.i
-  %_4.i.1.i = add i64 %.promoted.i, 128
-  store i64 %_4.i.1.i, ptr %2, align 8, !alias.scope !35, !noalias !20
-  %_13.i.1.i = zext i32 %_21.i33.i to i64
-  %59 = getelementptr inbounds i8, ptr %self2.i.i, i64 %_13.i.1.i
-  store i64 %58, ptr %59, align 1, !alias.scope !37, !noalias !20
-  %_16.i.1.i = add nuw nsw i32 %_21.i33.i, 8
-  store i32 %_16.i.1.i, ptr %t, align 8, !alias.scope !35, !noalias !20
-  %_19.i.1.i = icmp ugt i32 %_21.i33.i, 55
-  br i1 %_19.i.1.i, label %bb2.i.1.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i
+bb2.i.i.1:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.1"
+  %_21.i.i.1 = and i32 %_16.i.i.1, 63
+  store i32 %_21.i.i.1, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %72 = icmp eq i32 %_21.i.i.1, 0
+  br i1 %72, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.preheader.i.i.1
 
-bb2.i.1.i:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.1.i"
-  %_21.i.1.i = and i32 %_16.i.1.i, 63
-  store i32 %_21.i.1.i, ptr %t, align 8, !alias.scope !35, !noalias !20
-  %60 = icmp eq i32 %_21.i.1.i, 0
-  br i1 %60, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.preheader.i.1.i
+bb4.preheader.i.i.1:                              ; preds = %bb2.i.i.1
+  %73 = zext nneg i32 %_21.i.i.1 to i64
+  %_31.i.first_iter.i.1 = icmp samesign ult i32 %_21.i.i.1, 9
+  br i1 %_31.i.first_iter.i.1, label %bb4.i.i.us.preheader.1, label %bb4.i.i
 
-bb4.preheader.i.1.i:                              ; preds = %bb2.i.1.i
-  %61 = zext i32 %_21.i.1.i to i64
-  %62 = add nuw nsw i64 %61, 63
-  %_32.i.1.i = icmp ult i32 %_21.i.1.i, 9
-  br i1 %_32.i.1.i, label %bb6.i.1.i, label %panic.i.i, !prof !11
+bb4.i.i.us.preheader.1:                           ; preds = %bb4.preheader.i.i.1
+  %invariant.gep8 = getelementptr i8, ptr %t, i64 79
+  %74 = add nsw i64 %73, -1
+  %gep9 = getelementptr i8, ptr %invariant.gep8, i64 %73
+  %_27.i.i.us.1 = load i8, ptr %gep9, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %75 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %74
+  store i8 %_27.i.i.us.1, ptr %75, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1 = icmp eq i64 %74, 0
+  br i1 %.wide.i.i.us.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.1
 
-bb6.i.1.i:                                        ; preds = %bb4.preheader.i.1.i
-  %indvars.iv.next.i.1.i = add nuw nsw i64 %61, 4294967295
-  %_33.i.1.i = and i64 %indvars.iv.next.i.1.i, 4294967295
-  %63 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %62
-  %_27.i.1.i = load i8, ptr %63, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %64 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i
-  store i8 %_27.i.1.i, ptr %64, align 1, !alias.scope !35, !noalias !20
-  %65 = icmp eq i64 %_33.i.1.i, 0
-  br i1 %65, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.1
+bb4.i.i.us.1.1:                                   ; preds = %bb4.i.i.us.preheader.1
+  %76 = add nsw i64 %73, -2
+  %gep9.1 = getelementptr i8, ptr %invariant.gep8, i64 %74
+  %_27.i.i.us.1.1 = load i8, ptr %gep9.1, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %77 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %76
+  store i8 %_27.i.i.us.1.1, ptr %77, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.1 = icmp eq i64 %76, 0
+  br i1 %.wide.i.i.us.1.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.2
 
-bb4.i.1.i.1:                                      ; preds = %bb6.i.1.i
-  %66 = add nuw nsw i64 %61, 62
-  %_32.i.1.i.1 = icmp ult i32 %_21.i.1.i, 10
-  br i1 %_32.i.1.i.1, label %bb6.i.1.i.1, label %panic.i.i, !prof !11
+bb4.i.i.us.1.2:                                   ; preds = %bb4.i.i.us.1.1
+  %78 = add nsw i64 %73, -3
+  %gep9.2 = getelementptr i8, ptr %invariant.gep8, i64 %76
+  %_27.i.i.us.1.2 = load i8, ptr %gep9.2, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %79 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %78
+  store i8 %_27.i.i.us.1.2, ptr %79, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.2 = icmp eq i64 %78, 0
+  br i1 %.wide.i.i.us.1.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.3
 
-bb6.i.1.i.1:                                      ; preds = %bb4.i.1.i.1
-  %indvars.iv.next.i.1.i.1 = add nsw i64 %61, -2
-  %_33.i.1.i.1 = and i64 %indvars.iv.next.i.1.i.1, 4294967295
-  %67 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %66
-  %_27.i.1.i.1 = load i8, ptr %67, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %68 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.1
-  store i8 %_27.i.1.i.1, ptr %68, align 1, !alias.scope !35, !noalias !20
-  %69 = icmp eq i64 %_33.i.1.i.1, 0
-  br i1 %69, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.2
+bb4.i.i.us.1.3:                                   ; preds = %bb4.i.i.us.1.2
+  %80 = add nsw i64 %73, -4
+  %gep9.3 = getelementptr i8, ptr %invariant.gep8, i64 %78
+  %_27.i.i.us.1.3 = load i8, ptr %gep9.3, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %81 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %80
+  store i8 %_27.i.i.us.1.3, ptr %81, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.3 = icmp eq i64 %80, 0
+  br i1 %.wide.i.i.us.1.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.4
 
-bb4.i.1.i.2:                                      ; preds = %bb6.i.1.i.1
-  %70 = add nuw nsw i64 %61, 61
-  %_32.i.1.i.2 = icmp ult i64 %indvars.iv.next.i.1.i.1, 9
-  br i1 %_32.i.1.i.2, label %bb6.i.1.i.2, label %panic.i.i, !prof !11
+bb4.i.i.us.1.4:                                   ; preds = %bb4.i.i.us.1.3
+  %82 = add nsw i64 %73, -5
+  %gep9.4 = getelementptr i8, ptr %invariant.gep8, i64 %80
+  %_27.i.i.us.1.4 = load i8, ptr %gep9.4, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %83 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %82
+  store i8 %_27.i.i.us.1.4, ptr %83, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.4 = icmp eq i64 %82, 0
+  br i1 %.wide.i.i.us.1.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.5
 
-bb6.i.1.i.2:                                      ; preds = %bb4.i.1.i.2
-  %indvars.iv.next.i.1.i.2 = add nsw i64 %61, -3
-  %_33.i.1.i.2 = and i64 %indvars.iv.next.i.1.i.2, 4294967295
-  %71 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %70
-  %_27.i.1.i.2 = load i8, ptr %71, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %72 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.2
-  store i8 %_27.i.1.i.2, ptr %72, align 1, !alias.scope !35, !noalias !20
-  %73 = icmp eq i64 %_33.i.1.i.2, 0
-  br i1 %73, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.3
+bb4.i.i.us.1.5:                                   ; preds = %bb4.i.i.us.1.4
+  %84 = add nsw i64 %73, -6
+  %gep9.5 = getelementptr i8, ptr %invariant.gep8, i64 %82
+  %_27.i.i.us.1.5 = load i8, ptr %gep9.5, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %85 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %84
+  store i8 %_27.i.i.us.1.5, ptr %85, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.5 = icmp eq i64 %84, 0
+  br i1 %.wide.i.i.us.1.5, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.6
 
-bb4.i.1.i.3:                                      ; preds = %bb6.i.1.i.2
-  %74 = add nuw nsw i64 %61, 60
-  %_32.i.1.i.3 = icmp ult i64 %indvars.iv.next.i.1.i.2, 9
-  br i1 %_32.i.1.i.3, label %bb6.i.1.i.3, label %panic.i.i, !prof !11
+bb4.i.i.us.1.6:                                   ; preds = %bb4.i.i.us.1.5
+  %86 = add nsw i64 %73, -7
+  %gep9.6 = getelementptr i8, ptr %invariant.gep8, i64 %84
+  %_27.i.i.us.1.6 = load i8, ptr %gep9.6, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %87 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %86
+  store i8 %_27.i.i.us.1.6, ptr %87, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.1.6 = icmp eq i64 %86, 0
+  br i1 %.wide.i.i.us.1.6, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1, label %bb4.i.i.us.1.7
 
-bb6.i.1.i.3:                                      ; preds = %bb4.i.1.i.3
-  %indvars.iv.next.i.1.i.3 = add nsw i64 %61, -4
-  %_33.i.1.i.3 = and i64 %indvars.iv.next.i.1.i.3, 4294967295
-  %75 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %74
-  %_27.i.1.i.3 = load i8, ptr %75, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %76 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.3
-  store i8 %_27.i.1.i.3, ptr %76, align 1, !alias.scope !35, !noalias !20
-  %77 = icmp eq i64 %_33.i.1.i.3, 0
-  br i1 %77, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.4
+bb4.i.i.us.1.7:                                   ; preds = %bb4.i.i.us.1.6
+  %gep9.7 = getelementptr i8, ptr %invariant.gep8, i64 %86
+  %_27.i.i.us.1.7 = load i8, ptr %gep9.7, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %88 = getelementptr i8, ptr %_12.i.i, i64 %73
+  %89 = getelementptr i8, ptr %88, i64 -8
+  store i8 %_27.i.i.us.1.7, ptr %89, align 1, !alias.scope !23, !noalias !20
+  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1
 
-bb4.i.1.i.4:                                      ; preds = %bb6.i.1.i.3
-  %78 = add nuw nsw i64 %61, 59
-  %_32.i.1.i.4 = icmp ult i64 %indvars.iv.next.i.1.i.3, 9
-  br i1 %_32.i.1.i.4, label %bb6.i.1.i.4, label %panic.i.i, !prof !11
+_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1: ; preds = %bb4.i.i.us.1.7, %bb4.i.i.us.1.6, %bb4.i.i.us.1.5, %bb4.i.i.us.1.4, %bb4.i.i.us.1.3, %bb4.i.i.us.1.2, %bb4.i.i.us.1.1, %bb4.i.i.us.preheader.1, %bb2.i.i.1, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.1"
+  %_8.i.i.2 = icmp ult i32 %_5, 72
+  br i1 %_8.i.i.2, label %bb1.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.2", !prof !22
 
-bb6.i.1.i.4:                                      ; preds = %bb4.i.1.i.4
-  %indvars.iv.next.i.1.i.4 = add nsw i64 %61, -5
-  %_33.i.1.i.4 = and i64 %indvars.iv.next.i.1.i.4, 4294967295
-  %79 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %78
-  %_27.i.1.i.4 = load i8, ptr %79, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %80 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.4
-  store i8 %_27.i.1.i.4, ptr %80, align 1, !alias.scope !35, !noalias !20
-  %81 = icmp eq i64 %_33.i.1.i.4, 0
-  br i1 %81, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.5
-
-bb4.i.1.i.5:                                      ; preds = %bb6.i.1.i.4
-  %82 = add nuw nsw i64 %61, 58
-  %_32.i.1.i.5 = icmp ult i64 %indvars.iv.next.i.1.i.4, 9
-  br i1 %_32.i.1.i.5, label %bb6.i.1.i.5, label %panic.i.i, !prof !11
-
-bb6.i.1.i.5:                                      ; preds = %bb4.i.1.i.5
-  %indvars.iv.next.i.1.i.5 = add nsw i64 %61, -6
-  %_33.i.1.i.5 = and i64 %indvars.iv.next.i.1.i.5, 4294967295
-  %83 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %82
-  %_27.i.1.i.5 = load i8, ptr %83, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %84 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.5
-  store i8 %_27.i.1.i.5, ptr %84, align 1, !alias.scope !35, !noalias !20
-  %85 = icmp eq i64 %_33.i.1.i.5, 0
-  br i1 %85, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i, label %bb4.i.1.i.6
-
-bb4.i.1.i.6:                                      ; preds = %bb6.i.1.i.5
-  %86 = add nuw nsw i64 %61, 57
-  %_32.i.1.i.6 = icmp ult i64 %indvars.iv.next.i.1.i.5, 9
-  br i1 %_32.i.1.i.6, label %bb6.i.1.i.6, label %panic.i.i, !prof !11
-
-bb6.i.1.i.6:                                      ; preds = %bb4.i.1.i.6
-  %indvars.iv.next.i.1.i.6 = add nuw nsw i64 %61, 4294967289
-  %_33.i.1.i.6 = and i64 %indvars.iv.next.i.1.i.6, 4294967295
-  %87 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %86
-  %_27.i.1.i.6 = load i8, ptr %87, align 1, !alias.scope !35, !noalias !20, !noundef !5
-  %88 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.1.i.6
-  store i8 %_27.i.1.i.6, ptr %88, align 1, !alias.scope !35, !noalias !20
-  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i
-
-_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i: ; preds = %bb6.i.1.i.6, %bb6.i.1.i.5, %bb6.i.1.i.4, %bb6.i.1.i.3, %bb6.i.1.i.2, %bb6.i.1.i.1, %bb6.i.1.i, %bb2.i.1.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.1.i"
-  %_21.i33.1.i = phi i32 [ %_16.i.1.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.1.i" ], [ 0, %bb2.i.1.i ], [ %_21.i.1.i, %bb6.i.1.i.6 ], [ %_21.i.1.i, %bb6.i.1.i.5 ], [ %_21.i.1.i, %bb6.i.1.i.4 ], [ %_21.i.1.i, %bb6.i.1.i.3 ], [ %_21.i.1.i, %bb6.i.1.i.2 ], [ %_21.i.1.i, %bb6.i.1.i.1 ], [ %_21.i.1.i, %bb6.i.1.i ]
-  %_9.i.2.i = icmp ult i32 %_5, 72
-  br i1 %_9.i.2.i, label %bb3.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.2.i"
-
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.2.i": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.1.i
-  %89 = getelementptr inbounds i32, ptr %samples, i64 64
-  %90 = getelementptr inbounds i32, ptr %samples, i64 68
-  %_48.2.i = load i32, ptr %90, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %91 = and i32 %_48.2.i, 255
-  %_46.2.i = zext i32 %91 to i64
-  %_45.2.i = shl nuw nsw i64 %_46.2.i, 32
-  %_20.2.i = load i32, ptr %89, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %92 = and i32 %_20.2.i, 255
-  %93 = getelementptr inbounds i32, ptr %samples, i64 65
-  %_27.2.i = load i32, ptr %93, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %94 = shl i32 %_27.2.i, 8
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.2": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.1
+  %_15.i.i.2 = getelementptr inbounds nuw i8, ptr %samples, i64 256
+  %90 = getelementptr inbounds nuw i8, ptr %samples, i64 272
+  %_39.i.2 = load i32, ptr %90, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %91 = and i32 %_39.i.2, 255
+  %_37.i.2 = zext nneg i32 %91 to i64
+  %_36.i.2 = shl nuw nsw i64 %_37.i.2, 32
+  %_18.i.2 = load i32, ptr %_15.i.i.2, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %92 = and i32 %_18.i.2, 255
+  %93 = getelementptr inbounds nuw i8, ptr %samples, i64 260
+  %_24.i.2 = load i32, ptr %93, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %94 = shl i32 %_24.i.2, 8
   %95 = and i32 %94, 65280
-  %96 = or i32 %95, %92
-  %97 = getelementptr inbounds i32, ptr %samples, i64 66
-  %_34.2.i = load i32, ptr %97, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %98 = shl i32 %_34.2.i, 16
+  %96 = or disjoint i32 %95, %92
+  %97 = getelementptr inbounds nuw i8, ptr %samples, i64 264
+  %_29.i.2 = load i32, ptr %97, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %98 = shl i32 %_29.i.2, 16
   %99 = and i32 %98, 16711680
-  %100 = or i32 %96, %99
-  %101 = getelementptr inbounds i32, ptr %samples, i64 67
-  %_41.2.i = load i32, ptr %101, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %102 = shl i32 %_41.2.i, 24
-  %103 = or i32 %100, %102
+  %100 = or disjoint i32 %96, %99
+  %101 = getelementptr inbounds nuw i8, ptr %samples, i64 268
+  %_34.i.2 = load i32, ptr %101, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %102 = shl i32 %_34.i.2, 24
+  %103 = or disjoint i32 %100, %102
   %104 = zext i32 %103 to i64
-  %105 = or i64 %_45.2.i, %104
-  %106 = getelementptr inbounds i32, ptr %samples, i64 69
-  %_55.2.i = load i32, ptr %106, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %107 = and i32 %_55.2.i, 255
-  %_53.2.i = zext i32 %107 to i64
-  %_52.2.i = shl nuw nsw i64 %_53.2.i, 40
-  %108 = or i64 %105, %_52.2.i
-  %109 = getelementptr inbounds i32, ptr %samples, i64 70
-  %_62.2.i = load i32, ptr %109, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %110 = and i32 %_62.2.i, 255
-  %_60.2.i = zext i32 %110 to i64
-  %_59.2.i = shl nuw nsw i64 %_60.2.i, 48
-  %111 = or i64 %108, %_59.2.i
-  %112 = getelementptr inbounds i32, ptr %samples, i64 71
-  %_69.2.i = load i32, ptr %112, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %_67.2.i = zext i32 %_69.2.i to i64
-  %_66.2.i = shl i64 %_67.2.i, 56
-  %113 = or i64 %111, %_66.2.i
-  %_4.i.2.i = add i64 %.promoted.i, 192
-  store i64 %_4.i.2.i, ptr %2, align 8, !alias.scope !38, !noalias !20
-  %pos2.i.2.i = and i32 %_21.i33.1.i, 63
-  %_13.i.2.i = zext i32 %pos2.i.2.i to i64
-  %114 = getelementptr inbounds i8, ptr %self2.i.i, i64 %_13.i.2.i
-  store i64 %113, ptr %114, align 1, !alias.scope !40, !noalias !20
-  %_16.i.2.i = add nsw i32 %_21.i33.1.i, 8
-  store i32 %_16.i.2.i, ptr %t, align 8, !alias.scope !38, !noalias !20
-  %_19.i.2.i = icmp ugt i32 %_16.i.2.i, 63
-  br i1 %_19.i.2.i, label %bb2.i.2.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i
+  %105 = or disjoint i64 %_36.i.2, %104
+  %106 = getelementptr inbounds nuw i8, ptr %samples, i64 276
+  %_44.i.2 = load i32, ptr %106, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %107 = and i32 %_44.i.2, 255
+  %_42.i.2 = zext nneg i32 %107 to i64
+  %_41.i.2 = shl nuw nsw i64 %_42.i.2, 40
+  %108 = or disjoint i64 %105, %_41.i.2
+  %109 = getelementptr inbounds nuw i8, ptr %samples, i64 280
+  %_49.i.2 = load i32, ptr %109, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %110 = and i32 %_49.i.2, 255
+  %_47.i.2 = zext nneg i32 %110 to i64
+  %_46.i.2 = shl nuw nsw i64 %_47.i.2, 48
+  %111 = or disjoint i64 %108, %_46.i.2
+  %112 = getelementptr inbounds nuw i8, ptr %samples, i64 284
+  %_54.i.2 = load i32, ptr %112, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %113 = and i32 %_54.i.2, 255
+  %_52.i.2 = zext nneg i32 %113 to i64
+  %_51.i.2 = shl nuw i64 %_52.i.2, 56
+  %114 = or disjoint i64 %111, %_51.i.2
+  %_5.i.i.2 = load i64, ptr %2, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %_4.i.i.2 = add i64 %_5.i.i.2, 64
+  store i64 %_4.i.i.2, ptr %2, align 8, !alias.scope !23, !noalias !20
+  %_9.i.i.2 = load i32, ptr %t, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %pos2.i.i.2 = and i32 %_9.i.i.2, 63
+  %_14.i19.i.2 = zext nneg i32 %pos2.i.i.2 to i64
+  %_15.i.i.i.2 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %_14.i19.i.2
+  store i64 %114, ptr %_15.i.i.i.2, align 1, !alias.scope !26, !noalias !20
+  %_16.i.i.2 = add i32 %_9.i.i.2, 8
+  store i32 %_16.i.i.2, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %_19.i.i.2 = icmp ugt i32 %_16.i.i.2, 63
+  br i1 %_19.i.i.2, label %bb2.i.i.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2
 
-bb2.i.2.i:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.2.i"
-  %_21.i.2.i = and i32 %_16.i.2.i, 63
-  store i32 %_21.i.2.i, ptr %t, align 8, !alias.scope !38, !noalias !20
-  %115 = icmp eq i32 %_21.i.2.i, 0
-  br i1 %115, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i, label %bb4.preheader.i.2.i
+bb2.i.i.2:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.2"
+  %_21.i.i.2 = and i32 %_16.i.i.2, 63
+  store i32 %_21.i.i.2, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %115 = icmp eq i32 %_21.i.i.2, 0
+  br i1 %115, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.preheader.i.i.2
 
-bb4.preheader.i.2.i:                              ; preds = %bb2.i.2.i
-  %116 = zext i32 %_21.i.2.i to i64
-  br label %bb4.i.2.i
+bb4.preheader.i.i.2:                              ; preds = %bb2.i.i.2
+  %116 = zext nneg i32 %_21.i.i.2 to i64
+  %_31.i.first_iter.i.2 = icmp samesign ult i32 %_21.i.i.2, 9
+  br i1 %_31.i.first_iter.i.2, label %bb4.i.i.us.preheader.2, label %bb4.i.i
 
-bb4.i.2.i:                                        ; preds = %bb6.i.2.i, %bb4.preheader.i.2.i
-  %indvars.iv.i.2.i = phi i64 [ %116, %bb4.preheader.i.2.i ], [ %indvars.iv.next.i.2.i, %bb6.i.2.i ]
-  %117 = add nuw nsw i64 %indvars.iv.i.2.i, 63
-  %_32.i.2.i = icmp ult i64 %indvars.iv.i.2.i, 9
-  br i1 %_32.i.2.i, label %bb6.i.2.i, label %panic.i.i, !prof !11
+bb4.i.i.us.preheader.2:                           ; preds = %bb4.preheader.i.i.2
+  %invariant.gep10 = getelementptr i8, ptr %t, i64 79
+  %117 = add nsw i64 %116, -1
+  %gep11 = getelementptr i8, ptr %invariant.gep10, i64 %116
+  %_27.i.i.us.2 = load i8, ptr %gep11, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %118 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %117
+  store i8 %_27.i.i.us.2, ptr %118, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2 = icmp eq i64 %117, 0
+  br i1 %.wide.i.i.us.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.1
 
-bb6.i.2.i:                                        ; preds = %bb4.i.2.i
-  %indvars.iv.next.i.2.i = add nsw i64 %indvars.iv.i.2.i, -1
-  %_33.i.2.i = and i64 %indvars.iv.next.i.2.i, 4294967295
-  %118 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %117
-  %_27.i.2.i = load i8, ptr %118, align 1, !alias.scope !38, !noalias !20, !noundef !5
-  %119 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.2.i
-  store i8 %_27.i.2.i, ptr %119, align 1, !alias.scope !38, !noalias !20
-  %120 = icmp eq i64 %_33.i.2.i, 0
-  br i1 %120, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i, label %bb4.i.2.i
+bb4.i.i.us.2.1:                                   ; preds = %bb4.i.i.us.preheader.2
+  %119 = add nsw i64 %116, -2
+  %gep11.1 = getelementptr i8, ptr %invariant.gep10, i64 %117
+  %_27.i.i.us.2.1 = load i8, ptr %gep11.1, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %120 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %119
+  store i8 %_27.i.i.us.2.1, ptr %120, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.1 = icmp eq i64 %119, 0
+  br i1 %.wide.i.i.us.2.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.2
 
-_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i: ; preds = %bb6.i.2.i, %bb2.i.2.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.2.i"
-  %_21.i33.2.i = phi i32 [ %_16.i.2.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.2.i" ], [ 0, %bb2.i.2.i ], [ %_21.i.2.i, %bb6.i.2.i ]
-  %_9.i.3.i = icmp ult i32 %_5, 104
-  br i1 %_9.i.3.i, label %bb3.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.3.i"
+bb4.i.i.us.2.2:                                   ; preds = %bb4.i.i.us.2.1
+  %121 = add nsw i64 %116, -3
+  %gep11.2 = getelementptr i8, ptr %invariant.gep10, i64 %119
+  %_27.i.i.us.2.2 = load i8, ptr %gep11.2, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %122 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %121
+  store i8 %_27.i.i.us.2.2, ptr %122, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.2 = icmp eq i64 %121, 0
+  br i1 %.wide.i.i.us.2.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.3
 
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.3.i": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.2.i
-  %121 = getelementptr inbounds i32, ptr %samples, i64 96
-  %122 = getelementptr inbounds i32, ptr %samples, i64 100
-  %_48.3.i = load i32, ptr %122, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %123 = and i32 %_48.3.i, 255
-  %_46.3.i = zext i32 %123 to i64
-  %_45.3.i = shl nuw nsw i64 %_46.3.i, 32
-  %_20.3.i = load i32, ptr %121, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %124 = and i32 %_20.3.i, 255
-  %125 = getelementptr inbounds i32, ptr %samples, i64 97
-  %_27.3.i = load i32, ptr %125, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %126 = shl i32 %_27.3.i, 8
-  %127 = and i32 %126, 65280
-  %128 = or i32 %127, %124
-  %129 = getelementptr inbounds i32, ptr %samples, i64 98
-  %_34.3.i = load i32, ptr %129, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %130 = shl i32 %_34.3.i, 16
-  %131 = and i32 %130, 16711680
-  %132 = or i32 %128, %131
-  %133 = getelementptr inbounds i32, ptr %samples, i64 99
-  %_41.3.i = load i32, ptr %133, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %134 = shl i32 %_41.3.i, 24
-  %135 = or i32 %132, %134
-  %136 = zext i32 %135 to i64
-  %137 = or i64 %_45.3.i, %136
-  %138 = getelementptr inbounds i32, ptr %samples, i64 101
-  %_55.3.i = load i32, ptr %138, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %139 = and i32 %_55.3.i, 255
-  %_53.3.i = zext i32 %139 to i64
-  %_52.3.i = shl nuw nsw i64 %_53.3.i, 40
-  %140 = or i64 %137, %_52.3.i
-  %141 = getelementptr inbounds i32, ptr %samples, i64 102
-  %_62.3.i = load i32, ptr %141, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %142 = and i32 %_62.3.i, 255
-  %_60.3.i = zext i32 %142 to i64
-  %_59.3.i = shl nuw nsw i64 %_60.3.i, 48
-  %143 = or i64 %140, %_59.3.i
-  %144 = getelementptr inbounds i32, ptr %samples, i64 103
-  %_69.3.i = load i32, ptr %144, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %_67.3.i = zext i32 %_69.3.i to i64
-  %_66.3.i = shl i64 %_67.3.i, 56
-  %145 = or i64 %143, %_66.3.i
-  %_4.i.3.i = add i64 %.promoted.i, 256
-  store i64 %_4.i.3.i, ptr %2, align 8, !alias.scope !41, !noalias !20
-  %_13.i.3.i = zext i32 %_21.i33.2.i to i64
-  %146 = getelementptr inbounds i8, ptr %self2.i.i, i64 %_13.i.3.i
-  store i64 %145, ptr %146, align 1, !alias.scope !43, !noalias !20
-  %_16.i.3.i = add nuw nsw i32 %_21.i33.2.i, 8
-  store i32 %_16.i.3.i, ptr %t, align 8, !alias.scope !41, !noalias !20
-  %_19.i.3.i = icmp ugt i32 %_21.i33.2.i, 55
-  br i1 %_19.i.3.i, label %bb2.i.3.i, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i
+bb4.i.i.us.2.3:                                   ; preds = %bb4.i.i.us.2.2
+  %123 = add nsw i64 %116, -4
+  %gep11.3 = getelementptr i8, ptr %invariant.gep10, i64 %121
+  %_27.i.i.us.2.3 = load i8, ptr %gep11.3, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %124 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %123
+  store i8 %_27.i.i.us.2.3, ptr %124, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.3 = icmp eq i64 %123, 0
+  br i1 %.wide.i.i.us.2.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.4
 
-bb2.i.3.i:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.3.i"
-  %_21.i.3.i = and i32 %_16.i.3.i, 63
-  store i32 %_21.i.3.i, ptr %t, align 8, !alias.scope !41, !noalias !20
-  %147 = icmp eq i32 %_21.i.3.i, 0
-  br i1 %147, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.preheader.i.3.i
+bb4.i.i.us.2.4:                                   ; preds = %bb4.i.i.us.2.3
+  %125 = add nsw i64 %116, -5
+  %gep11.4 = getelementptr i8, ptr %invariant.gep10, i64 %123
+  %_27.i.i.us.2.4 = load i8, ptr %gep11.4, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %126 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %125
+  store i8 %_27.i.i.us.2.4, ptr %126, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.4 = icmp eq i64 %125, 0
+  br i1 %.wide.i.i.us.2.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.5
 
-bb4.preheader.i.3.i:                              ; preds = %bb2.i.3.i
-  %148 = zext i32 %_21.i.3.i to i64
-  %149 = add nuw nsw i64 %148, 63
-  %_32.i.3.i = icmp ult i32 %_21.i.3.i, 9
-  br i1 %_32.i.3.i, label %bb6.i.3.i, label %panic.i.i, !prof !11
+bb4.i.i.us.2.5:                                   ; preds = %bb4.i.i.us.2.4
+  %127 = add nsw i64 %116, -6
+  %gep11.5 = getelementptr i8, ptr %invariant.gep10, i64 %125
+  %_27.i.i.us.2.5 = load i8, ptr %gep11.5, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %128 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %127
+  store i8 %_27.i.i.us.2.5, ptr %128, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.5 = icmp eq i64 %127, 0
+  br i1 %.wide.i.i.us.2.5, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.6
 
-bb6.i.3.i:                                        ; preds = %bb4.preheader.i.3.i
-  %indvars.iv.next.i.3.i = add nuw nsw i64 %148, 4294967295
-  %_33.i.3.i = and i64 %indvars.iv.next.i.3.i, 4294967295
-  %150 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %149
-  %_27.i.3.i = load i8, ptr %150, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %151 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i
-  store i8 %_27.i.3.i, ptr %151, align 1, !alias.scope !41, !noalias !20
-  %152 = icmp eq i64 %_33.i.3.i, 0
-  br i1 %152, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.1
+bb4.i.i.us.2.6:                                   ; preds = %bb4.i.i.us.2.5
+  %129 = add nsw i64 %116, -7
+  %gep11.6 = getelementptr i8, ptr %invariant.gep10, i64 %127
+  %_27.i.i.us.2.6 = load i8, ptr %gep11.6, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %130 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %129
+  store i8 %_27.i.i.us.2.6, ptr %130, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.2.6 = icmp eq i64 %129, 0
+  br i1 %.wide.i.i.us.2.6, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2, label %bb4.i.i.us.2.7
 
-bb4.i.3.i.1:                                      ; preds = %bb6.i.3.i
-  %153 = add nuw nsw i64 %148, 62
-  %_32.i.3.i.1 = icmp ult i32 %_21.i.3.i, 10
-  br i1 %_32.i.3.i.1, label %bb6.i.3.i.1, label %panic.i.i, !prof !11
+bb4.i.i.us.2.7:                                   ; preds = %bb4.i.i.us.2.6
+  %gep11.7 = getelementptr i8, ptr %invariant.gep10, i64 %129
+  %_27.i.i.us.2.7 = load i8, ptr %gep11.7, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %131 = getelementptr i8, ptr %_12.i.i, i64 %116
+  %132 = getelementptr i8, ptr %131, i64 -8
+  store i8 %_27.i.i.us.2.7, ptr %132, align 1, !alias.scope !23, !noalias !20
+  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2
 
-bb6.i.3.i.1:                                      ; preds = %bb4.i.3.i.1
-  %indvars.iv.next.i.3.i.1 = add nsw i64 %148, -2
-  %_33.i.3.i.1 = and i64 %indvars.iv.next.i.3.i.1, 4294967295
-  %154 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %153
-  %_27.i.3.i.1 = load i8, ptr %154, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %155 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.1
-  store i8 %_27.i.3.i.1, ptr %155, align 1, !alias.scope !41, !noalias !20
-  %156 = icmp eq i64 %_33.i.3.i.1, 0
-  br i1 %156, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.2
+_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2: ; preds = %bb4.i.i.us.2.7, %bb4.i.i.us.2.6, %bb4.i.i.us.2.5, %bb4.i.i.us.2.4, %bb4.i.i.us.2.3, %bb4.i.i.us.2.2, %bb4.i.i.us.2.1, %bb4.i.i.us.preheader.2, %bb2.i.i.2, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.2"
+  %_8.i.i.3 = icmp ult i32 %_5, 104
+  br i1 %_8.i.i.3, label %bb1.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.3", !prof !22
 
-bb4.i.3.i.2:                                      ; preds = %bb6.i.3.i.1
-  %157 = add nuw nsw i64 %148, 61
-  %_32.i.3.i.2 = icmp ult i64 %indvars.iv.next.i.3.i.1, 9
-  br i1 %_32.i.3.i.2, label %bb6.i.3.i.2, label %panic.i.i, !prof !11
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.3": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.2
+  %_15.i.i.3 = getelementptr inbounds nuw i8, ptr %samples, i64 384
+  %133 = getelementptr inbounds nuw i8, ptr %samples, i64 400
+  %_39.i.3 = load i32, ptr %133, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %134 = and i32 %_39.i.3, 255
+  %_37.i.3 = zext nneg i32 %134 to i64
+  %_36.i.3 = shl nuw nsw i64 %_37.i.3, 32
+  %_18.i.3 = load i32, ptr %_15.i.i.3, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %135 = and i32 %_18.i.3, 255
+  %136 = getelementptr inbounds nuw i8, ptr %samples, i64 388
+  %_24.i.3 = load i32, ptr %136, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %137 = shl i32 %_24.i.3, 8
+  %138 = and i32 %137, 65280
+  %139 = or disjoint i32 %138, %135
+  %140 = getelementptr inbounds nuw i8, ptr %samples, i64 392
+  %_29.i.3 = load i32, ptr %140, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %141 = shl i32 %_29.i.3, 16
+  %142 = and i32 %141, 16711680
+  %143 = or disjoint i32 %139, %142
+  %144 = getelementptr inbounds nuw i8, ptr %samples, i64 396
+  %_34.i.3 = load i32, ptr %144, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %145 = shl i32 %_34.i.3, 24
+  %146 = or disjoint i32 %143, %145
+  %147 = zext i32 %146 to i64
+  %148 = or disjoint i64 %_36.i.3, %147
+  %149 = getelementptr inbounds nuw i8, ptr %samples, i64 404
+  %_44.i.3 = load i32, ptr %149, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %150 = and i32 %_44.i.3, 255
+  %_42.i.3 = zext nneg i32 %150 to i64
+  %_41.i.3 = shl nuw nsw i64 %_42.i.3, 40
+  %151 = or disjoint i64 %148, %_41.i.3
+  %152 = getelementptr inbounds nuw i8, ptr %samples, i64 408
+  %_49.i.3 = load i32, ptr %152, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %153 = and i32 %_49.i.3, 255
+  %_47.i.3 = zext nneg i32 %153 to i64
+  %_46.i.3 = shl nuw nsw i64 %_47.i.3, 48
+  %154 = or disjoint i64 %151, %_46.i.3
+  %155 = getelementptr inbounds nuw i8, ptr %samples, i64 412
+  %_54.i.3 = load i32, ptr %155, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %156 = and i32 %_54.i.3, 255
+  %_52.i.3 = zext nneg i32 %156 to i64
+  %_51.i.3 = shl nuw i64 %_52.i.3, 56
+  %157 = or disjoint i64 %154, %_51.i.3
+  %_5.i.i.3 = load i64, ptr %2, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %_4.i.i.3 = add i64 %_5.i.i.3, 64
+  store i64 %_4.i.i.3, ptr %2, align 8, !alias.scope !23, !noalias !20
+  %_9.i.i.3 = load i32, ptr %t, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %pos2.i.i.3 = and i32 %_9.i.i.3, 63
+  %_14.i19.i.3 = zext nneg i32 %pos2.i.i.3 to i64
+  %_15.i.i.i.3 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %_14.i19.i.3
+  store i64 %157, ptr %_15.i.i.i.3, align 1, !alias.scope !26, !noalias !20
+  %_16.i.i.3 = add i32 %_9.i.i.3, 8
+  store i32 %_16.i.i.3, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %_19.i.i.3 = icmp ugt i32 %_16.i.i.3, 63
+  br i1 %_19.i.i.3, label %bb2.i.i.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3
 
-bb6.i.3.i.2:                                      ; preds = %bb4.i.3.i.2
-  %indvars.iv.next.i.3.i.2 = add nsw i64 %148, -3
-  %_33.i.3.i.2 = and i64 %indvars.iv.next.i.3.i.2, 4294967295
-  %158 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %157
-  %_27.i.3.i.2 = load i8, ptr %158, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %159 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.2
-  store i8 %_27.i.3.i.2, ptr %159, align 1, !alias.scope !41, !noalias !20
-  %160 = icmp eq i64 %_33.i.3.i.2, 0
-  br i1 %160, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.3
+bb2.i.i.3:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.3"
+  %_21.i.i.3 = and i32 %_16.i.i.3, 63
+  store i32 %_21.i.i.3, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %158 = icmp eq i32 %_21.i.i.3, 0
+  br i1 %158, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.preheader.i.i.3
 
-bb4.i.3.i.3:                                      ; preds = %bb6.i.3.i.2
-  %161 = add nuw nsw i64 %148, 60
-  %_32.i.3.i.3 = icmp ult i64 %indvars.iv.next.i.3.i.2, 9
-  br i1 %_32.i.3.i.3, label %bb6.i.3.i.3, label %panic.i.i, !prof !11
+bb4.preheader.i.i.3:                              ; preds = %bb2.i.i.3
+  %159 = zext nneg i32 %_21.i.i.3 to i64
+  %_31.i.first_iter.i.3 = icmp samesign ult i32 %_21.i.i.3, 9
+  br i1 %_31.i.first_iter.i.3, label %bb4.i.i.us.preheader.3, label %bb4.i.i
 
-bb6.i.3.i.3:                                      ; preds = %bb4.i.3.i.3
-  %indvars.iv.next.i.3.i.3 = add nsw i64 %148, -4
-  %_33.i.3.i.3 = and i64 %indvars.iv.next.i.3.i.3, 4294967295
-  %162 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %161
-  %_27.i.3.i.3 = load i8, ptr %162, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %163 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.3
-  store i8 %_27.i.3.i.3, ptr %163, align 1, !alias.scope !41, !noalias !20
-  %164 = icmp eq i64 %_33.i.3.i.3, 0
-  br i1 %164, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.4
+bb4.i.i.us.preheader.3:                           ; preds = %bb4.preheader.i.i.3
+  %invariant.gep12 = getelementptr i8, ptr %t, i64 79
+  %160 = add nsw i64 %159, -1
+  %gep13 = getelementptr i8, ptr %invariant.gep12, i64 %159
+  %_27.i.i.us.3 = load i8, ptr %gep13, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %161 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %160
+  store i8 %_27.i.i.us.3, ptr %161, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3 = icmp eq i64 %160, 0
+  br i1 %.wide.i.i.us.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.1
 
-bb4.i.3.i.4:                                      ; preds = %bb6.i.3.i.3
-  %165 = add nuw nsw i64 %148, 59
-  %_32.i.3.i.4 = icmp ult i64 %indvars.iv.next.i.3.i.3, 9
-  br i1 %_32.i.3.i.4, label %bb6.i.3.i.4, label %panic.i.i, !prof !11
+bb4.i.i.us.3.1:                                   ; preds = %bb4.i.i.us.preheader.3
+  %162 = add nsw i64 %159, -2
+  %gep13.1 = getelementptr i8, ptr %invariant.gep12, i64 %160
+  %_27.i.i.us.3.1 = load i8, ptr %gep13.1, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %163 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %162
+  store i8 %_27.i.i.us.3.1, ptr %163, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.1 = icmp eq i64 %162, 0
+  br i1 %.wide.i.i.us.3.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.2
 
-bb6.i.3.i.4:                                      ; preds = %bb4.i.3.i.4
-  %indvars.iv.next.i.3.i.4 = add nsw i64 %148, -5
-  %_33.i.3.i.4 = and i64 %indvars.iv.next.i.3.i.4, 4294967295
-  %166 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %165
-  %_27.i.3.i.4 = load i8, ptr %166, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %167 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.4
-  store i8 %_27.i.3.i.4, ptr %167, align 1, !alias.scope !41, !noalias !20
-  %168 = icmp eq i64 %_33.i.3.i.4, 0
-  br i1 %168, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.5
+bb4.i.i.us.3.2:                                   ; preds = %bb4.i.i.us.3.1
+  %164 = add nsw i64 %159, -3
+  %gep13.2 = getelementptr i8, ptr %invariant.gep12, i64 %162
+  %_27.i.i.us.3.2 = load i8, ptr %gep13.2, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %165 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %164
+  store i8 %_27.i.i.us.3.2, ptr %165, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.2 = icmp eq i64 %164, 0
+  br i1 %.wide.i.i.us.3.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.3
 
-bb4.i.3.i.5:                                      ; preds = %bb6.i.3.i.4
-  %169 = add nuw nsw i64 %148, 58
-  %_32.i.3.i.5 = icmp ult i64 %indvars.iv.next.i.3.i.4, 9
-  br i1 %_32.i.3.i.5, label %bb6.i.3.i.5, label %panic.i.i, !prof !11
+bb4.i.i.us.3.3:                                   ; preds = %bb4.i.i.us.3.2
+  %166 = add nsw i64 %159, -4
+  %gep13.3 = getelementptr i8, ptr %invariant.gep12, i64 %164
+  %_27.i.i.us.3.3 = load i8, ptr %gep13.3, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %167 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %166
+  store i8 %_27.i.i.us.3.3, ptr %167, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.3 = icmp eq i64 %166, 0
+  br i1 %.wide.i.i.us.3.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.4
 
-bb6.i.3.i.5:                                      ; preds = %bb4.i.3.i.5
-  %indvars.iv.next.i.3.i.5 = add nsw i64 %148, -6
-  %_33.i.3.i.5 = and i64 %indvars.iv.next.i.3.i.5, 4294967295
-  %170 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %169
-  %_27.i.3.i.5 = load i8, ptr %170, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %171 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.5
-  store i8 %_27.i.3.i.5, ptr %171, align 1, !alias.scope !41, !noalias !20
-  %172 = icmp eq i64 %_33.i.3.i.5, 0
-  br i1 %172, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i, label %bb4.i.3.i.6
+bb4.i.i.us.3.4:                                   ; preds = %bb4.i.i.us.3.3
+  %168 = add nsw i64 %159, -5
+  %gep13.4 = getelementptr i8, ptr %invariant.gep12, i64 %166
+  %_27.i.i.us.3.4 = load i8, ptr %gep13.4, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %169 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %168
+  store i8 %_27.i.i.us.3.4, ptr %169, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.4 = icmp eq i64 %168, 0
+  br i1 %.wide.i.i.us.3.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.5
 
-bb4.i.3.i.6:                                      ; preds = %bb6.i.3.i.5
-  %173 = add nuw nsw i64 %148, 57
-  %_32.i.3.i.6 = icmp ult i64 %indvars.iv.next.i.3.i.5, 9
-  br i1 %_32.i.3.i.6, label %bb6.i.3.i.6, label %panic.i.i, !prof !11
+bb4.i.i.us.3.5:                                   ; preds = %bb4.i.i.us.3.4
+  %170 = add nsw i64 %159, -6
+  %gep13.5 = getelementptr i8, ptr %invariant.gep12, i64 %168
+  %_27.i.i.us.3.5 = load i8, ptr %gep13.5, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %171 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %170
+  store i8 %_27.i.i.us.3.5, ptr %171, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.5 = icmp eq i64 %170, 0
+  br i1 %.wide.i.i.us.3.5, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.6
 
-bb6.i.3.i.6:                                      ; preds = %bb4.i.3.i.6
-  %indvars.iv.next.i.3.i.6 = add nuw nsw i64 %148, 4294967289
-  %_33.i.3.i.6 = and i64 %indvars.iv.next.i.3.i.6, 4294967295
-  %174 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %173
-  %_27.i.3.i.6 = load i8, ptr %174, align 1, !alias.scope !41, !noalias !20, !noundef !5
-  %175 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.3.i.6
-  store i8 %_27.i.3.i.6, ptr %175, align 1, !alias.scope !41, !noalias !20
-  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i
+bb4.i.i.us.3.6:                                   ; preds = %bb4.i.i.us.3.5
+  %172 = add nsw i64 %159, -7
+  %gep13.6 = getelementptr i8, ptr %invariant.gep12, i64 %170
+  %_27.i.i.us.3.6 = load i8, ptr %gep13.6, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %173 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %172
+  store i8 %_27.i.i.us.3.6, ptr %173, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.3.6 = icmp eq i64 %172, 0
+  br i1 %.wide.i.i.us.3.6, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3, label %bb4.i.i.us.3.7
 
-_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i: ; preds = %bb6.i.3.i.6, %bb6.i.3.i.5, %bb6.i.3.i.4, %bb6.i.3.i.3, %bb6.i.3.i.2, %bb6.i.3.i.1, %bb6.i.3.i, %bb2.i.3.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.3.i"
-  %_21.i33.3.i = phi i32 [ %_16.i.3.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.3.i" ], [ 0, %bb2.i.3.i ], [ %_21.i.3.i, %bb6.i.3.i.6 ], [ %_21.i.3.i, %bb6.i.3.i.5 ], [ %_21.i.3.i, %bb6.i.3.i.4 ], [ %_21.i.3.i, %bb6.i.3.i.3 ], [ %_21.i.3.i, %bb6.i.3.i.2 ], [ %_21.i.3.i, %bb6.i.3.i.1 ], [ %_21.i.3.i, %bb6.i.3.i ]
-  %_9.i.4.i = icmp ult i32 %_5, 136
-  br i1 %_9.i.4.i, label %bb3.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.4.i"
+bb4.i.i.us.3.7:                                   ; preds = %bb4.i.i.us.3.6
+  %gep13.7 = getelementptr i8, ptr %invariant.gep12, i64 %172
+  %_27.i.i.us.3.7 = load i8, ptr %gep13.7, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %174 = getelementptr i8, ptr %_12.i.i, i64 %159
+  %175 = getelementptr i8, ptr %174, i64 -8
+  store i8 %_27.i.i.us.3.7, ptr %175, align 1, !alias.scope !23, !noalias !20
+  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3
 
-"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.4.i": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE.exit.3.i
-  %176 = getelementptr inbounds i32, ptr %samples, i64 128
-  %177 = getelementptr inbounds i32, ptr %samples, i64 132
-  %_48.4.i = load i32, ptr %177, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %178 = and i32 %_48.4.i, 255
-  %_46.4.i = zext i32 %178 to i64
-  %_45.4.i = shl nuw nsw i64 %_46.4.i, 32
-  %_20.4.i = load i32, ptr %176, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %179 = and i32 %_20.4.i, 255
-  %180 = getelementptr inbounds i32, ptr %samples, i64 129
-  %_27.4.i = load i32, ptr %180, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %181 = shl i32 %_27.4.i, 8
-  %182 = and i32 %181, 65280
-  %183 = or i32 %182, %179
-  %184 = getelementptr inbounds i32, ptr %samples, i64 130
-  %_34.4.i = load i32, ptr %184, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %185 = shl i32 %_34.4.i, 16
-  %186 = and i32 %185, 16711680
-  %187 = or i32 %183, %186
-  %188 = getelementptr inbounds i32, ptr %samples, i64 131
-  %_41.4.i = load i32, ptr %188, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %189 = shl i32 %_41.4.i, 24
-  %190 = or i32 %187, %189
-  %191 = zext i32 %190 to i64
-  %192 = or i64 %_45.4.i, %191
-  %193 = getelementptr inbounds i32, ptr %samples, i64 133
-  %_55.4.i = load i32, ptr %193, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %194 = and i32 %_55.4.i, 255
-  %_53.4.i = zext i32 %194 to i64
-  %_52.4.i = shl nuw nsw i64 %_53.4.i, 40
-  %195 = or i64 %192, %_52.4.i
-  %196 = getelementptr inbounds i32, ptr %samples, i64 134
-  %_62.4.i = load i32, ptr %196, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %197 = and i32 %_62.4.i, 255
-  %_60.4.i = zext i32 %197 to i64
-  %_59.4.i = shl nuw nsw i64 %_60.4.i, 48
-  %198 = or i64 %195, %_59.4.i
-  %199 = getelementptr inbounds i32, ptr %samples, i64 135
-  %_69.4.i = load i32, ptr %199, align 4, !alias.scope !20, !noalias !17, !noundef !5
-  %_67.4.i = zext i32 %_69.4.i to i64
-  %_66.4.i = shl i64 %_67.4.i, 56
-  %200 = or i64 %198, %_66.4.i
-  %_4.i.4.i = add i64 %.promoted.i, 320
-  store i64 %_4.i.4.i, ptr %2, align 8, !alias.scope !44, !noalias !20
-  %pos2.i.4.i = and i32 %_21.i33.3.i, 63
-  %_13.i.4.i = zext i32 %pos2.i.4.i to i64
-  %201 = getelementptr inbounds i8, ptr %self2.i.i, i64 %_13.i.4.i
-  store i64 %200, ptr %201, align 1, !alias.scope !46, !noalias !20
-  %_16.i.4.i = add nsw i32 %_21.i33.3.i, 8
-  store i32 %_16.i.4.i, ptr %t, align 8, !alias.scope !44, !noalias !20
-  %_19.i.4.i = icmp ugt i32 %_16.i.4.i, 63
-  br i1 %_19.i.4.i, label %bb2.i.4.i, label %_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E.exit
+_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3: ; preds = %bb4.i.i.us.3.7, %bb4.i.i.us.3.6, %bb4.i.i.us.3.5, %bb4.i.i.us.3.4, %bb4.i.i.us.3.3, %bb4.i.i.us.3.2, %bb4.i.i.us.3.1, %bb4.i.i.us.preheader.3, %bb2.i.i.3, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.3"
+  %_8.i.i.4 = icmp ult i32 %_5, 136
+  br i1 %_8.i.i.4, label %bb1.i.i, label %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.4", !prof !22
 
-bb2.i.4.i:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.4.i"
-  %_21.i.4.i = and i32 %_16.i.4.i, 63
-  store i32 %_21.i.4.i, ptr %t, align 8, !alias.scope !44, !noalias !20
-  %202 = icmp eq i32 %_21.i.4.i, 0
-  br i1 %202, label %_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E.exit, label %bb4.preheader.i.4.i
+"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.4": ; preds = %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.3
+  %_15.i.i.4 = getelementptr inbounds nuw i8, ptr %samples, i64 512
+  %176 = getelementptr inbounds nuw i8, ptr %samples, i64 528
+  %_39.i.4 = load i32, ptr %176, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %177 = and i32 %_39.i.4, 255
+  %_37.i.4 = zext nneg i32 %177 to i64
+  %_36.i.4 = shl nuw nsw i64 %_37.i.4, 32
+  %_18.i.4 = load i32, ptr %_15.i.i.4, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %178 = and i32 %_18.i.4, 255
+  %179 = getelementptr inbounds nuw i8, ptr %samples, i64 516
+  %_24.i.4 = load i32, ptr %179, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %180 = shl i32 %_24.i.4, 8
+  %181 = and i32 %180, 65280
+  %182 = or disjoint i32 %181, %178
+  %183 = getelementptr inbounds nuw i8, ptr %samples, i64 520
+  %_29.i.4 = load i32, ptr %183, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %184 = shl i32 %_29.i.4, 16
+  %185 = and i32 %184, 16711680
+  %186 = or disjoint i32 %182, %185
+  %187 = getelementptr inbounds nuw i8, ptr %samples, i64 524
+  %_34.i.4 = load i32, ptr %187, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %188 = shl i32 %_34.i.4, 24
+  %189 = or disjoint i32 %186, %188
+  %190 = zext i32 %189 to i64
+  %191 = or disjoint i64 %_36.i.4, %190
+  %192 = getelementptr inbounds nuw i8, ptr %samples, i64 532
+  %_44.i.4 = load i32, ptr %192, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %193 = and i32 %_44.i.4, 255
+  %_42.i.4 = zext nneg i32 %193 to i64
+  %_41.i.4 = shl nuw nsw i64 %_42.i.4, 40
+  %194 = or disjoint i64 %191, %_41.i.4
+  %195 = getelementptr inbounds nuw i8, ptr %samples, i64 536
+  %_49.i.4 = load i32, ptr %195, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %196 = and i32 %_49.i.4, 255
+  %_47.i.4 = zext nneg i32 %196 to i64
+  %_46.i.4 = shl nuw nsw i64 %_47.i.4, 48
+  %197 = or disjoint i64 %194, %_46.i.4
+  %198 = getelementptr inbounds nuw i8, ptr %samples, i64 540
+  %_54.i.4 = load i32, ptr %198, align 4, !alias.scope !20, !noalias !17, !noundef !6
+  %199 = and i32 %_54.i.4, 255
+  %_52.i.4 = zext nneg i32 %199 to i64
+  %_51.i.4 = shl nuw i64 %_52.i.4, 56
+  %200 = or disjoint i64 %197, %_51.i.4
+  %_5.i.i.4 = load i64, ptr %2, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %_4.i.i.4 = add i64 %_5.i.i.4, 64
+  store i64 %_4.i.i.4, ptr %2, align 8, !alias.scope !23, !noalias !20
+  %_9.i.i.4 = load i32, ptr %t, align 8, !alias.scope !23, !noalias !20, !noundef !6
+  %pos2.i.i.4 = and i32 %_9.i.i.4, 63
+  %_14.i19.i.4 = zext nneg i32 %pos2.i.i.4 to i64
+  %_15.i.i.i.4 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %_14.i19.i.4
+  store i64 %200, ptr %_15.i.i.i.4, align 1, !alias.scope !26, !noalias !20
+  %_16.i.i.4 = add i32 %_9.i.i.4, 8
+  store i32 %_16.i.i.4, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %_19.i.i.4 = icmp ugt i32 %_16.i.i.4, 63
+  br i1 %_19.i.i.4, label %bb2.i.i.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4
 
-bb4.preheader.i.4.i:                              ; preds = %bb2.i.4.i
-  %203 = zext i32 %_21.i.4.i to i64
-  br label %bb4.i.4.i
+bb2.i.i.4:                                        ; preds = %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.4"
+  %_21.i.i.4 = and i32 %_16.i.i.4, 63
+  store i32 %_21.i.i.4, ptr %t, align 8, !alias.scope !23, !noalias !20
+  %201 = icmp eq i32 %_21.i.i.4, 0
+  br i1 %201, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.preheader.i.i.4
 
-bb4.i.4.i:                                        ; preds = %bb6.i.4.i, %bb4.preheader.i.4.i
-  %indvars.iv.i.4.i = phi i64 [ %203, %bb4.preheader.i.4.i ], [ %indvars.iv.next.i.4.i, %bb6.i.4.i ]
-  %204 = add nuw nsw i64 %indvars.iv.i.4.i, 63
-  %_32.i.4.i = icmp ult i64 %indvars.iv.i.4.i, 9
-  br i1 %_32.i.4.i, label %bb6.i.4.i, label %panic.i.i, !prof !11
+bb4.preheader.i.i.4:                              ; preds = %bb2.i.i.4
+  %202 = zext nneg i32 %_21.i.i.4 to i64
+  %_31.i.first_iter.i.4 = icmp samesign ult i32 %_21.i.i.4, 9
+  br i1 %_31.i.first_iter.i.4, label %bb4.i.i.us.preheader.4, label %bb4.i.i
 
-bb6.i.4.i:                                        ; preds = %bb4.i.4.i
-  %indvars.iv.next.i.4.i = add nsw i64 %indvars.iv.i.4.i, -1
-  %_33.i.4.i = and i64 %indvars.iv.next.i.4.i, 4294967295
-  %205 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %204
-  %_27.i.4.i = load i8, ptr %205, align 1, !alias.scope !44, !noalias !20, !noundef !5
-  %206 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t, i64 0, i32 3, i64 %_33.i.4.i
-  store i8 %_27.i.4.i, ptr %206, align 1, !alias.scope !44, !noalias !20
-  %207 = icmp eq i64 %_33.i.4.i, 0
-  br i1 %207, label %_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E.exit, label %bb4.i.4.i
+bb4.i.i.us.preheader.4:                           ; preds = %bb4.preheader.i.i.4
+  %invariant.gep14 = getelementptr i8, ptr %t, i64 79
+  %203 = add nsw i64 %202, -1
+  %gep15 = getelementptr i8, ptr %invariant.gep14, i64 %202
+  %_27.i.i.us.4 = load i8, ptr %gep15, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %204 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %203
+  store i8 %_27.i.i.us.4, ptr %204, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4 = icmp eq i64 %203, 0
+  br i1 %.wide.i.i.us.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.1
 
-_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E.exit: ; preds = %bb6.i.4.i, %bb2.i.4.i, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E.exit.4.i"
-  %208 = add i32 %_5, -40
-  ret i32 %208
+bb4.i.i.us.4.1:                                   ; preds = %bb4.i.i.us.preheader.4
+  %205 = add nsw i64 %202, -2
+  %gep15.1 = getelementptr i8, ptr %invariant.gep14, i64 %203
+  %_27.i.i.us.4.1 = load i8, ptr %gep15.1, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %206 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %205
+  store i8 %_27.i.i.us.4.1, ptr %206, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.1 = icmp eq i64 %205, 0
+  br i1 %.wide.i.i.us.4.1, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.2
+
+bb4.i.i.us.4.2:                                   ; preds = %bb4.i.i.us.4.1
+  %207 = add nsw i64 %202, -3
+  %gep15.2 = getelementptr i8, ptr %invariant.gep14, i64 %205
+  %_27.i.i.us.4.2 = load i8, ptr %gep15.2, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %208 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %207
+  store i8 %_27.i.i.us.4.2, ptr %208, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.2 = icmp eq i64 %207, 0
+  br i1 %.wide.i.i.us.4.2, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.3
+
+bb4.i.i.us.4.3:                                   ; preds = %bb4.i.i.us.4.2
+  %209 = add nsw i64 %202, -4
+  %gep15.3 = getelementptr i8, ptr %invariant.gep14, i64 %207
+  %_27.i.i.us.4.3 = load i8, ptr %gep15.3, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %210 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %209
+  store i8 %_27.i.i.us.4.3, ptr %210, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.3 = icmp eq i64 %209, 0
+  br i1 %.wide.i.i.us.4.3, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.4
+
+bb4.i.i.us.4.4:                                   ; preds = %bb4.i.i.us.4.3
+  %211 = add nsw i64 %202, -5
+  %gep15.4 = getelementptr i8, ptr %invariant.gep14, i64 %209
+  %_27.i.i.us.4.4 = load i8, ptr %gep15.4, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %212 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %211
+  store i8 %_27.i.i.us.4.4, ptr %212, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.4 = icmp eq i64 %211, 0
+  br i1 %.wide.i.i.us.4.4, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.5
+
+bb4.i.i.us.4.5:                                   ; preds = %bb4.i.i.us.4.4
+  %213 = add nsw i64 %202, -6
+  %gep15.5 = getelementptr i8, ptr %invariant.gep14, i64 %211
+  %_27.i.i.us.4.5 = load i8, ptr %gep15.5, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %214 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %213
+  store i8 %_27.i.i.us.4.5, ptr %214, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.5 = icmp eq i64 %213, 0
+  br i1 %.wide.i.i.us.4.5, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.6
+
+bb4.i.i.us.4.6:                                   ; preds = %bb4.i.i.us.4.5
+  %215 = add nsw i64 %202, -7
+  %gep15.6 = getelementptr i8, ptr %invariant.gep14, i64 %213
+  %_27.i.i.us.4.6 = load i8, ptr %gep15.6, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %216 = getelementptr inbounds nuw i8, ptr %_12.i.i, i64 %215
+  store i8 %_27.i.i.us.4.6, ptr %216, align 1, !alias.scope !23, !noalias !20
+  %.wide.i.i.us.4.6 = icmp eq i64 %215, 0
+  br i1 %.wide.i.i.us.4.6, label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4, label %bb4.i.i.us.4.7
+
+bb4.i.i.us.4.7:                                   ; preds = %bb4.i.i.us.4.6
+  %gep15.7 = getelementptr i8, ptr %invariant.gep14, i64 %215
+  %_27.i.i.us.4.7 = load i8, ptr %gep15.7, align 1, !alias.scope !23, !noalias !20, !noundef !6
+  %217 = getelementptr i8, ptr %_12.i.i, i64 %202
+  %218 = getelementptr i8, ptr %217, i64 -8
+  store i8 %_27.i.i.us.4.7, ptr %218, align 1, !alias.scope !23, !noalias !20
+  br label %_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4
+
+_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E.exit.i.4: ; preds = %bb4.i.i.us.4.7, %bb4.i.i.us.4.6, %bb4.i.i.us.4.5, %bb4.i.i.us.4.4, %bb4.i.i.us.4.3, %bb4.i.i.us.4.2, %bb4.i.i.us.4.1, %bb4.i.i.us.preheader.4, %bb2.i.i.4, %"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hd5a81604152c4b92E.exit.i.4"
+  %219 = add i32 %_5, -40
+  ret i32 %219
+
+terminate:                                        ; preds = %bb4.i.i, %bb1.i.i
+  %220 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  tail call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #7
+  unreachable
 }
+
+; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
+declare void @llvm.experimental.noalias.scope.decl(metadata) #4
 
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core5slice5index24slice_end_index_len_fail17h63e54c65524702d3E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #2
+declare void @_ZN4core5slice5index24slice_end_index_len_fail17hd84ff26ab0d77b57E(i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #5
 
-; Function Attrs: nonlazybind uwtable
-define noundef zeroext i1 @run_test_1() unnamed_addr #0 {
-start:
-  %samples = alloca [4 x [32 x i32]], align 4
-  %t_array = alloca [4 x [32 x %"src::lib::Tflac"]], align 8
-  call void @llvm.lifetime.start.p0(i64 12288, ptr nonnull %t_array)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 8 dereferenceable(12288) %t_array, i8 0, i64 12288, i1 false)
-  call void @llvm.lifetime.start.p0(i64 512, ptr nonnull %samples)
-  call void @llvm.memset.p0.i64(ptr noundef nonnull align 4 dereferenceable(512) %samples, i8 0, i64 512, i1 false)
-  %ret = call noundef i32 @update_md5(ptr noundef nonnull %t_array, ptr noundef nonnull %samples)
-  %0 = icmp eq i32 %ret, -40
-  %_14 = load i32, ptr %t_array, align 8
-  %_14.fr = freeze i32 %_14
-  %1 = icmp eq i32 %_14.fr, 40
-  %2 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t_array, i64 0, i32 2
-  %_17 = load i64, ptr %2, align 8
-  %3 = icmp eq i64 %_17, 320
-  %4 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t_array, i64 0, i32 3, i64 0
-  %5 = load <64 x i8>, ptr %4, align 8
-  %.fr = freeze <64 x i8> %5
-  %6 = icmp ne <64 x i8> %.fr, zeroinitializer
-  %7 = getelementptr inbounds %"src::lib::TflacMd5", ptr %t_array, i64 0, i32 3, i64 64
-  %8 = load <8 x i8>, ptr %7, align 8
-  %.fr155 = freeze <8 x i8> %8
-  %9 = bitcast <64 x i1> %6 to i64
-  %.fr155.scalar = bitcast <8 x i8> %.fr155 to i64
-  %10 = or i64 %9, %.fr155.scalar
-  %op.rdx = icmp eq i64 %10, 0
-  %op.rdx152 = and i1 %op.rdx, %1
-  %11 = and i1 %op.rdx152, %0
-  %op.rdx154 = select i1 %11, i1 %3, i1 false
-  br i1 %op.rdx154, label %bb11, label %bb19
-
-bb19:                                             ; preds = %bb11, %start
-  call void @llvm.lifetime.end.p0(i64 512, ptr nonnull %samples)
-  call void @llvm.lifetime.end.p0(i64 12288, ptr nonnull %t_array)
-  br label %bb20
-
-bb11:                                             ; preds = %start
-  %12 = getelementptr inbounds %"src::lib::Tflac", ptr %t_array, i64 0, i32 1
-  %_31 = load i32, ptr %12, align 8, !noundef !5
-  %13 = icmp eq i32 %_31, 0
-  %14 = getelementptr inbounds %"src::lib::Tflac", ptr %t_array, i64 0, i32 2
-  %_34 = load i32, ptr %14, align 4
-  %15 = icmp eq i32 %_34, 0
-  %or.cond4 = select i1 %13, i1 %15, i1 false
-  br i1 %or.cond4, label %bb18, label %bb19
-
-bb18:                                             ; preds = %bb11
-  call void @llvm.lifetime.end.p0(i64 512, ptr nonnull %samples)
-  call void @llvm.lifetime.end.p0(i64 12288, ptr nonnull %t_array)
-  br label %bb20
-
-bb20:                                             ; preds = %bb18, %bb19
-  %.1 = phi i1 [ false, %bb19 ], [ true, %bb18 ]
-  ret i1 %.1
-}
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #4
-
-; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: write)
-declare void @llvm.memset.p0.i64(ptr nocapture writeonly, i8, i64, i1 immarg) #5
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #4
-
-attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #1 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #2 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #3 = { mustprogress nofree nosync nounwind nonlazybind willreturn memory(argmem: write, inaccessiblemem: readwrite) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #4 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { nocallback nofree nounwind willreturn memory(argmem: write) }
+attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #1 = { cold minsize noinline noreturn nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #2 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #3 = { mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(argmem: write) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #4 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #5 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #6 = { noreturn }
+attributes #7 = { cold noreturn nounwind }
 
-!llvm.module.flags = !{!0, !1}
+!llvm.ident = !{!0}
+!llvm.module.flags = !{!1, !2}
 
-!0 = !{i32 8, !"PIC Level", i32 2}
-!1 = !{i32 2, !"RtLibUseGOT", i32 1}
-!2 = !{!3}
-!3 = distinct !{!3, !4, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m"}
-!4 = distinct !{!4, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE"}
-!5 = !{}
-!6 = !{!7, !9, !3}
-!7 = distinct !{!7, !8, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E: %self.0"}
-!8 = distinct !{!8, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E"}
-!9 = distinct !{!9, !10, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E: %d.0"}
-!10 = distinct !{!10, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E"}
-!11 = !{!"branch_weights", i32 2000, i32 1}
+!0 = !{!"rustc version 1.89.0-nightly (4d08223c0 2025-05-31)"}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 2, !"RtLibUseGOT", i32 1}
+!3 = !{!4}
+!4 = distinct !{!4, !5, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E: %m"}
+!5 = distinct !{!5, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E"}
+!6 = !{}
+!7 = !{!8, !10, !4}
+!8 = distinct !{!8, !9, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E: %self.0"}
+!9 = distinct !{!9, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E"}
+!10 = distinct !{!10, !11, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE: %d.0"}
+!11 = distinct !{!11, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE"}
 !12 = !{!13, !15}
-!13 = distinct !{!13, !14, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E: %self.0"}
-!14 = distinct !{!14, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E"}
-!15 = distinct !{!15, !16, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E: %d.0"}
-!16 = distinct !{!16, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E"}
+!13 = distinct !{!13, !14, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E: %self.0"}
+!14 = distinct !{!14, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E"}
+!15 = distinct !{!15, !16, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE: %d.0"}
+!16 = distinct !{!16, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE"}
 !17 = !{!18}
-!18 = distinct !{!18, !19, !"_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E: %t"}
-!19 = distinct !{!19, !"_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E"}
+!18 = distinct !{!18, !19, !"_ZN14update_md5_lib3src3lib10update_md517h02cfbe306bc477c0E: %t"}
+!19 = distinct !{!19, !"_ZN14update_md5_lib3src3lib10update_md517h02cfbe306bc477c0E"}
 !20 = !{!21}
-!21 = distinct !{!21, !19, !"_ZN14update_md5_lib3src3lib10update_md517hc21936df9d096003E: %samples.0"}
-!22 = !{!23, !18, !21}
-!23 = distinct !{!23, !24, !"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E: %slice.0"}
-!24 = distinct !{!24, !"_ZN106_$LT$core..ops..range..Range$LT$usize$GT$$u20$as$u20$core..slice..index..SliceIndex$LT$$u5b$T$u5d$$GT$$GT$5index17hf9602d8cf97d4778E"}
-!25 = !{!26, !18}
-!26 = distinct !{!26, !27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m"}
-!27 = distinct !{!27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE"}
-!28 = !{!26}
-!29 = !{!30, !32, !26, !18}
-!30 = distinct !{!30, !31, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E: %self.0"}
-!31 = distinct !{!31, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h659202fdddddbd12E"}
-!32 = distinct !{!32, !33, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E: %d.0"}
-!33 = distinct !{!33, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1d37f4f1f3fe3409E"}
-!34 = !{!26, !18, !21}
-!35 = !{!36, !18}
-!36 = distinct !{!36, !27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m:It1"}
-!37 = !{!30, !32, !36, !18}
-!38 = !{!39, !18}
-!39 = distinct !{!39, !27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m:It2"}
-!40 = !{!30, !32, !39, !18}
-!41 = !{!42, !18}
-!42 = distinct !{!42, !27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m:It3"}
-!43 = !{!30, !32, !42, !18}
-!44 = !{!45, !18}
-!45 = distinct !{!45, !27, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h2a37329d26349ddfE: %m:It4"}
-!46 = !{!30, !32, !45, !18}
+!21 = distinct !{!21, !19, !"_ZN14update_md5_lib3src3lib10update_md517h02cfbe306bc477c0E: %samples.0"}
+!22 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!23 = !{!24, !18}
+!24 = distinct !{!24, !25, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E: %m"}
+!25 = distinct !{!25, !"_ZN14update_md5_lib3src3lib19tflac_md5_addsample17h1e60df7c28fa5e62E"}
+!26 = !{!27, !29, !24, !18}
+!27 = distinct !{!27, !28, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E: %self.0"}
+!28 = distinct !{!28, !"_ZN4core5slice29_$LT$impl$u20$$u5b$T$u5d$$GT$15copy_from_slice17h9d6e9fdfb97b27b9E"}
+!29 = distinct !{!29, !30, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE: %d.0"}
+!30 = distinct !{!30, !"_ZN14update_md5_lib3src3lib16tflac_pack_u64le17h1829ef1821c81d6dE"}

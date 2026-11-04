@@ -3,635 +3,752 @@ source_filename = "llvm-link"
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
-%"core::result::Result<i64, core::num::error::ParseIntError>" = type { i8, [15 x i8] }
-%"core::fmt::Arguments<'_>" = type { { ptr, i64 }, { ptr, i64 }, { ptr, i64 } }
-%"src::driver::HouseT" = type { i32, i32, double }
-%"core::str::error::Utf8Error" = type { i64, { i8, i8 }, [6 x i8] }
-%"core::result::Result<&str, core::str::error::Utf8Error>" = type { i64, [2 x i64] }
-%"core::result::Result<&str, core::str::error::Utf8Error>::Err" = type { [1 x i64], %"core::str::error::Utf8Error" }
-%"core::result::Result<&str, core::str::error::Utf8Error>::Ok" = type { [1 x i64], { ptr, i64 } }
-%"core::result::Result<i64, core::num::error::ParseIntError>::Ok" = type { [1 x i64], i64 }
-%"core::fmt::rt::v1::Argument" = type { %"core::fmt::rt::v1::FormatSpec", i64 }
-%"core::fmt::rt::v1::FormatSpec" = type { { i64, i64 }, { i64, i64 }, i32, i32, i8, [7 x i8] }
+@vtable.0 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN64_$LT$core..str..error..Utf8Error$u20$as$u20$core..fmt..Debug$GT$3fmt17hfda1867a639e93f2E" }>, align 8
+@vtable.1 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h70962c073fb603c2E" }>, align 8
+@vtable.2 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17ha4a06f586ffbb0f9E" }>, align 8
+@alloc_8e685ef482aec04a2d7a8ed5ef1228a3 = private unnamed_addr constant [9 x i8] c"Utf8Error", align 1
+@alloc_f34017a1538f19bf68b6d6294eec0bb3 = private unnamed_addr constant [11 x i8] c"valid_up_to", align 1
+@alloc_91eca80c47235190e5fbed3d6d8be36c = private unnamed_addr constant [9 x i8] c"error_len", align 1
+@alloc_37d2e53432a03a1f90b3e7253015eaf9 = private unnamed_addr constant [4 x i8] c"None", align 1
+@vtable.3 = private unnamed_addr constant <{ [24 x i8], ptr }> <{ [24 x i8] c"\00\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h339182b6a7489899E" }>, align 8
+@alloc_9535bf4c204f3eb9b19ec2c83e446e52 = private unnamed_addr constant [4 x i8] c"Some", align 1
+@alloc_6cd42ea5103a3fc63b8edab95bb315a5 = private unnamed_addr constant [14 x i8] c"The house has ", align 1
+@alloc_383d5a05d82133a478bdabae62c15519 = private unnamed_addr constant [9 x i8] c" floors, ", align 1
+@alloc_1adcba0f8c111e6973c7476521a376b0 = private unnamed_addr constant [15 x i8] c" bedrooms, and ", align 1
+@alloc_24b5ae97c4482b83b7d9b78bc9056b48 = private unnamed_addr constant [11 x i8] c" bathrooms\0A", align 1
+@alloc_e36fe44e641e63016fa8ec1bd5a9f829 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @alloc_6cd42ea5103a3fc63b8edab95bb315a5, [8 x i8] c"\0E\00\00\00\00\00\00\00", ptr @alloc_383d5a05d82133a478bdabae62c15519, [8 x i8] c"\09\00\00\00\00\00\00\00", ptr @alloc_1adcba0f8c111e6973c7476521a376b0, [8 x i8] c"\0F\00\00\00\00\00\00\00", ptr @alloc_24b5ae97c4482b83b7d9b78bc9056b48, [8 x i8] c"\0B\00\00\00\00\00\00\00" }>, align 8
+@alloc_b65707a22f0d29ac2537082f1ec3de4e = private unnamed_addr constant [144 x i8] c"\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00 \00\00\E0\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\01\00\00\00\00\00\00\00 \00\00\E0\00\00\00\00\00\00\01\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00\00\00\00\00\00\00\00\00\02\00\00\00\00\00\00\00 \00\00\F0\00\00\00\00", align 8
+@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant [13 x i8] c"src/driver.rs", align 1
+@alloc_44db8100401dfd2778794cc6241b2ad4 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00B\00\00\00\19\00\00\00" }>, align 8
+@alloc_8196f04dc760f93a54fbcca2dd569a0d = private unnamed_addr constant [18 x i8] c"An error occurred\0A", align 1
+@alloc_9c5708e28fca81b01feedb9ce02b71e3 = private unnamed_addr constant <{ ptr, [8 x i8] }> <{ ptr @alloc_8196f04dc760f93a54fbcca2dd569a0d, [8 x i8] c"\12\00\00\00\00\00\00\00" }>, align 8
+@alloc_5ba927a1a7e8f3fa179fb60d827fbbaa = private unnamed_addr constant [13 x i8] c"invalid UTF-8", align 1
+@alloc_5df78e98003d4e8d59d29b7f8fe5d6d4 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00e\00\00\00 \00\00\00" }>, align 8
 
-@alloc_513570631223a12912d85da2bec3b15a = private unnamed_addr constant <{}> zeroinitializer, align 8
-@vtable.0 = private unnamed_addr constant <{ ptr, [16 x i8], ptr }> <{ ptr @"_ZN4core3ptr48drop_in_place$LT$core..str..error..Utf8Error$GT$17h1d6f64b633b1d7c5E", [16 x i8] c"\10\00\00\00\00\00\00\00\08\00\00\00\00\00\00\00", ptr @"_ZN64_$LT$core..str..error..Utf8Error$u20$as$u20$core..fmt..Debug$GT$3fmt17he5298eb5cbc8b1a7E" }>, align 8
-@alloc_6cd42ea5103a3fc63b8edab95bb315a5 = private unnamed_addr constant <{ [14 x i8] }> <{ [14 x i8] c"The house has " }>, align 1
-@alloc_383d5a05d82133a478bdabae62c15519 = private unnamed_addr constant <{ [9 x i8] }> <{ [9 x i8] c" floors, " }>, align 1
-@alloc_1adcba0f8c111e6973c7476521a376b0 = private unnamed_addr constant <{ [15 x i8] }> <{ [15 x i8] c" bedrooms, and " }>, align 1
-@alloc_24b5ae97c4482b83b7d9b78bc9056b48 = private unnamed_addr constant <{ [11 x i8] }> <{ [11 x i8] c" bathrooms\0A" }>, align 1
-@alloc_1819828f617093f2e72a86ee9316c0e5 = private unnamed_addr constant <{ ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8], ptr, [8 x i8] }> <{ ptr @alloc_6cd42ea5103a3fc63b8edab95bb315a5, [8 x i8] c"\0E\00\00\00\00\00\00\00", ptr @alloc_383d5a05d82133a478bdabae62c15519, [8 x i8] c"\09\00\00\00\00\00\00\00", ptr @alloc_1adcba0f8c111e6973c7476521a376b0, [8 x i8] c"\0F\00\00\00\00\00\00\00", ptr @alloc_24b5ae97c4482b83b7d9b78bc9056b48, [8 x i8] c"\0B\00\00\00\00\00\00\00" }>, align 8
-@alloc_00728171eaa7ec2c5a267f4bf25d4ac3 = private unnamed_addr constant <{ [13 x i8] }> <{ [13 x i8] c"src/driver.rs" }>, align 1
-@alloc_6439073cda3cbeb44c7aa6eef1d40fe7 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00B\00\00\00\14\00\00\00" }>, align 8
-@alloc_8196f04dc760f93a54fbcca2dd569a0d = private unnamed_addr constant <{ [18 x i8] }> <{ [18 x i8] c"An error occurred\0A" }>, align 1
-@alloc_65fa4baacd446f3f846f1616e704d2d7 = private unnamed_addr constant <{ ptr, [8 x i8] }> <{ ptr @alloc_8196f04dc760f93a54fbcca2dd569a0d, [8 x i8] c"\12\00\00\00\00\00\00\00" }>, align 8
-@alloc_5ba927a1a7e8f3fa179fb60d827fbbaa = private unnamed_addr constant <{ [13 x i8] }> <{ [13 x i8] c"invalid UTF-8" }>, align 1
-@alloc_f6b090ece840ab87f6feecc6541bb1a7 = private unnamed_addr constant <{ ptr, [16 x i8] }> <{ ptr @alloc_00728171eaa7ec2c5a267f4bf25d4ac3, [16 x i8] c"\0D\00\00\00\00\00\00\00e\00\00\00 \00\00\00" }>, align 8
-
-; Function Attrs: nonlazybind uwtable
-define void @driver(ptr noundef %input) unnamed_addr #0 personality ptr @rust_eh_personality {
+; Function Attrs: nounwind nonlazybind uwtable
+define void @driver(ptr noundef nonnull %input) unnamed_addr #0 personality ptr @rust_eh_personality {
 start:
-  %_45.i.i = alloca %"core::result::Result<i64, core::num::error::ParseIntError>", align 8
-  %_13.i = alloca %"core::fmt::Arguments<'_>", align 8
-  %the_house.i = alloca %"src::driver::HouseT", align 8
-  %e.i = alloca %"core::str::error::Utf8Error", align 8
-  %_4 = alloca %"core::result::Result<&str, core::str::error::Utf8Error>", align 8
-  %len = tail call noundef i64 @_ZN4core3ffi5c_str4CStr8from_ptr9strlen_rt17h463292534e232c62E(ptr noundef %input)
-  %len1 = add i64 %len, 1
-  %0 = icmp ne ptr %input, null
-  tail call void @llvm.assume(i1 %0)
+  %_13.i = alloca [48 x i8], align 8
+  %the_house.i = alloca [16 x i8], align 8
+  %e.i = alloca [16 x i8], align 8
+  %_4 = alloca [24 x i8], align 8
+  %_5 = tail call noundef i64 @strlen(ptr noundef nonnull dereferenceable(1) %input) #10
+  %_6 = add i64 %_5, 1
   call void @llvm.lifetime.start.p0(i64 24, ptr nonnull %_4)
-  call void @_ZN4core3ffi5c_str4CStr6to_str17h7660279a6932e49cE(ptr noalias nocapture noundef nonnull sret(%"core::result::Result<&str, core::str::error::Utf8Error>") dereferenceable(24) %_4, ptr noalias noundef nonnull readonly align 1 %input, i64 noundef %len1)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !2)
-  %_3.i = load i64, ptr %_4, align 8, !range !5, !alias.scope !2, !noundef !6
-  %trunc.not.i = icmp eq i64 %_3.i, 0
-  br i1 %trunc.not.i, label %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit", label %bb1.i
+  invoke void @_ZN4core3ffi5c_str4CStr6to_str17h6f2bddf909eb9d2aE(ptr noalias nocapture noundef nonnull sret([24 x i8]) align 8 dereferenceable(24) %_4, ptr noalias noundef nonnull readonly align 1 %input, i64 noundef %_6)
+          to label %bb1 unwind label %terminate
 
-bb1.i:                                            ; preds = %start
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !2
-  %1 = getelementptr inbounds %"core::result::Result<&str, core::str::error::Utf8Error>::Err", ptr %_4, i64 0, i32 1
-  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %e.i, ptr noundef nonnull align 8 dereferenceable(16) %1, i64 16, i1 false)
-  call void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1 @alloc_5ba927a1a7e8f3fa179fb60d827fbbaa, i64 noundef 13, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_f6b090ece840ab87f6feecc6541bb1a7) #7, !noalias !2
+terminate:                                        ; preds = %.noexc4, %bb2.i1, %bb5.i, %bb39.i.i, %bb2.i, %start
+  %0 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #11
   unreachable
 
-"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit": ; preds = %start
-  %2 = getelementptr inbounds %"core::result::Result<&str, core::str::error::Utf8Error>::Ok", ptr %_4, i64 0, i32 1
-  %3 = load ptr, ptr %2, align 8, !alias.scope !2, !nonnull !6, !align !7, !noundef !6
-  %4 = getelementptr inbounds %"core::result::Result<&str, core::str::error::Utf8Error>::Ok", ptr %_4, i64 0, i32 1, i32 1
-  %5 = load i64, ptr %4, align 8, !alias.scope !2, !noundef !6
-  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %_4)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !8)
-  tail call void @llvm.experimental.noalias.scope.decl(metadata !11)
-  %_624.not.i.i = icmp eq i64 %5, 0
-  br i1 %_624.not.i.i, label %bb12.thread.i.i, label %bb5.i.i
+bb1:                                              ; preds = %start
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !3)
+  %_3.i = load i64, ptr %_4, align 8, !range !6, !alias.scope !3, !noundef !7
+  %1 = trunc nuw i64 %_3.i to i1
+  br i1 %1, label %bb2.i, label %bb2, !prof !8
 
-bb5.i.i:                                          ; preds = %bb41.i.i, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit"
-  %_626.i.i = phi i1 [ %_6.i.i, %bb41.i.i ], [ true, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit" ]
-  %idx.025.i.i = phi i64 [ %7, %bb41.i.i ], [ 0, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit" ]
-  %self.i.i = getelementptr inbounds [0 x i8], ptr %3, i64 0, i64 %idx.025.i.i
-  %6 = load i8, ptr %self.i.i, align 1, !alias.scope !14, !noalias !15, !noundef !6
-  switch i8 %6, label %bb12.thread.i.i [
-    i8 9, label %bb41.i.i
-    i8 10, label %bb41.i.i
-    i8 12, label %bb41.i.i
-    i8 13, label %bb41.i.i
-    i8 32, label %bb41.i.i
-    i8 45, label %8
-    i8 43, label %8
+bb2.i:                                            ; preds = %bb1
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %e.i), !noalias !3
+  %2 = getelementptr inbounds nuw i8, ptr %_4, i64 8
+  call void @llvm.memcpy.p0.p0.i64(ptr noundef nonnull align 8 dereferenceable(16) %e.i, ptr noundef nonnull readonly align 8 dereferenceable(16) %2, i64 16, i1 false)
+  invoke void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1 @alloc_5ba927a1a7e8f3fa179fb60d827fbbaa, i64 noundef 13, ptr noundef nonnull align 1 %e.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.0, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_5df78e98003d4e8d59d29b7f8fe5d6d4) #12
+          to label %.noexc unwind label %terminate
+
+.noexc:                                           ; preds = %bb2.i
+  unreachable
+
+bb2:                                              ; preds = %bb1
+  %3 = getelementptr inbounds nuw i8, ptr %_4, i64 8
+  %t.0.i = load ptr, ptr %3, align 8, !alias.scope !3, !nonnull !7, !align !9, !noundef !7
+  %4 = getelementptr inbounds nuw i8, ptr %_4, i64 16
+  %t.1.i = load i64, ptr %4, align 8, !alias.scope !3, !noundef !7
+  call void @llvm.lifetime.end.p0(i64 24, ptr nonnull %_4)
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !10)
+  %_546.not.not.i.i = icmp eq i64 %t.1.i, 0
+  br i1 %_546.not.not.i.i, label %bb15.i.i, label %bb3.i.i
+
+bb3.i.i:                                          ; preds = %bb35.i.i, %bb2
+  %idx.sroa.0.047.i.i = phi i64 [ %7, %bb35.i.i ], [ 0, %bb2 ]
+  %5 = getelementptr inbounds nuw i8, ptr %t.0.i, i64 %idx.sroa.0.047.i.i
+  %6 = load i8, ptr %5, align 1, !alias.scope !13, !noalias !16, !noundef !7
+  switch i8 %6, label %bb15.i.i [
+    i8 9, label %bb35.i.i
+    i8 10, label %bb35.i.i
+    i8 12, label %bb35.i.i
+    i8 13, label %bb35.i.i
+    i8 32, label %bb35.i.i
+    i8 43, label %bb12.i.i
+    i8 45, label %bb12.i.i
   ]
 
-bb41.i.i:                                         ; preds = %bb5.i.i, %bb5.i.i, %bb5.i.i, %bb5.i.i, %bb5.i.i
-  %7 = add nuw i64 %idx.025.i.i, 1
-  %_6.i.i = icmp ult i64 %7, %5
-  %exitcond.not.i.i = icmp eq i64 %7, %5
-  br i1 %exitcond.not.i.i, label %bb5.i, label %bb5.i.i
+bb35.i.i:                                         ; preds = %bb3.i.i, %bb3.i.i, %bb3.i.i, %bb3.i.i, %bb3.i.i
+  %7 = add nuw i64 %idx.sroa.0.047.i.i, 1
+  %exitcond.not.i.i = icmp eq i64 %7, %t.1.i
+  br i1 %exitcond.not.i.i, label %bb5.i, label %bb3.i.i
 
-8:                                                ; preds = %bb5.i.i, %bb5.i.i
-  %9 = add nuw i64 %idx.025.i.i, 1
-  br label %bb12.thread.i.i
+bb15.i.i:                                         ; preds = %bb12.i.i, %bb3.i.i, %bb2
+  %idx.sroa.0.045.i.i = phi i64 [ %idx.sroa.0.047.i.i, %bb12.i.i ], [ 0, %bb2 ], [ %idx.sroa.0.047.i.i, %bb3.i.i ]
+  %idx.sroa.0.1.i.i = phi i64 [ %8, %bb12.i.i ], [ 0, %bb2 ], [ %idx.sroa.0.047.i.i, %bb3.i.i ]
+  %_2052.i.i = icmp ult i64 %idx.sroa.0.1.i.i, %t.1.i
+  br i1 %_2052.i.i, label %bb18.i.i, label %bb5.i
 
-bb12.thread.i.i:                                  ; preds = %8, %bb5.i.i, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit"
-  %idx.023.i.i = phi i64 [ %idx.025.i.i, %8 ], [ 0, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit" ], [ %idx.025.i.i, %bb5.i.i ]
-  %_621.i.i = phi i1 [ %_626.i.i, %8 ], [ false, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit" ], [ %_626.i.i, %bb5.i.i ]
-  %10 = phi i64 [ %9, %8 ], [ 0, %"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E.exit" ], [ %idx.025.i.i, %bb5.i.i ]
-  %_3130.i.i = icmp ult i64 %10, %5
-  br i1 %_3130.i.i, label %bb24.i.preheader.i, label %bb5.i
+bb12.i.i:                                         ; preds = %bb3.i.i, %bb3.i.i
+  %8 = add nuw i64 %idx.sroa.0.047.i.i, 1
+  br label %bb15.i.i
 
-bb24.i.preheader.i:                               ; preds = %bb12.thread.i.i
-  %self5.i8.i = getelementptr inbounds [0 x i8], ptr %3, i64 0, i64 %10
-  %11 = load i8, ptr %self5.i8.i, align 1, !alias.scope !14, !noalias !15, !noundef !6
-  %12 = add i8 %11, -48
-  %or.cond.i9.i = icmp ult i8 %12, 10
-  br i1 %or.cond.i9.i, label %bb44.i.i, label %bb27.critedge.i.i
+bb22.i.i:                                         ; preds = %bb19.i.i, %bb18.i.i
+  %idx.sroa.0.2.lcssa.i.i = phi i64 [ %t.1.i, %bb19.i.i ], [ %idx.sroa.0.253.i.i, %bb18.i.i ]
+  %_25.i.i = icmp eq i64 %idx.sroa.0.1.i.i, %idx.sroa.0.2.lcssa.i.i
+  br i1 %_25.i.i, label %bb5.i, label %bb24.i.i
 
-bb24.i.i:                                         ; preds = %bb44.i.i
-  %self5.i.i = getelementptr inbounds [0 x i8], ptr %3, i64 0, i64 %15
-  %13 = load i8, ptr %self5.i.i, align 1, !alias.scope !14, !noalias !15, !noundef !6
-  %14 = add i8 %13, -48
-  %or.cond.i.i = icmp ult i8 %14, 10
-  br i1 %or.cond.i.i, label %bb44.i.i, label %bb27.critedge.i.loopexit.i
+bb18.i.i:                                         ; preds = %bb19.i.i, %bb15.i.i
+  %idx.sroa.0.253.i.i = phi i64 [ %12, %bb19.i.i ], [ %idx.sroa.0.1.i.i, %bb15.i.i ]
+  %9 = getelementptr inbounds nuw i8, ptr %t.0.i, i64 %idx.sroa.0.253.i.i
+  %10 = load i8, ptr %9, align 1, !alias.scope !13, !noalias !16, !noundef !7
+  %11 = add i8 %10, -58
+  %or.cond19.i.i = icmp ult i8 %11, -10
+  br i1 %or.cond19.i.i, label %bb22.i.i, label %bb19.i.i
 
-bb44.i.i:                                         ; preds = %bb24.i.i, %bb24.i.preheader.i
-  %idx.231.i10.i = phi i64 [ %15, %bb24.i.i ], [ %10, %bb24.i.preheader.i ]
-  %15 = add i64 %idx.231.i10.i, 1
-  %exitcond39.not.i.i = icmp eq i64 %15, %5
-  br i1 %exitcond39.not.i.i, label %bb27.critedge.i.loopexit.i, label %bb24.i.i
+bb19.i.i:                                         ; preds = %bb18.i.i
+  %12 = add i64 %idx.sroa.0.253.i.i, 1
+  %exitcond69.not.i.i = icmp eq i64 %12, %t.1.i
+  br i1 %exitcond69.not.i.i, label %bb22.i.i, label %bb18.i.i
 
-bb27.critedge.i.loopexit.i:                       ; preds = %bb44.i.i, %bb24.i.i
-  %.lcssa = phi i64 [ %5, %bb44.i.i ], [ %15, %bb24.i.i ]
-  %_31.i.le.i = icmp ult i64 %.lcssa, %5
-  br label %bb27.critedge.i.i
+bb24.i.i:                                         ; preds = %bb22.i.i
+  %_3.not.i.i.i = icmp ugt i64 %idx.sroa.0.045.i.i, %idx.sroa.0.2.lcssa.i.i
+  br i1 %_3.not.i.i.i, label %bb39.i.i, label %bb1.i.i.i
 
-bb27.critedge.i.i:                                ; preds = %bb27.critedge.i.loopexit.i, %bb24.i.preheader.i
-  %idx.2.lcssa.i.i = phi i64 [ %10, %bb24.i.preheader.i ], [ %.lcssa, %bb27.critedge.i.loopexit.i ]
-  %_31.lcssa.i.i = phi i1 [ true, %bb24.i.preheader.i ], [ %_31.i.le.i, %bb27.critedge.i.loopexit.i ]
-  %_39.i.i = icmp eq i64 %10, %idx.2.lcssa.i.i
-  br i1 %_39.i.i, label %bb5.i, label %bb29.i.i
+bb1.i.i.i:                                        ; preds = %bb24.i.i
+  %13 = icmp eq i64 %idx.sroa.0.045.i.i, 0
+  br i1 %13, label %bb2.i.i.i, label %bb13.i.i.i
 
-bb29.i.i:                                         ; preds = %bb27.critedge.i.i
-  %_5.not.i.i.i.i = icmp ult i64 %idx.2.lcssa.i.i, %idx.023.i.i
-  br i1 %_5.not.i.i.i.i, label %bb2.i.i.i, label %bb5.i.i.i.i
+bb2.i.i.i:                                        ; preds = %bb13.i.i.i, %bb1.i.i.i
+  %14 = icmp eq i64 %idx.sroa.0.2.lcssa.i.i, 0
+  br i1 %14, label %bb40.i.i, label %bb15.i.i.i
 
-bb5.i.i.i.i:                                      ; preds = %bb29.i.i
-  %16 = icmp eq i64 %idx.023.i.i, 0
-  br i1 %16, label %bb2.i.i.i.i, label %bb3.i.i.i.i.i
+bb13.i.i.i:                                       ; preds = %bb1.i.i.i
+  %15 = getelementptr inbounds nuw i8, ptr %t.0.i, i64 %idx.sroa.0.045.i.i
+  %self.i.i.i = load i8, ptr %15, align 1, !alias.scope !18, !noalias !16, !noundef !7
+  %16 = icmp sgt i8 %self.i.i.i, -65
+  br i1 %16, label %bb2.i.i.i, label %bb39.i.i
 
-bb3.i.i.i.i.i:                                    ; preds = %bb5.i.i.i.i
-  br i1 %_621.i.i, label %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit.i.i.i.i", label %bb5.i.i.i.i.i
+bb15.i.i.i:                                       ; preds = %bb2.i.i.i
+  br i1 %or.cond19.i.i, label %bb19.i.i.i, label %bb16.i.i.i
 
-bb5.i.i.i.i.i:                                    ; preds = %bb3.i.i.i.i.i
-  %17 = icmp eq i64 %idx.023.i.i, %5
-  br i1 %17, label %bb2.i.i.i.i, label %bb2.i.i.i
+bb16.i.i.i:                                       ; preds = %bb15.i.i.i
+  %17 = icmp eq i64 %idx.sroa.0.2.lcssa.i.i, %t.1.i
+  br i1 %17, label %bb40.i.i, label %bb39.i.i
 
-"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit.i.i.i.i": ; preds = %bb3.i.i.i.i.i
-  %18 = getelementptr inbounds i8, ptr %3, i64 %idx.023.i.i
-  %b.i.i.i.i.i = load i8, ptr %18, align 1, !alias.scope !17, !noalias !15, !noundef !6
-  %19 = icmp sgt i8 %b.i.i.i.i.i, -65
-  br i1 %19, label %bb2.i.i.i.i, label %bb2.i.i.i
+bb19.i.i.i:                                       ; preds = %bb15.i.i.i
+  %18 = getelementptr inbounds nuw i8, ptr %t.0.i, i64 %idx.sroa.0.2.lcssa.i.i
+  %self2.i.i.i = load i8, ptr %18, align 1, !alias.scope !18, !noalias !16, !noundef !7
+  %19 = icmp sgt i8 %self2.i.i.i, -65
+  br i1 %19, label %bb40.i.i, label %bb39.i.i
 
-bb2.i.i.i.i:                                      ; preds = %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit.i.i.i.i", %bb5.i.i.i.i.i, %bb5.i.i.i.i
-  %20 = icmp eq i64 %idx.2.lcssa.i.i, 0
-  br i1 %20, label %"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i", label %bb3.i2.i.i.i.i
+bb40.i.i:                                         ; preds = %bb19.i.i.i, %bb16.i.i.i, %bb2.i.i.i
+  %new_len.i.i.i = sub nuw i64 %idx.sroa.0.2.lcssa.i.i, %idx.sroa.0.045.i.i
+  %data.i.i.i = getelementptr inbounds nuw i8, ptr %t.0.i, i64 %idx.sroa.0.045.i.i
+  switch i64 %new_len.i.i.i, label %bb9thread-pre-split.i.i.i [
+    i64 0, label %bb5.i
+    i64 1, label %bb7.i.i.i
+  ]
 
-bb3.i2.i.i.i.i:                                   ; preds = %bb2.i.i.i.i
-  br i1 %_31.lcssa.i.i, label %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit7.i.i.i.i", label %bb5.i3.i.i.i.i
+bb7.i.i.i:                                        ; preds = %bb40.i.i
+  %20 = load i8, ptr %data.i.i.i, align 1, !alias.scope !21, !noalias !24, !noundef !7
+  switch i8 %20, label %bb9.i20.i.i [
+    i8 43, label %bb5.i
+    i8 45, label %bb5.i
+  ]
 
-bb5.i3.i.i.i.i:                                   ; preds = %bb3.i2.i.i.i.i
-  %21 = icmp eq i64 %idx.2.lcssa.i.i, %5
-  br i1 %21, label %"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i", label %bb2.i.i.i
+bb9thread-pre-split.i.i.i:                        ; preds = %bb40.i.i
+  %.pr.i.i.i = load i8, ptr %data.i.i.i, align 1, !alias.scope !21, !noalias !24
+  br label %bb9.i20.i.i
 
-"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit7.i.i.i.i": ; preds = %bb3.i2.i.i.i.i
-  %22 = getelementptr inbounds i8, ptr %3, i64 %idx.2.lcssa.i.i
-  %b.i4.i.i.i.i = load i8, ptr %22, align 1, !alias.scope !24, !noalias !15, !noundef !6
-  %23 = icmp sgt i8 %b.i4.i.i.i.i, -65
-  br i1 %23, label %"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i", label %bb2.i.i.i
+bb9.i20.i.i:                                      ; preds = %bb9thread-pre-split.i.i.i, %bb7.i.i.i
+  %21 = phi i8 [ %.pr.i.i.i, %bb9thread-pre-split.i.i.i ], [ %20, %bb7.i.i.i ]
+  switch i8 %21, label %bb65.i.i.i [
+    i8 43, label %bb11.i.i.i
+    i8 45, label %bb10.i21.i.i
+  ]
 
-bb2.i.i.i:                                        ; preds = %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit7.i.i.i.i", %bb5.i3.i.i.i.i, %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit.i.i.i.i", %bb5.i.i.i.i.i, %bb29.i.i
-  tail call void @_ZN4core3str16slice_error_fail17h696d29a1b388d0feE(ptr noalias noundef nonnull readonly align 1 %3, i64 noundef %5, i64 noundef %idx.023.i.i, i64 noundef %idx.2.lcssa.i.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_6439073cda3cbeb44c7aa6eef1d40fe7) #7, !noalias !15
+bb11.i.i.i:                                       ; preds = %bb9.i20.i.i
+  %rest.0.i.i.i = getelementptr inbounds nuw i8, ptr %data.i.i.i, i64 1
+  %rest.1.i.i.i = add i64 %new_len.i.i.i, -1
+  %22 = icmp ult i64 %new_len.i.i.i, 17
+  br i1 %22, label %bb13.preheader.i.i.i, label %bb24.i.i.i.preheader
+
+bb24.i.i.i.preheader:                             ; preds = %bb65.i.i.i, %bb11.i.i.i
+  %digits.sroa.27.0.i.i.i.ph = phi i64 [ %rest.1.i.i.i, %bb11.i.i.i ], [ %new_len.i.i.i, %bb65.i.i.i ]
+  %digits.sroa.0.0.i.i.i.ph = phi ptr [ %rest.0.i.i.i, %bb11.i.i.i ], [ %data.i.i.i, %bb65.i.i.i ]
+  br label %bb24.i.i.i
+
+bb10.i21.i.i:                                     ; preds = %bb9.i20.i.i
+  %23 = getelementptr inbounds nuw i8, ptr %data.i.i.i, i64 1
+  %24 = add i64 %new_len.i.i.i, -1
+  %25 = icmp ult i64 %new_len.i.i.i, 17
+  br i1 %25, label %bb19.preheader.i.i.i, label %bb33.i.i.i
+
+bb19.preheader.i.i.i:                             ; preds = %bb10.i21.i.i
+  %_31.not106.i.i.i = icmp eq i64 %24, 0
+  br i1 %_31.not106.i.i.i, label %bb2.i1, label %bb20.i.i.i
+
+bb24.i.i.i:                                       ; preds = %bb30.i.i.i, %bb24.i.i.i.preheader
+  %result.sroa.0.0.i.i.i = phi i64 [ %_91.0.i.i.i, %bb30.i.i.i ], [ 0, %bb24.i.i.i.preheader ]
+  %digits.sroa.27.0.i.i.i = phi i64 [ %rest.115.i.i.i, %bb30.i.i.i ], [ %digits.sroa.27.0.i.i.i.ph, %bb24.i.i.i.preheader ]
+  %digits.sroa.0.0.i.i.i = phi ptr [ %rest.014.i.i.i, %bb30.i.i.i ], [ %digits.sroa.0.0.i.i.i.ph, %bb24.i.i.i.preheader ]
+  %_44.not.i.i.i = icmp eq i64 %digits.sroa.27.0.i.i.i, 0
+  br i1 %_44.not.i.i.i, label %bb27.i.i, label %bb25.i.i.i
+
+bb33.i.i.i:                                       ; preds = %bb39.i.i.i, %bb10.i21.i.i
+  %result.sroa.0.2.i.i.i = phi i64 [ %_99.0.i.i.i, %bb39.i.i.i ], [ 0, %bb10.i21.i.i ]
+  %digits.sroa.27.2.i.i.i = phi i64 [ %rest.15.i.i.i, %bb39.i.i.i ], [ %24, %bb10.i21.i.i ]
+  %digits.sroa.0.2.i.i.i = phi ptr [ %rest.04.i.i.i, %bb39.i.i.i ], [ %23, %bb10.i21.i.i ]
+  %_63.not.i.i.i = icmp eq i64 %digits.sroa.27.2.i.i.i, 0
+  br i1 %_63.not.i.i.i, label %bb27.i.i, label %bb34.i.i.i
+
+bb34.i.i.i:                                       ; preds = %bb33.i.i.i
+  %rest.04.i.i.i = getelementptr inbounds nuw i8, ptr %digits.sroa.0.2.i.i.i, i64 1
+  %rest.15.i.i.i = add i64 %digits.sroa.27.2.i.i.i, -1
+  %26 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %result.sroa.0.2.i.i.i, i64 10)
+  %_95.0.i.i.i = extractvalue { i64, i1 } %26, 0
+  %_72.i.i.i = load i8, ptr %digits.sroa.0.2.i.i.i, align 1, !alias.scope !21, !noalias !24, !noundef !7
+  %_71.i.i.i = zext i8 %_72.i.i.i to i32
+  %27 = add nsw i32 %_71.i.i.i, -48
+  %_14.i.i.i.i = icmp ult i32 %27, 10
+  br i1 %_14.i.i.i.i, label %bb37.i.i.i, label %bb5.i
+
+bb37.i.i.i:                                       ; preds = %bb34.i.i.i
+  %_95.1.i.i.i = extractvalue { i64, i1 } %26, 1
+  br i1 %_95.1.i.i.i, label %bb5.i, label %bb39.i.i.i
+
+bb39.i.i.i:                                       ; preds = %bb37.i.i.i
+  %x.i.i.i = zext nneg i32 %27 to i64
+  %28 = tail call { i64, i1 } @llvm.ssub.with.overflow.i64(i64 %_95.0.i.i.i, i64 %x.i.i.i)
+  %_99.1.i.i.i = extractvalue { i64, i1 } %28, 1
+  %_99.0.i.i.i = extractvalue { i64, i1 } %28, 0
+  br i1 %_99.1.i.i.i, label %bb5.i, label %bb33.i.i.i
+
+bb20.i.i.i:                                       ; preds = %bb23.i.i.i, %bb19.preheader.i.i.i
+  %digits.sroa.0.3109.i.i.i = phi ptr [ %rest.010.i.i.i, %bb23.i.i.i ], [ %23, %bb19.preheader.i.i.i ]
+  %digits.sroa.27.3108.i.i.i = phi i64 [ %rest.111.i.i.i, %bb23.i.i.i ], [ %24, %bb19.preheader.i.i.i ]
+  %result.sroa.0.4107.i.i.i = phi i64 [ %31, %bb23.i.i.i ], [ 0, %bb19.preheader.i.i.i ]
+  %_38.i.i.i = load i8, ptr %digits.sroa.0.3109.i.i.i, align 1, !alias.scope !21, !noalias !24, !noundef !7
+  %_37.i.i.i = zext i8 %_38.i.i.i to i32
+  %29 = add nsw i32 %_37.i.i.i, -48
+  %_14.i89.i.i.i = icmp ult i32 %29, 10
+  br i1 %_14.i89.i.i.i, label %bb23.i.i.i, label %bb5.i
+
+bb23.i.i.i:                                       ; preds = %bb20.i.i.i
+  %30 = mul i64 %result.sroa.0.4107.i.i.i, 10
+  %rest.111.i.i.i = add nsw i64 %digits.sroa.27.3108.i.i.i, -1
+  %rest.010.i.i.i = getelementptr inbounds nuw i8, ptr %digits.sroa.0.3109.i.i.i, i64 1
+  %_42.i.i.i = zext nneg i32 %29 to i64
+  %31 = sub i64 %30, %_42.i.i.i
+  %_31.not.i.i.i = icmp eq i64 %rest.111.i.i.i, 0
+  br i1 %_31.not.i.i.i, label %bb27.i.i, label %bb20.i.i.i
+
+bb65.i.i.i:                                       ; preds = %bb9.i20.i.i
+  %32 = icmp ult i64 %new_len.i.i.i, 16
+  br i1 %32, label %bb14.i.i.i.preheader, label %bb24.i.i.i.preheader
+
+bb14.i.i.i.preheader:                             ; preds = %bb13.preheader.i.i.i, %bb65.i.i.i
+  %digits.sroa.0.1113.i.i.i.ph = phi ptr [ %data.i.i.i, %bb65.i.i.i ], [ %rest.0.i.i.i, %bb13.preheader.i.i.i ]
+  %digits.sroa.27.1112.i.i.i.ph = phi i64 [ %new_len.i.i.i, %bb65.i.i.i ], [ %rest.1.i.i.i, %bb13.preheader.i.i.i ]
+  br label %bb14.i.i.i
+
+bb13.preheader.i.i.i:                             ; preds = %bb11.i.i.i
+  %_18.not110.i.i.i = icmp eq i64 %rest.1.i.i.i, 0
+  br i1 %_18.not110.i.i.i, label %bb2.i1, label %bb14.i.i.i.preheader
+
+bb25.i.i.i:                                       ; preds = %bb24.i.i.i
+  %rest.014.i.i.i = getelementptr inbounds nuw i8, ptr %digits.sroa.0.0.i.i.i, i64 1
+  %rest.115.i.i.i = add i64 %digits.sroa.27.0.i.i.i, -1
+  %33 = tail call { i64, i1 } @llvm.smul.with.overflow.i64(i64 %result.sroa.0.0.i.i.i, i64 10)
+  %_87.0.i.i.i = extractvalue { i64, i1 } %33, 0
+  %_53.i.i.i = load i8, ptr %digits.sroa.0.0.i.i.i, align 1, !alias.scope !21, !noalias !24, !noundef !7
+  %_52.i.i.i = zext i8 %_53.i.i.i to i32
+  %34 = add nsw i32 %_52.i.i.i, -48
+  %_14.i91.i.i.i = icmp ult i32 %34, 10
+  br i1 %_14.i91.i.i.i, label %bb28.i.i.i, label %bb5.i
+
+bb28.i.i.i:                                       ; preds = %bb25.i.i.i
+  %_87.1.i.i.i = extractvalue { i64, i1 } %33, 1
+  br i1 %_87.1.i.i.i, label %bb5.i, label %bb30.i.i.i
+
+bb30.i.i.i:                                       ; preds = %bb28.i.i.i
+  %x19.i.i.i = zext nneg i32 %34 to i64
+  %35 = tail call { i64, i1 } @llvm.sadd.with.overflow.i64(i64 %_87.0.i.i.i, i64 %x19.i.i.i)
+  %_91.1.i.i.i = extractvalue { i64, i1 } %35, 1
+  %_91.0.i.i.i = extractvalue { i64, i1 } %35, 0
+  br i1 %_91.1.i.i.i, label %bb5.i, label %bb24.i.i.i
+
+bb14.i.i.i:                                       ; preds = %bb18.i.i.i, %bb14.i.i.i.preheader
+  %digits.sroa.0.1113.i.i.i = phi ptr [ %rest.024.i.i.i, %bb18.i.i.i ], [ %digits.sroa.0.1113.i.i.i.ph, %bb14.i.i.i.preheader ]
+  %digits.sroa.27.1112.i.i.i = phi i64 [ %rest.125.i.i.i, %bb18.i.i.i ], [ %digits.sroa.27.1112.i.i.i.ph, %bb14.i.i.i.preheader ]
+  %result.sroa.0.1111.i.i.i = phi i64 [ %38, %bb18.i.i.i ], [ 0, %bb14.i.i.i.preheader ]
+  %_25.i.i.i = load i8, ptr %digits.sroa.0.1113.i.i.i, align 1, !alias.scope !21, !noalias !24, !noundef !7
+  %_24.i.i.i = zext i8 %_25.i.i.i to i32
+  %36 = add nsw i32 %_24.i.i.i, -48
+  %_14.i93.i.i.i = icmp ult i32 %36, 10
+  br i1 %_14.i93.i.i.i, label %bb18.i.i.i, label %bb5.i
+
+bb18.i.i.i:                                       ; preds = %bb14.i.i.i
+  %37 = mul i64 %result.sroa.0.1111.i.i.i, 10
+  %rest.125.i.i.i = add nsw i64 %digits.sroa.27.1112.i.i.i, -1
+  %rest.024.i.i.i = getelementptr inbounds nuw i8, ptr %digits.sroa.0.1113.i.i.i, i64 1
+  %_29.i.i.i = zext nneg i32 %36 to i64
+  %38 = add i64 %37, %_29.i.i.i
+  %_18.not.i.i.i = icmp eq i64 %rest.125.i.i.i, 0
+  br i1 %_18.not.i.i.i, label %bb27.i.i, label %bb14.i.i.i
+
+bb39.i.i:                                         ; preds = %bb19.i.i.i, %bb16.i.i.i, %bb13.i.i.i, %bb24.i.i
+  invoke void @_ZN4core3str16slice_error_fail17h7f3586be8df04eadE(ptr noalias noundef nonnull readonly align 1 %t.0.i, i64 noundef %t.1.i, i64 noundef %idx.sroa.0.045.i.i, i64 noundef %idx.sroa.0.2.lcssa.i.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(24) @alloc_44db8100401dfd2778794cc6241b2ad4) #12
+          to label %.noexc2 unwind label %terminate
+
+.noexc2:                                          ; preds = %bb39.i.i
   unreachable
 
-"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i": ; preds = %"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E.exit7.i.i.i.i", %bb5.i3.i.i.i.i, %bb2.i.i.i.i
-  %24 = getelementptr inbounds i8, ptr %3, i64 %idx.023.i.i
-  %len.i.i.i.i = sub i64 %idx.2.lcssa.i.i, %idx.023.i.i
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %_45.i.i), !noalias !27
-  call void @"_ZN4core3num60_$LT$impl$u20$core..str..traits..FromStr$u20$for$u20$i64$GT$8from_str17h5c9621d4c9e0f576E"(ptr noalias nocapture noundef nonnull sret(%"core::result::Result<i64, core::num::error::ParseIntError>") dereferenceable(16) %_45.i.i, ptr noalias noundef nonnull readonly align 1 %24, i64 noundef %len.i.i.i.i), !noalias !15
-  %25 = load i8, ptr %_45.i.i, align 8, !range !28, !noalias !27, !noundef !6
-  %trunc.not.i.i = icmp eq i8 %25, 0
-  br i1 %trunc.not.i.i, label %bb31.i.i, label %bb30.i.i
+bb27.i.i:                                         ; preds = %bb18.i.i.i, %bb23.i.i.i, %bb33.i.i.i, %bb24.i.i.i
+  %_30.sroa.1523.0.i.i = phi i64 [ %38, %bb18.i.i.i ], [ %result.sroa.0.0.i.i.i, %bb24.i.i.i ], [ %31, %bb23.i.i.i ], [ %result.sroa.0.2.i.i.i, %bb33.i.i.i ]
+  %39 = add i64 %_30.sroa.1523.0.i.i, 2147483648
+  %or.cond.i.i = icmp ult i64 %39, 4294967296
+  br i1 %or.cond.i.i, label %bb2.i1, label %bb5.i
 
-bb31.i.i:                                         ; preds = %"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i"
-  %26 = getelementptr inbounds %"core::result::Result<i64, core::num::error::ParseIntError>::Ok", ptr %_45.i.i, i64 0, i32 1
-  %tmp.i.i = load i64, ptr %26, align 8, !noalias !27, !noundef !6
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %_45.i.i), !noalias !27
-  %27 = add i64 %tmp.i.i, 2147483648
-  %_48.0.i.i = icmp ult i64 %27, 4294967296
-  br i1 %_48.0.i.i, label %bb2.i, label %bb5.i
+bb5.i:                                            ; preds = %bb27.i.i, %bb14.i.i.i, %bb30.i.i.i, %bb28.i.i.i, %bb25.i.i.i, %bb20.i.i.i, %bb39.i.i.i, %bb37.i.i.i, %bb34.i.i.i, %bb7.i.i.i, %bb7.i.i.i, %bb40.i.i, %bb22.i.i, %bb15.i.i, %bb35.i.i
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_13.i), !noalias !10
+  store ptr @alloc_9c5708e28fca81b01feedb9ce02b71e3, ptr %_13.i, align 8, !noalias !10
+  %40 = getelementptr inbounds nuw i8, ptr %_13.i, i64 8
+  store i64 1, ptr %40, align 8, !noalias !10
+  %41 = getelementptr inbounds nuw i8, ptr %_13.i, i64 32
+  store ptr null, ptr %41, align 8, !noalias !10
+  %42 = getelementptr inbounds nuw i8, ptr %_13.i, i64 16
+  store ptr inttoptr (i64 8 to ptr), ptr %42, align 8, !noalias !10
+  %43 = getelementptr inbounds nuw i8, ptr %_13.i, i64 24
+  store i64 0, ptr %43, align 8, !noalias !10
+  invoke void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_13.i)
+          to label %.noexc3 unwind label %terminate
 
-bb30.i.i:                                         ; preds = %"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E.exit.i.i"
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %_45.i.i), !noalias !27
-  br label %bb5.i
+.noexc3:                                          ; preds = %bb5.i
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_13.i), !noalias !10
+  br label %bb3
 
-bb5.i:                                            ; preds = %bb30.i.i, %bb31.i.i, %bb27.critedge.i.i, %bb12.thread.i.i, %bb41.i.i
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_13.i), !noalias !8
-  %28 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 1
-  store ptr @alloc_65fa4baacd446f3f846f1616e704d2d7, ptr %28, align 8, !alias.scope !29, !noalias !8
-  %29 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 1, i32 1
-  store i64 1, ptr %29, align 8, !alias.scope !29, !noalias !8
-  store ptr null, ptr %_13.i, align 8, !alias.scope !29, !noalias !8
-  %30 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 2
-  store ptr @alloc_513570631223a12912d85da2bec3b15a, ptr %30, align 8, !alias.scope !29, !noalias !8
-  %31 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_13.i, i64 0, i32 2, i32 1
-  store i64 0, ptr %31, align 8, !alias.scope !29, !noalias !8
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_13.i)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_13.i), !noalias !8
-  br label %_ZN6driver3src6driver6driver17h98e8ba24abf7dd96E.exit
+bb2.i1:                                           ; preds = %bb27.i.i, %bb13.preheader.i.i.i, %bb19.preheader.i.i.i
+  %_30.sroa.1523.032.i.i = phi i64 [ %_30.sroa.1523.0.i.i, %bb27.i.i ], [ 0, %bb13.preheader.i.i.i ], [ 0, %bb19.preheader.i.i.i ]
+  %44 = trunc nsw i64 %_30.sroa.1523.032.i.i to i32
+  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %the_house.i), !noalias !10
+  store i32 2, ptr %the_house.i, align 8, !noalias !10
+  %45 = getelementptr inbounds nuw i8, ptr %the_house.i, i64 4
+  store i32 5, ptr %45, align 4, !noalias !10
+  %46 = getelementptr inbounds nuw i8, ptr %the_house.i, i64 8
+  store double 2.500000e+00, ptr %46, align 8, !noalias !10
+  invoke fastcc void @_ZN6driver3src6driver3run17h97e7f52add69a133E(ptr noalias noundef align 8 dereferenceable(16) %the_house.i, i32 noundef %44)
+          to label %.noexc4 unwind label %terminate
 
-bb2.i:                                            ; preds = %bb31.i.i
-  %32 = trunc i64 %tmp.i.i to i32
-  call void @llvm.lifetime.start.p0(i64 16, ptr nonnull %the_house.i), !noalias !8
-  store i32 2, ptr %the_house.i, align 8, !noalias !8
-  %33 = getelementptr inbounds %"src::driver::HouseT", ptr %the_house.i, i64 0, i32 1
-  store i32 5, ptr %33, align 4, !noalias !8
-  %34 = getelementptr inbounds %"src::driver::HouseT", ptr %the_house.i, i64 0, i32 2
-  store double 2.500000e+00, ptr %34, align 8, !noalias !8
-  call fastcc void @_ZN6driver3src6driver3run17h17e49771bd41990dE(ptr noalias noundef nonnull align 8 dereferenceable(16) %the_house.i, i32 noundef %32)
-  call fastcc void @_ZN6driver3src6driver3run17h17e49771bd41990dE(ptr noalias noundef nonnull align 8 dereferenceable(16) %the_house.i, i32 noundef %32)
-  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %the_house.i), !noalias !8
-  br label %_ZN6driver3src6driver6driver17h98e8ba24abf7dd96E.exit
+.noexc4:                                          ; preds = %bb2.i1
+  invoke fastcc void @_ZN6driver3src6driver3run17h97e7f52add69a133E(ptr noalias noundef align 8 dereferenceable(16) %the_house.i, i32 noundef %44)
+          to label %.noexc5 unwind label %terminate
 
-_ZN6driver3src6driver6driver17h98e8ba24abf7dd96E.exit: ; preds = %bb2.i, %bb5.i
+.noexc5:                                          ; preds = %.noexc4
+  call void @llvm.lifetime.end.p0(i64 16, ptr nonnull %the_house.i), !noalias !10
+  br label %bb3
+
+bb3:                                              ; preds = %.noexc5, %.noexc3
   ret void
 }
 
-; Function Attrs: nonlazybind uwtable
-declare noundef i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
+; Function Attrs: nounwind nonlazybind uwtable
+declare noundef range(i32 0, 10) i32 @rust_eh_personality(i32 noundef, i32 noundef, i64 noundef, ptr noundef, ptr noundef) unnamed_addr #0
 
-; Function Attrs: nonlazybind uwtable
-declare noundef i64 @_ZN4core3ffi5c_str4CStr8from_ptr9strlen_rt17h463292534e232c62E(ptr noundef) unnamed_addr #0
-
-; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write)
-declare void @llvm.assume(i1 noundef) #1
+; Function Attrs: mustprogress nofree nounwind nonlazybind willreturn memory(argmem: read) uwtable
+declare noundef i64 @strlen(ptr nocapture noundef) unnamed_addr #1
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.start.p0(i64 immarg, ptr nocapture) #2
 
 ; Function Attrs: nonlazybind uwtable
-declare void @_ZN4core3ffi5c_str4CStr6to_str17h7660279a6932e49cE(ptr noalias nocapture noundef sret(%"core::result::Result<&str, core::str::error::Utf8Error>") dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #0
+declare void @_ZN4core3ffi5c_str4CStr6to_str17h6f2bddf909eb9d2aE(ptr dead_on_unwind noalias nocapture noundef writable sret([24 x i8]) align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #3
+
+; Function Attrs: cold minsize noinline noreturn nounwind nonlazybind optsize uwtable
+declare void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() unnamed_addr #4
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite)
-declare void @llvm.experimental.noalias.scope.decl(metadata) #3
+declare void @llvm.experimental.noalias.scope.decl(metadata) #5
 
 ; Function Attrs: nocallback nofree nounwind willreturn memory(argmem: readwrite)
-declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #4
+declare void @llvm.memcpy.p0.p0.i64(ptr noalias nocapture writeonly, ptr noalias nocapture readonly, i64, i1 immarg) #6
 
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core6result13unwrap_failed17h008634a1b68516fbE(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(24), ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #5
+declare void @_ZN4core6result13unwrap_failed17h73d860356b5b4bc1E(ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(32), ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #7
 
 ; Function Attrs: nocallback nofree nosync nounwind willreturn memory(argmem: readwrite)
 declare void @llvm.lifetime.end.p0(i64 immarg, ptr nocapture) #2
 
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { i64, i1 } @llvm.smul.with.overflow.i64(i64, i64) #8
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { i64, i1 } @llvm.ssub.with.overflow.i64(i64, i64) #8
+
+; Function Attrs: nocallback nofree nosync nounwind speculatable willreturn memory(none)
+declare { i64, i1 } @llvm.sadd.with.overflow.i64(i64, i64) #8
+
 ; Function Attrs: cold noinline noreturn nonlazybind uwtable
-declare void @_ZN4core3str16slice_error_fail17h696d29a1b388d0feE(ptr noalias noundef nonnull readonly align 1, i64 noundef, i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #5
+declare void @_ZN4core3str16slice_error_fail17h7f3586be8df04eadE(ptr noalias noundef nonnull readonly align 1, i64 noundef, i64 noundef, i64 noundef, ptr noalias noundef readonly align 8 dereferenceable(24)) unnamed_addr #7
 
 ; Function Attrs: nonlazybind uwtable
-declare void @"_ZN4core3num60_$LT$impl$u20$core..str..traits..FromStr$u20$for$u20$i64$GT$8from_str17h5c9621d4c9e0f576E"(ptr noalias nocapture noundef sret(%"core::result::Result<i64, core::num::error::ParseIntError>") dereferenceable(16), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #0
+declare void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef align 8 dereferenceable(48)) unnamed_addr #3
 
 ; Function Attrs: nonlazybind uwtable
-declare void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef readonly dereferenceable(48)) unnamed_addr #0
-
-; Function Attrs: nonlazybind uwtable
-define internal fastcc void @_ZN6driver3src6driver3run17h17e49771bd41990dE(ptr noalias noundef align 8 dereferenceable(16) %the_house, i32 noundef %extra_bedrooms) unnamed_addr #0 {
+define internal fastcc void @_ZN6driver3src6driver3run17h97e7f52add69a133E(ptr noalias noundef nonnull align 8 dereferenceable(16) %the_house, i32 noundef %extra_bedrooms) unnamed_addr #3 {
 start:
-  %_16.i43 = alloca [3 x %"core::fmt::rt::v1::Argument"], align 8
-  %_7.i44 = alloca [3 x { ptr, ptr }], align 8
-  %_3.i45 = alloca %"core::fmt::Arguments<'_>", align 8
-  %_16.i22 = alloca [3 x %"core::fmt::rt::v1::Argument"], align 8
-  %_7.i23 = alloca [3 x { ptr, ptr }], align 8
-  %_3.i24 = alloca %"core::fmt::Arguments<'_>", align 8
-  %_16.i1 = alloca [3 x %"core::fmt::rt::v1::Argument"], align 8
-  %_7.i2 = alloca [3 x { ptr, ptr }], align 8
-  %_3.i3 = alloca %"core::fmt::Arguments<'_>", align 8
-  %_16.i = alloca [3 x %"core::fmt::rt::v1::Argument"], align 8
-  %_7.i = alloca [3 x { ptr, ptr }], align 8
-  %_3.i = alloca %"core::fmt::Arguments<'_>", align 8
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i), !noalias !32
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i), !noalias !32
-  %x.i = getelementptr inbounds %"src::driver::HouseT", ptr %the_house, i64 0, i32 1
-  %x4.i = getelementptr inbounds %"src::driver::HouseT", ptr %the_house, i64 0, i32 2
-  store ptr %the_house, ptr %_7.i, align 8, !noalias !32
-  %0 = getelementptr inbounds { ptr, ptr }, ptr %_7.i, i64 0, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %0, align 8, !noalias !32
-  %1 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i, i64 0, i64 1
-  store ptr %x.i, ptr %1, align 8, !noalias !32
-  %2 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i, i64 0, i64 1, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %2, align 8, !noalias !32
-  %3 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i, i64 0, i64 2
-  store ptr %x4.i, ptr %3, align 8, !noalias !32
-  %4 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i, i64 0, i64 2, i32 1
-  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E", ptr %4, align 8, !noalias !32
-  call void @llvm.lifetime.start.p0(i64 168, ptr nonnull %_16.i), !noalias !32
-  store i64 2, ptr %_16.i, align 8, !noalias !32
-  %_17.sroa.0.sroa.5.0..sroa_idx.i = getelementptr inbounds i8, ptr %_16.i, i64 16
-  store i64 2, ptr %_17.sroa.0.sroa.5.0..sroa_idx.i, align 8, !noalias !32
-  %_17.sroa.0.sroa.7.0..sroa_idx.i = getelementptr inbounds i8, ptr %_16.i, i64 32
-  store i32 0, ptr %_17.sroa.0.sroa.7.0..sroa_idx.i, align 8, !noalias !32
-  %_17.sroa.0.sroa.8.0..sroa_idx.i = getelementptr inbounds i8, ptr %_16.i, i64 36
-  store i32 32, ptr %_17.sroa.0.sroa.8.0..sroa_idx.i, align 4, !noalias !32
-  %_17.sroa.0.sroa.9.0..sroa_idx.i = getelementptr inbounds i8, ptr %_16.i, i64 40
-  store i8 3, ptr %_17.sroa.0.sroa.9.0..sroa_idx.i, align 8, !noalias !32
-  %_17.sroa.4.0..sroa_idx.i = getelementptr inbounds i8, ptr %_16.i, i64 48
-  store i64 0, ptr %_17.sroa.4.0..sroa_idx.i, align 8, !noalias !32
-  %5 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1
-  store i64 2, ptr %5, align 8, !noalias !32
-  %_21.sroa.0.sroa.5.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1, i32 0, i32 1
-  store i64 2, ptr %_21.sroa.0.sroa.5.0..sroa_idx.i, align 8, !noalias !32
-  %_21.sroa.0.sroa.7.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1, i32 0, i32 2
-  store i32 0, ptr %_21.sroa.0.sroa.7.0..sroa_idx.i, align 8, !noalias !32
-  %_21.sroa.0.sroa.8.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1, i32 0, i32 3
-  store i32 32, ptr %_21.sroa.0.sroa.8.0..sroa_idx.i, align 4, !noalias !32
-  %_21.sroa.0.sroa.9.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1, i32 0, i32 4
-  store i8 3, ptr %_21.sroa.0.sroa.9.0..sroa_idx.i, align 8, !noalias !32
-  %_21.sroa.4.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 1, i32 1
-  store i64 1, ptr %_21.sroa.4.0..sroa_idx.i, align 8, !noalias !32
-  %6 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2
-  store i64 0, ptr %6, align 8, !noalias !32
-  %_25.sroa.0.sroa.4.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 0, i32 0, i32 1
-  store i64 1, ptr %_25.sroa.0.sroa.4.0..sroa_idx.i, align 8, !noalias !32
-  %_25.sroa.0.sroa.5.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 0, i32 1
-  store i64 2, ptr %_25.sroa.0.sroa.5.0..sroa_idx.i, align 8, !noalias !32
-  %_25.sroa.0.sroa.7.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 0, i32 2
-  store i32 0, ptr %_25.sroa.0.sroa.7.0..sroa_idx.i, align 8, !noalias !32
-  %_25.sroa.0.sroa.8.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 0, i32 3
-  store i32 32, ptr %_25.sroa.0.sroa.8.0..sroa_idx.i, align 4, !noalias !32
-  %_25.sroa.0.sroa.9.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 0, i32 4
-  store i8 3, ptr %_25.sroa.0.sroa.9.0..sroa_idx.i, align 8, !noalias !32
-  %_25.sroa.4.0..sroa_idx.i = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i, i64 0, i64 2, i32 1
-  store i64 2, ptr %_25.sroa.4.0..sroa_idx.i, align 8, !noalias !32
-  %7 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i, i64 0, i32 1
-  store ptr @alloc_1819828f617093f2e72a86ee9316c0e5, ptr %7, align 8, !noalias !32
-  %8 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i, i64 0, i32 1, i32 1
-  store i64 4, ptr %8, align 8, !noalias !32
-  store ptr %_16.i, ptr %_3.i, align 8, !noalias !32
-  %9 = getelementptr inbounds { ptr, i64 }, ptr %_3.i, i64 0, i32 1
-  store i64 3, ptr %9, align 8, !noalias !32
-  %10 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i, i64 0, i32 2
-  store ptr %_7.i, ptr %10, align 8, !noalias !32
-  %11 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i, i64 0, i32 2, i32 1
-  store i64 3, ptr %11, align 8, !noalias !32
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_3.i)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i), !noalias !32
-  call void @llvm.lifetime.end.p0(i64 168, ptr nonnull %_16.i), !noalias !32
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i), !noalias !32
-  %12 = load i32, ptr %the_house, align 8, !alias.scope !35, !noundef !6
-  %13 = add i32 %12, 1
-  store i32 %13, ptr %the_house, align 8, !alias.scope !35
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i3), !noalias !38
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i2), !noalias !38
-  store ptr %the_house, ptr %_7.i2, align 8, !noalias !38
-  %14 = getelementptr inbounds { ptr, ptr }, ptr %_7.i2, i64 0, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %14, align 8, !noalias !38
-  %15 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i2, i64 0, i64 1
-  store ptr %x.i, ptr %15, align 8, !noalias !38
-  %16 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i2, i64 0, i64 1, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %16, align 8, !noalias !38
-  %17 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i2, i64 0, i64 2
-  store ptr %x4.i, ptr %17, align 8, !noalias !38
-  %18 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i2, i64 0, i64 2, i32 1
-  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E", ptr %18, align 8, !noalias !38
-  call void @llvm.lifetime.start.p0(i64 168, ptr nonnull %_16.i1), !noalias !38
-  store i64 2, ptr %_16.i1, align 8, !noalias !38
-  %_17.sroa.0.sroa.5.0..sroa_idx.i6 = getelementptr inbounds i8, ptr %_16.i1, i64 16
-  store i64 2, ptr %_17.sroa.0.sroa.5.0..sroa_idx.i6, align 8, !noalias !38
-  %_17.sroa.0.sroa.7.0..sroa_idx.i7 = getelementptr inbounds i8, ptr %_16.i1, i64 32
-  store i32 0, ptr %_17.sroa.0.sroa.7.0..sroa_idx.i7, align 8, !noalias !38
-  %_17.sroa.0.sroa.8.0..sroa_idx.i8 = getelementptr inbounds i8, ptr %_16.i1, i64 36
-  store i32 32, ptr %_17.sroa.0.sroa.8.0..sroa_idx.i8, align 4, !noalias !38
-  %_17.sroa.0.sroa.9.0..sroa_idx.i9 = getelementptr inbounds i8, ptr %_16.i1, i64 40
-  store i8 3, ptr %_17.sroa.0.sroa.9.0..sroa_idx.i9, align 8, !noalias !38
-  %_17.sroa.4.0..sroa_idx.i10 = getelementptr inbounds i8, ptr %_16.i1, i64 48
-  store i64 0, ptr %_17.sroa.4.0..sroa_idx.i10, align 8, !noalias !38
-  %19 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1
-  store i64 2, ptr %19, align 8, !noalias !38
-  %_21.sroa.0.sroa.5.0..sroa_idx.i11 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1, i32 0, i32 1
-  store i64 2, ptr %_21.sroa.0.sroa.5.0..sroa_idx.i11, align 8, !noalias !38
-  %_21.sroa.0.sroa.7.0..sroa_idx.i12 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1, i32 0, i32 2
-  store i32 0, ptr %_21.sroa.0.sroa.7.0..sroa_idx.i12, align 8, !noalias !38
-  %_21.sroa.0.sroa.8.0..sroa_idx.i13 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1, i32 0, i32 3
-  store i32 32, ptr %_21.sroa.0.sroa.8.0..sroa_idx.i13, align 4, !noalias !38
-  %_21.sroa.0.sroa.9.0..sroa_idx.i14 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1, i32 0, i32 4
-  store i8 3, ptr %_21.sroa.0.sroa.9.0..sroa_idx.i14, align 8, !noalias !38
-  %_21.sroa.4.0..sroa_idx.i15 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 1, i32 1
-  store i64 1, ptr %_21.sroa.4.0..sroa_idx.i15, align 8, !noalias !38
-  %20 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2
-  store i64 0, ptr %20, align 8, !noalias !38
-  %_25.sroa.0.sroa.4.0..sroa_idx.i16 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 0, i32 0, i32 1
-  store i64 1, ptr %_25.sroa.0.sroa.4.0..sroa_idx.i16, align 8, !noalias !38
-  %_25.sroa.0.sroa.5.0..sroa_idx.i17 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 0, i32 1
-  store i64 2, ptr %_25.sroa.0.sroa.5.0..sroa_idx.i17, align 8, !noalias !38
-  %_25.sroa.0.sroa.7.0..sroa_idx.i18 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 0, i32 2
-  store i32 0, ptr %_25.sroa.0.sroa.7.0..sroa_idx.i18, align 8, !noalias !38
-  %_25.sroa.0.sroa.8.0..sroa_idx.i19 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 0, i32 3
-  store i32 32, ptr %_25.sroa.0.sroa.8.0..sroa_idx.i19, align 4, !noalias !38
-  %_25.sroa.0.sroa.9.0..sroa_idx.i20 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 0, i32 4
-  store i8 3, ptr %_25.sroa.0.sroa.9.0..sroa_idx.i20, align 8, !noalias !38
-  %_25.sroa.4.0..sroa_idx.i21 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i1, i64 0, i64 2, i32 1
-  store i64 2, ptr %_25.sroa.4.0..sroa_idx.i21, align 8, !noalias !38
-  %21 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i3, i64 0, i32 1
-  store ptr @alloc_1819828f617093f2e72a86ee9316c0e5, ptr %21, align 8, !noalias !38
-  %22 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i3, i64 0, i32 1, i32 1
-  store i64 4, ptr %22, align 8, !noalias !38
-  store ptr %_16.i1, ptr %_3.i3, align 8, !noalias !38
-  %23 = getelementptr inbounds { ptr, i64 }, ptr %_3.i3, i64 0, i32 1
-  store i64 3, ptr %23, align 8, !noalias !38
-  %24 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i3, i64 0, i32 2
-  store ptr %_7.i2, ptr %24, align 8, !noalias !38
-  %25 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i3, i64 0, i32 2, i32 1
-  store i64 3, ptr %25, align 8, !noalias !38
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_3.i3)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i3), !noalias !38
-  call void @llvm.lifetime.end.p0(i64 168, ptr nonnull %_16.i1), !noalias !38
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i2), !noalias !38
-  %26 = load double, ptr %x4.i, align 8, !noundef !6
-  %27 = fadd double %26, 1.000000e+00
-  store double %27, ptr %x4.i, align 8
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i24), !noalias !41
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i23), !noalias !41
-  store ptr %the_house, ptr %_7.i23, align 8, !noalias !41
-  %28 = getelementptr inbounds { ptr, ptr }, ptr %_7.i23, i64 0, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %28, align 8, !noalias !41
-  %29 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i23, i64 0, i64 1
-  store ptr %x.i, ptr %29, align 8, !noalias !41
-  %30 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i23, i64 0, i64 1, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %30, align 8, !noalias !41
-  %31 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i23, i64 0, i64 2
-  store ptr %x4.i, ptr %31, align 8, !noalias !41
-  %32 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i23, i64 0, i64 2, i32 1
-  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E", ptr %32, align 8, !noalias !41
-  call void @llvm.lifetime.start.p0(i64 168, ptr nonnull %_16.i22), !noalias !41
-  store i64 2, ptr %_16.i22, align 8, !noalias !41
-  %_17.sroa.0.sroa.5.0..sroa_idx.i27 = getelementptr inbounds i8, ptr %_16.i22, i64 16
-  store i64 2, ptr %_17.sroa.0.sroa.5.0..sroa_idx.i27, align 8, !noalias !41
-  %_17.sroa.0.sroa.7.0..sroa_idx.i28 = getelementptr inbounds i8, ptr %_16.i22, i64 32
-  store i32 0, ptr %_17.sroa.0.sroa.7.0..sroa_idx.i28, align 8, !noalias !41
-  %_17.sroa.0.sroa.8.0..sroa_idx.i29 = getelementptr inbounds i8, ptr %_16.i22, i64 36
-  store i32 32, ptr %_17.sroa.0.sroa.8.0..sroa_idx.i29, align 4, !noalias !41
-  %_17.sroa.0.sroa.9.0..sroa_idx.i30 = getelementptr inbounds i8, ptr %_16.i22, i64 40
-  store i8 3, ptr %_17.sroa.0.sroa.9.0..sroa_idx.i30, align 8, !noalias !41
-  %_17.sroa.4.0..sroa_idx.i31 = getelementptr inbounds i8, ptr %_16.i22, i64 48
-  store i64 0, ptr %_17.sroa.4.0..sroa_idx.i31, align 8, !noalias !41
-  %33 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1
-  store i64 2, ptr %33, align 8, !noalias !41
-  %_21.sroa.0.sroa.5.0..sroa_idx.i32 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1, i32 0, i32 1
-  store i64 2, ptr %_21.sroa.0.sroa.5.0..sroa_idx.i32, align 8, !noalias !41
-  %_21.sroa.0.sroa.7.0..sroa_idx.i33 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1, i32 0, i32 2
-  store i32 0, ptr %_21.sroa.0.sroa.7.0..sroa_idx.i33, align 8, !noalias !41
-  %_21.sroa.0.sroa.8.0..sroa_idx.i34 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1, i32 0, i32 3
-  store i32 32, ptr %_21.sroa.0.sroa.8.0..sroa_idx.i34, align 4, !noalias !41
-  %_21.sroa.0.sroa.9.0..sroa_idx.i35 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1, i32 0, i32 4
-  store i8 3, ptr %_21.sroa.0.sroa.9.0..sroa_idx.i35, align 8, !noalias !41
-  %_21.sroa.4.0..sroa_idx.i36 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 1, i32 1
-  store i64 1, ptr %_21.sroa.4.0..sroa_idx.i36, align 8, !noalias !41
-  %34 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2
-  store i64 0, ptr %34, align 8, !noalias !41
-  %_25.sroa.0.sroa.4.0..sroa_idx.i37 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 0, i32 0, i32 1
-  store i64 1, ptr %_25.sroa.0.sroa.4.0..sroa_idx.i37, align 8, !noalias !41
-  %_25.sroa.0.sroa.5.0..sroa_idx.i38 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 0, i32 1
-  store i64 2, ptr %_25.sroa.0.sroa.5.0..sroa_idx.i38, align 8, !noalias !41
-  %_25.sroa.0.sroa.7.0..sroa_idx.i39 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 0, i32 2
-  store i32 0, ptr %_25.sroa.0.sroa.7.0..sroa_idx.i39, align 8, !noalias !41
-  %_25.sroa.0.sroa.8.0..sroa_idx.i40 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 0, i32 3
-  store i32 32, ptr %_25.sroa.0.sroa.8.0..sroa_idx.i40, align 4, !noalias !41
-  %_25.sroa.0.sroa.9.0..sroa_idx.i41 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 0, i32 4
-  store i8 3, ptr %_25.sroa.0.sroa.9.0..sroa_idx.i41, align 8, !noalias !41
-  %_25.sroa.4.0..sroa_idx.i42 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i22, i64 0, i64 2, i32 1
-  store i64 2, ptr %_25.sroa.4.0..sroa_idx.i42, align 8, !noalias !41
-  %35 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i24, i64 0, i32 1
-  store ptr @alloc_1819828f617093f2e72a86ee9316c0e5, ptr %35, align 8, !noalias !41
-  %36 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i24, i64 0, i32 1, i32 1
-  store i64 4, ptr %36, align 8, !noalias !41
-  store ptr %_16.i22, ptr %_3.i24, align 8, !noalias !41
-  %37 = getelementptr inbounds { ptr, i64 }, ptr %_3.i24, i64 0, i32 1
-  store i64 3, ptr %37, align 8, !noalias !41
-  %38 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i24, i64 0, i32 2
-  store ptr %_7.i23, ptr %38, align 8, !noalias !41
-  %39 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i24, i64 0, i32 2, i32 1
-  store i64 3, ptr %39, align 8, !noalias !41
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_3.i24)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i24), !noalias !41
-  call void @llvm.lifetime.end.p0(i64 168, ptr nonnull %_16.i22), !noalias !41
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i23), !noalias !41
-  %40 = load i32, ptr %x.i, align 4, !alias.scope !44, !noundef !6
-  %41 = add i32 %40, %extra_bedrooms
-  store i32 %41, ptr %x.i, align 4, !alias.scope !44
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i45), !noalias !47
-  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i44), !noalias !47
-  store ptr %the_house, ptr %_7.i44, align 8, !noalias !47
-  %42 = getelementptr inbounds { ptr, ptr }, ptr %_7.i44, i64 0, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %42, align 8, !noalias !47
-  %43 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i44, i64 0, i64 1
-  store ptr %x.i, ptr %43, align 8, !noalias !47
-  %44 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i44, i64 0, i64 1, i32 1
-  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE", ptr %44, align 8, !noalias !47
-  %45 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i44, i64 0, i64 2
-  store ptr %x4.i, ptr %45, align 8, !noalias !47
-  %46 = getelementptr inbounds [3 x { ptr, ptr }], ptr %_7.i44, i64 0, i64 2, i32 1
-  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E", ptr %46, align 8, !noalias !47
-  call void @llvm.lifetime.start.p0(i64 168, ptr nonnull %_16.i43), !noalias !47
-  store i64 2, ptr %_16.i43, align 8, !noalias !47
-  %_17.sroa.0.sroa.5.0..sroa_idx.i48 = getelementptr inbounds i8, ptr %_16.i43, i64 16
-  store i64 2, ptr %_17.sroa.0.sroa.5.0..sroa_idx.i48, align 8, !noalias !47
-  %_17.sroa.0.sroa.7.0..sroa_idx.i49 = getelementptr inbounds i8, ptr %_16.i43, i64 32
-  store i32 0, ptr %_17.sroa.0.sroa.7.0..sroa_idx.i49, align 8, !noalias !47
-  %_17.sroa.0.sroa.8.0..sroa_idx.i50 = getelementptr inbounds i8, ptr %_16.i43, i64 36
-  store i32 32, ptr %_17.sroa.0.sroa.8.0..sroa_idx.i50, align 4, !noalias !47
-  %_17.sroa.0.sroa.9.0..sroa_idx.i51 = getelementptr inbounds i8, ptr %_16.i43, i64 40
-  store i8 3, ptr %_17.sroa.0.sroa.9.0..sroa_idx.i51, align 8, !noalias !47
-  %_17.sroa.4.0..sroa_idx.i52 = getelementptr inbounds i8, ptr %_16.i43, i64 48
-  store i64 0, ptr %_17.sroa.4.0..sroa_idx.i52, align 8, !noalias !47
-  %47 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1
-  store i64 2, ptr %47, align 8, !noalias !47
-  %_21.sroa.0.sroa.5.0..sroa_idx.i53 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1, i32 0, i32 1
-  store i64 2, ptr %_21.sroa.0.sroa.5.0..sroa_idx.i53, align 8, !noalias !47
-  %_21.sroa.0.sroa.7.0..sroa_idx.i54 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1, i32 0, i32 2
-  store i32 0, ptr %_21.sroa.0.sroa.7.0..sroa_idx.i54, align 8, !noalias !47
-  %_21.sroa.0.sroa.8.0..sroa_idx.i55 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1, i32 0, i32 3
-  store i32 32, ptr %_21.sroa.0.sroa.8.0..sroa_idx.i55, align 4, !noalias !47
-  %_21.sroa.0.sroa.9.0..sroa_idx.i56 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1, i32 0, i32 4
-  store i8 3, ptr %_21.sroa.0.sroa.9.0..sroa_idx.i56, align 8, !noalias !47
-  %_21.sroa.4.0..sroa_idx.i57 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 1, i32 1
-  store i64 1, ptr %_21.sroa.4.0..sroa_idx.i57, align 8, !noalias !47
-  %48 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2
-  store i64 0, ptr %48, align 8, !noalias !47
-  %_25.sroa.0.sroa.4.0..sroa_idx.i58 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 0, i32 0, i32 1
-  store i64 1, ptr %_25.sroa.0.sroa.4.0..sroa_idx.i58, align 8, !noalias !47
-  %_25.sroa.0.sroa.5.0..sroa_idx.i59 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 0, i32 1
-  store i64 2, ptr %_25.sroa.0.sroa.5.0..sroa_idx.i59, align 8, !noalias !47
-  %_25.sroa.0.sroa.7.0..sroa_idx.i60 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 0, i32 2
-  store i32 0, ptr %_25.sroa.0.sroa.7.0..sroa_idx.i60, align 8, !noalias !47
-  %_25.sroa.0.sroa.8.0..sroa_idx.i61 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 0, i32 3
-  store i32 32, ptr %_25.sroa.0.sroa.8.0..sroa_idx.i61, align 4, !noalias !47
-  %_25.sroa.0.sroa.9.0..sroa_idx.i62 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 0, i32 4
-  store i8 3, ptr %_25.sroa.0.sroa.9.0..sroa_idx.i62, align 8, !noalias !47
-  %_25.sroa.4.0..sroa_idx.i63 = getelementptr inbounds [3 x %"core::fmt::rt::v1::Argument"], ptr %_16.i43, i64 0, i64 2, i32 1
-  store i64 2, ptr %_25.sroa.4.0..sroa_idx.i63, align 8, !noalias !47
-  %49 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i45, i64 0, i32 1
-  store ptr @alloc_1819828f617093f2e72a86ee9316c0e5, ptr %49, align 8, !noalias !47
-  %50 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i45, i64 0, i32 1, i32 1
-  store i64 4, ptr %50, align 8, !noalias !47
-  store ptr %_16.i43, ptr %_3.i45, align 8, !noalias !47
-  %51 = getelementptr inbounds { ptr, i64 }, ptr %_3.i45, i64 0, i32 1
-  store i64 3, ptr %51, align 8, !noalias !47
-  %52 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i45, i64 0, i32 2
-  store ptr %_7.i44, ptr %52, align 8, !noalias !47
-  %53 = getelementptr inbounds %"core::fmt::Arguments<'_>", ptr %_3.i45, i64 0, i32 2, i32 1
-  store i64 3, ptr %53, align 8, !noalias !47
-  call void @_ZN3std2io5stdio6_print17h38380bb2b6ce7b21E(ptr noalias nocapture noundef nonnull readonly dereferenceable(48) %_3.i45)
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i45), !noalias !47
-  call void @llvm.lifetime.end.p0(i64 168, ptr nonnull %_16.i43), !noalias !47
-  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i44), !noalias !47
+  %_7.i15 = alloca [48 x i8], align 8
+  %_3.i16 = alloca [48 x i8], align 8
+  %_7.i8 = alloca [48 x i8], align 8
+  %_3.i9 = alloca [48 x i8], align 8
+  %_7.i1 = alloca [48 x i8], align 8
+  %_3.i2 = alloca [48 x i8], align 8
+  %_7.i = alloca [48 x i8], align 8
+  %_3.i = alloca [48 x i8], align 8
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i), !noalias !26
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i), !noalias !26
+  %_22.i = getelementptr inbounds nuw i8, ptr %the_house, i64 4
+  %_28.i = getelementptr inbounds nuw i8, ptr %the_house, i64 8
+  store ptr %the_house, ptr %_7.i, align 8, !noalias !26
+  %_8.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %_7.i, i64 8
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_8.sroa.4.0..sroa_idx.i, align 8, !noalias !26
+  %0 = getelementptr inbounds nuw i8, ptr %_7.i, i64 16
+  store ptr %_22.i, ptr %0, align 8, !noalias !26
+  %_9.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %_7.i, i64 24
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_9.sroa.4.0..sroa_idx.i, align 8, !noalias !26
+  %1 = getelementptr inbounds nuw i8, ptr %_7.i, i64 32
+  store ptr %_28.i, ptr %1, align 8, !noalias !26
+  %_10.sroa.4.0..sroa_idx.i = getelementptr inbounds nuw i8, ptr %_7.i, i64 40
+  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E", ptr %_10.sroa.4.0..sroa_idx.i, align 8, !noalias !26
+  store ptr @alloc_e36fe44e641e63016fa8ec1bd5a9f829, ptr %_3.i, align 8, !noalias !26
+  %2 = getelementptr inbounds nuw i8, ptr %_3.i, i64 8
+  store i64 4, ptr %2, align 8, !noalias !26
+  %3 = getelementptr inbounds nuw i8, ptr %_3.i, i64 32
+  store ptr @alloc_b65707a22f0d29ac2537082f1ec3de4e, ptr %3, align 8, !noalias !26
+  %4 = getelementptr inbounds nuw i8, ptr %_3.i, i64 40
+  store i64 3, ptr %4, align 8, !noalias !26
+  %5 = getelementptr inbounds nuw i8, ptr %_3.i, i64 16
+  store ptr %_7.i, ptr %5, align 8, !noalias !26
+  %6 = getelementptr inbounds nuw i8, ptr %_3.i, i64 24
+  store i64 3, ptr %6, align 8, !noalias !26
+  call void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_3.i)
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i), !noalias !26
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i), !noalias !26
+  %7 = load i32, ptr %the_house, align 8, !noundef !7
+  %8 = add i32 %7, 1
+  store i32 %8, ptr %the_house, align 8
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i2), !noalias !29
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i1), !noalias !29
+  store ptr %the_house, ptr %_7.i1, align 8, !noalias !29
+  %_8.sroa.4.0..sroa_idx.i5 = getelementptr inbounds nuw i8, ptr %_7.i1, i64 8
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_8.sroa.4.0..sroa_idx.i5, align 8, !noalias !29
+  %9 = getelementptr inbounds nuw i8, ptr %_7.i1, i64 16
+  store ptr %_22.i, ptr %9, align 8, !noalias !29
+  %_9.sroa.4.0..sroa_idx.i6 = getelementptr inbounds nuw i8, ptr %_7.i1, i64 24
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_9.sroa.4.0..sroa_idx.i6, align 8, !noalias !29
+  %10 = getelementptr inbounds nuw i8, ptr %_7.i1, i64 32
+  store ptr %_28.i, ptr %10, align 8, !noalias !29
+  %_10.sroa.4.0..sroa_idx.i7 = getelementptr inbounds nuw i8, ptr %_7.i1, i64 40
+  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E", ptr %_10.sroa.4.0..sroa_idx.i7, align 8, !noalias !29
+  store ptr @alloc_e36fe44e641e63016fa8ec1bd5a9f829, ptr %_3.i2, align 8, !noalias !29
+  %11 = getelementptr inbounds nuw i8, ptr %_3.i2, i64 8
+  store i64 4, ptr %11, align 8, !noalias !29
+  %12 = getelementptr inbounds nuw i8, ptr %_3.i2, i64 32
+  store ptr @alloc_b65707a22f0d29ac2537082f1ec3de4e, ptr %12, align 8, !noalias !29
+  %13 = getelementptr inbounds nuw i8, ptr %_3.i2, i64 40
+  store i64 3, ptr %13, align 8, !noalias !29
+  %14 = getelementptr inbounds nuw i8, ptr %_3.i2, i64 16
+  store ptr %_7.i1, ptr %14, align 8, !noalias !29
+  %15 = getelementptr inbounds nuw i8, ptr %_3.i2, i64 24
+  store i64 3, ptr %15, align 8, !noalias !29
+  call void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_3.i2)
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i2), !noalias !29
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i1), !noalias !29
+  %16 = load double, ptr %_28.i, align 8, !noundef !7
+  %17 = fadd double %16, 1.000000e+00
+  store double %17, ptr %_28.i, align 8
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i9), !noalias !32
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i8), !noalias !32
+  store ptr %the_house, ptr %_7.i8, align 8, !noalias !32
+  %_8.sroa.4.0..sroa_idx.i12 = getelementptr inbounds nuw i8, ptr %_7.i8, i64 8
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_8.sroa.4.0..sroa_idx.i12, align 8, !noalias !32
+  %18 = getelementptr inbounds nuw i8, ptr %_7.i8, i64 16
+  store ptr %_22.i, ptr %18, align 8, !noalias !32
+  %_9.sroa.4.0..sroa_idx.i13 = getelementptr inbounds nuw i8, ptr %_7.i8, i64 24
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_9.sroa.4.0..sroa_idx.i13, align 8, !noalias !32
+  %19 = getelementptr inbounds nuw i8, ptr %_7.i8, i64 32
+  store ptr %_28.i, ptr %19, align 8, !noalias !32
+  %_10.sroa.4.0..sroa_idx.i14 = getelementptr inbounds nuw i8, ptr %_7.i8, i64 40
+  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E", ptr %_10.sroa.4.0..sroa_idx.i14, align 8, !noalias !32
+  store ptr @alloc_e36fe44e641e63016fa8ec1bd5a9f829, ptr %_3.i9, align 8, !noalias !32
+  %20 = getelementptr inbounds nuw i8, ptr %_3.i9, i64 8
+  store i64 4, ptr %20, align 8, !noalias !32
+  %21 = getelementptr inbounds nuw i8, ptr %_3.i9, i64 32
+  store ptr @alloc_b65707a22f0d29ac2537082f1ec3de4e, ptr %21, align 8, !noalias !32
+  %22 = getelementptr inbounds nuw i8, ptr %_3.i9, i64 40
+  store i64 3, ptr %22, align 8, !noalias !32
+  %23 = getelementptr inbounds nuw i8, ptr %_3.i9, i64 16
+  store ptr %_7.i8, ptr %23, align 8, !noalias !32
+  %24 = getelementptr inbounds nuw i8, ptr %_3.i9, i64 24
+  store i64 3, ptr %24, align 8, !noalias !32
+  call void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_3.i9)
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i9), !noalias !32
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i8), !noalias !32
+  %25 = load i32, ptr %_22.i, align 4, !noundef !7
+  %26 = add i32 %25, %extra_bedrooms
+  store i32 %26, ptr %_22.i, align 4
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_3.i16), !noalias !35
+  call void @llvm.lifetime.start.p0(i64 48, ptr nonnull %_7.i15), !noalias !35
+  store ptr %the_house, ptr %_7.i15, align 8, !noalias !35
+  %_8.sroa.4.0..sroa_idx.i19 = getelementptr inbounds nuw i8, ptr %_7.i15, i64 8
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_8.sroa.4.0..sroa_idx.i19, align 8, !noalias !35
+  %27 = getelementptr inbounds nuw i8, ptr %_7.i15, i64 16
+  store ptr %_22.i, ptr %27, align 8, !noalias !35
+  %_9.sroa.4.0..sroa_idx.i20 = getelementptr inbounds nuw i8, ptr %_7.i15, i64 24
+  store ptr @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E", ptr %_9.sroa.4.0..sroa_idx.i20, align 8, !noalias !35
+  %28 = getelementptr inbounds nuw i8, ptr %_7.i15, i64 32
+  store ptr %_28.i, ptr %28, align 8, !noalias !35
+  %_10.sroa.4.0..sroa_idx.i21 = getelementptr inbounds nuw i8, ptr %_7.i15, i64 40
+  store ptr @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E", ptr %_10.sroa.4.0..sroa_idx.i21, align 8, !noalias !35
+  store ptr @alloc_e36fe44e641e63016fa8ec1bd5a9f829, ptr %_3.i16, align 8, !noalias !35
+  %29 = getelementptr inbounds nuw i8, ptr %_3.i16, i64 8
+  store i64 4, ptr %29, align 8, !noalias !35
+  %30 = getelementptr inbounds nuw i8, ptr %_3.i16, i64 32
+  store ptr @alloc_b65707a22f0d29ac2537082f1ec3de4e, ptr %30, align 8, !noalias !35
+  %31 = getelementptr inbounds nuw i8, ptr %_3.i16, i64 40
+  store i64 3, ptr %31, align 8, !noalias !35
+  %32 = getelementptr inbounds nuw i8, ptr %_3.i16, i64 16
+  store ptr %_7.i15, ptr %32, align 8, !noalias !35
+  %33 = getelementptr inbounds nuw i8, ptr %_3.i16, i64 24
+  store i64 3, ptr %33, align 8, !noalias !35
+  call void @_ZN3std2io5stdio6_print17h96f24c5f489a553aE(ptr noalias nocapture noundef nonnull align 8 dereferenceable(48) %_3.i16)
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_3.i16), !noalias !35
+  call void @llvm.lifetime.end.p0(i64 48, ptr nonnull %_7.i15), !noalias !35
   ret void
 }
 
 ; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17h8065c9b04f97f7abE"(ptr noalias noundef readonly align 4 dereferenceable(4), ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
+declare noundef zeroext i1 @"_ZN4core3fmt3num3imp52_$LT$impl$u20$core..fmt..Display$u20$for$u20$i32$GT$3fmt17ha1809107b7da7538E"(ptr noalias noundef readonly align 4 dereferenceable(4), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
 
 ; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hf64b1960e3b02756E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
+declare noundef zeroext i1 @"_ZN4core3fmt5float52_$LT$impl$u20$core..fmt..Display$u20$for$u20$f64$GT$3fmt17hca227cc3eac33b37E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
 
-; Function Attrs: inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable
-define internal void @"_ZN4core3ptr48drop_in_place$LT$core..str..error..Utf8Error$GT$17h1d6f64b633b1d7c5E"(ptr nocapture readnone %_1) unnamed_addr #6 {
+; Function Attrs: inlinehint nonlazybind uwtable
+define internal noundef zeroext i1 @"_ZN64_$LT$core..str..error..Utf8Error$u20$as$u20$core..fmt..Debug$GT$3fmt17hfda1867a639e93f2E"(ptr noalias noundef readonly align 8 dereferenceable(16) %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #9 {
 start:
-  ret void
+  %_7 = alloca [8 x i8], align 8
+  call void @llvm.lifetime.start.p0(i64 8, ptr nonnull %_7)
+  %0 = getelementptr inbounds nuw i8, ptr %self, i64 8
+  store ptr %0, ptr %_7, align 8
+  %_0 = call noundef zeroext i1 @_ZN4core3fmt9Formatter26debug_struct_field2_finish17h8d2c7621a9491ac0E(ptr noalias noundef nonnull align 8 dereferenceable(24) %f, ptr noalias noundef nonnull readonly align 1 @alloc_8e685ef482aec04a2d7a8ed5ef1228a3, i64 noundef 9, ptr noalias noundef nonnull readonly align 1 @alloc_f34017a1538f19bf68b6d6294eec0bb3, i64 noundef 11, ptr noundef nonnull align 1 %self, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.1, ptr noalias noundef nonnull readonly align 1 @alloc_91eca80c47235190e5fbed3d6d8be36c, i64 noundef 9, ptr noundef nonnull align 1 %_7, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.2)
+  call void @llvm.lifetime.end.p0(i64 8, ptr nonnull %_7)
+  ret i1 %_0
 }
 
 ; Function Attrs: nonlazybind uwtable
-declare noundef zeroext i1 @"_ZN64_$LT$core..str..error..Utf8Error$u20$as$u20$core..fmt..Debug$GT$3fmt17he5298eb5cbc8b1a7E"(ptr noalias noundef readonly align 8 dereferenceable(16), ptr noalias noundef align 8 dereferenceable(64)) unnamed_addr #0
+declare noundef zeroext i1 @_ZN4core3fmt9Formatter26debug_struct_field2_finish17h8d2c7621a9491ac0E(ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(32), ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(32)) unnamed_addr #3
 
 ; Function Attrs: nonlazybind uwtable
-define void @run(ptr noundef nonnull %the_house, i32 noundef %extra_bedrooms) unnamed_addr #0 {
+define internal noundef zeroext i1 @"_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17ha4a06f586ffbb0f9E"(ptr noalias nocapture noundef readonly align 8 dereferenceable(8) %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #3 {
 start:
-  tail call fastcc void @_ZN6driver3src6driver3run17h17e49771bd41990dE(ptr noalias noundef nonnull align 8 dereferenceable(16) %the_house, i32 noundef %extra_bedrooms)
+  %__self_0.i = alloca [8 x i8], align 8
+  %_3 = load ptr, ptr %self, align 8, !nonnull !7, !align !9, !noundef !7
+  tail call void @llvm.experimental.noalias.scope.decl(metadata !38)
+  %0 = load i8, ptr %_3, align 1, !range !41, !alias.scope !38, !noalias !42, !noundef !7
+  %1 = trunc nuw i8 %0 to i1
+  br i1 %1, label %bb2.i, label %bb3.i
+
+bb2.i:                                            ; preds = %start
+  %2 = getelementptr inbounds nuw i8, ptr %_3, i64 1
+  call void @llvm.lifetime.start.p0(i64 8, ptr nonnull %__self_0.i), !noalias !44
+  store ptr %2, ptr %__self_0.i, align 8, !noalias !44
+  %3 = call noundef zeroext i1 @_ZN4core3fmt9Formatter25debug_tuple_field1_finish17h06e6ddd30c2ebd96E(ptr noalias noundef nonnull align 8 dereferenceable(24) %f, ptr noalias noundef nonnull readonly align 1 @alloc_9535bf4c204f3eb9b19ec2c83e446e52, i64 noundef 4, ptr noundef nonnull align 1 %__self_0.i, ptr noalias noundef nonnull readonly align 8 dereferenceable(32) @vtable.3)
+  call void @llvm.lifetime.end.p0(i64 8, ptr nonnull %__self_0.i), !noalias !44
+  br label %"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E.exit"
+
+bb3.i:                                            ; preds = %start
+  %4 = tail call noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17hd73b1c183b3bd93cE(ptr noalias noundef nonnull align 8 dereferenceable(24) %f, ptr noalias noundef nonnull readonly align 1 @alloc_37d2e53432a03a1f90b3e7253015eaf9, i64 noundef 4), !noalias !38
+  br label %"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E.exit"
+
+"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E.exit": ; preds = %bb3.i, %bb2.i
+  %_0.sroa.0.0.in.i = phi i1 [ %3, %bb2.i ], [ %4, %bb3.i ]
+  ret i1 %_0.sroa.0.0.in.i
+}
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @_ZN4core3fmt9Formatter25debug_tuple_field1_finish17h06e6ddd30c2ebd96E(ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef, ptr noundef nonnull align 1, ptr noalias noundef readonly align 8 dereferenceable(32)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @_ZN4core3fmt9Formatter9write_str17hd73b1c183b3bd93cE(ptr noalias noundef align 8 dereferenceable(24), ptr noalias noundef nonnull readonly align 1, i64 noundef) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+define internal noundef zeroext i1 @"_ZN42_$LT$$RF$T$u20$as$u20$core..fmt..Debug$GT$3fmt17h339182b6a7489899E"(ptr noalias nocapture noundef readonly align 8 dereferenceable(8) %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #3 {
+start:
+  %_3 = load ptr, ptr %self, align 8, !nonnull !7, !align !9, !noundef !7
+  %0 = getelementptr inbounds nuw i8, ptr %f, i64 16
+  %_4.i = load i32, ptr %0, align 8, !alias.scope !45, !noalias !48, !noundef !7
+  %_3.i = and i32 %_4.i, 33554432
+  %1 = icmp eq i32 %_3.i, 0
+  br i1 %1, label %bb2.i, label %bb1.i
+
+bb2.i:                                            ; preds = %start
+  %_5.i = and i32 %_4.i, 67108864
+  %2 = icmp eq i32 %_5.i, 0
+  br i1 %2, label %bb4.i, label %bb3.i
+
+bb1.i:                                            ; preds = %start
+  %3 = tail call noundef zeroext i1 @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$u8$GT$3fmt17hd5376f5fe2747931E"(ptr noalias noundef nonnull readonly align 1 dereferenceable(1) %_3, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE.exit"
+
+bb4.i:                                            ; preds = %bb2.i
+  %4 = tail call noundef zeroext i1 @"_ZN4core3fmt3num3imp51_$LT$impl$u20$core..fmt..Display$u20$for$u20$u8$GT$3fmt17hae26382b57d249f0E"(ptr noalias noundef nonnull readonly align 1 dereferenceable(1) %_3, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE.exit"
+
+bb3.i:                                            ; preds = %bb2.i
+  %5 = tail call noundef zeroext i1 @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$u8$GT$3fmt17h4953bac0114a3019E"(ptr noalias noundef nonnull readonly align 1 dereferenceable(1) %_3, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE.exit"
+
+"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE.exit": ; preds = %bb3.i, %bb4.i, %bb1.i
+  %_0.sroa.0.0.in.i = phi i1 [ %4, %bb4.i ], [ %5, %bb3.i ], [ %3, %bb1.i ]
+  ret i1 %_0.sroa.0.0.in.i
+}
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$u8$GT$3fmt17hd5376f5fe2747931E"(ptr noalias noundef readonly align 1 dereferenceable(1), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num3imp51_$LT$impl$u20$core..fmt..Display$u20$for$u20$u8$GT$3fmt17hae26382b57d249f0E"(ptr noalias noundef readonly align 1 dereferenceable(1), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$u8$GT$3fmt17h4953bac0114a3019E"(ptr noalias noundef readonly align 1 dereferenceable(1), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: inlinehint nonlazybind uwtable
+define internal noundef zeroext i1 @"_ZN4core3fmt3num52_$LT$impl$u20$core..fmt..Debug$u20$for$u20$usize$GT$3fmt17h70962c073fb603c2E"(ptr noalias noundef readonly align 8 dereferenceable(8) %self, ptr noalias noundef align 8 dereferenceable(24) %f) unnamed_addr #9 {
+start:
+  %0 = getelementptr inbounds nuw i8, ptr %f, i64 16
+  %_4 = load i32, ptr %0, align 8, !noundef !7
+  %_3 = and i32 %_4, 33554432
+  %1 = icmp eq i32 %_3, 0
+  br i1 %1, label %bb2, label %bb1
+
+bb2:                                              ; preds = %start
+  %_5 = and i32 %_4, 67108864
+  %2 = icmp eq i32 %_5, 0
+  br i1 %2, label %bb4, label %bb3
+
+bb1:                                              ; preds = %start
+  %3 = tail call noundef zeroext i1 @"_ZN4core3fmt3num55_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$usize$GT$3fmt17hb64e8801cd278c70E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %self, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %bb6
+
+bb4:                                              ; preds = %bb2
+  %4 = tail call noundef zeroext i1 @"_ZN4core3fmt3num3imp54_$LT$impl$u20$core..fmt..Display$u20$for$u20$usize$GT$3fmt17h097c6035fce21c16E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %self, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %bb6
+
+bb3:                                              ; preds = %bb2
+  %5 = tail call noundef zeroext i1 @"_ZN4core3fmt3num55_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$usize$GT$3fmt17h86bd5d444bb64c39E"(ptr noalias noundef nonnull readonly align 8 dereferenceable(8) %self, ptr noalias noundef nonnull align 8 dereferenceable(24) %f)
+  br label %bb6
+
+bb6:                                              ; preds = %bb3, %bb4, %bb1
+  %_0.sroa.0.0.in = phi i1 [ %4, %bb4 ], [ %5, %bb3 ], [ %3, %bb1 ]
+  ret i1 %_0.sroa.0.0.in
+}
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num55_$LT$impl$u20$core..fmt..LowerHex$u20$for$u20$usize$GT$3fmt17hb64e8801cd278c70E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num3imp54_$LT$impl$u20$core..fmt..Display$u20$for$u20$usize$GT$3fmt17h097c6035fce21c16E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nonlazybind uwtable
+declare noundef zeroext i1 @"_ZN4core3fmt3num55_$LT$impl$u20$core..fmt..UpperHex$u20$for$u20$usize$GT$3fmt17h86bd5d444bb64c39E"(ptr noalias noundef readonly align 8 dereferenceable(8), ptr noalias noundef align 8 dereferenceable(24)) unnamed_addr #3
+
+; Function Attrs: nounwind nonlazybind uwtable
+define void @run(ptr noundef nonnull %the_house, i32 noundef %extra_bedrooms) unnamed_addr #0 personality ptr @rust_eh_personality {
+start:
+  invoke fastcc void @_ZN6driver3src6driver3run17h97e7f52add69a133E(ptr noalias noundef align 8 dereferenceable(16) %the_house, i32 noundef %extra_bedrooms)
+          to label %bb1 unwind label %terminate
+
+terminate:                                        ; preds = %start
+  %0 = landingpad { ptr, i32 }
+          filter [0 x ptr] zeroinitializer
+  tail call void @_ZN4core9panicking19panic_cannot_unwind17h3f6a3c7b3d314b56E() #11
+  unreachable
+
+bb1:                                              ; preds = %start
   ret void
 }
 
-attributes #0 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #1 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: write) }
+attributes #0 = { nounwind nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #1 = { mustprogress nofree nounwind nonlazybind willreturn memory(argmem: read) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
 attributes #2 = { nocallback nofree nosync nounwind willreturn memory(argmem: readwrite) }
-attributes #3 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
-attributes #4 = { nocallback nofree nounwind willreturn memory(argmem: readwrite) }
-attributes #5 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #6 = { inlinehint mustprogress nofree norecurse nosync nounwind nonlazybind willreturn memory(none) uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
-attributes #7 = { noreturn }
+attributes #3 = { nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #4 = { cold minsize noinline noreturn nounwind nonlazybind optsize uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #5 = { nocallback nofree nosync nounwind willreturn memory(inaccessiblemem: readwrite) }
+attributes #6 = { nocallback nofree nounwind willreturn memory(argmem: readwrite) }
+attributes #7 = { cold noinline noreturn nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #8 = { nocallback nofree nosync nounwind speculatable willreturn memory(none) }
+attributes #9 = { inlinehint nonlazybind uwtable "probe-stack"="inline-asm" "target-cpu"="x86-64" }
+attributes #10 = { nounwind }
+attributes #11 = { cold noreturn nounwind }
+attributes #12 = { noreturn }
 
-!llvm.module.flags = !{!0, !1}
+!llvm.ident = !{!0}
+!llvm.module.flags = !{!1, !2}
 
-!0 = !{i32 8, !"PIC Level", i32 2}
-!1 = !{i32 2, !"RtLibUseGOT", i32 1}
-!2 = !{!3}
-!3 = distinct !{!3, !4, !"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E: %self"}
-!4 = distinct !{!4, !"_ZN4core6result19Result$LT$T$C$E$GT$6expect17h38d2f8f80620b971E"}
-!5 = !{i64 0, i64 2}
-!6 = !{}
-!7 = !{i64 1}
-!8 = !{!9}
-!9 = distinct !{!9, !10, !"_ZN6driver3src6driver6driver17h98e8ba24abf7dd96E: %input.0"}
-!10 = distinct !{!10, !"_ZN6driver3src6driver6driver17h98e8ba24abf7dd96E"}
-!11 = !{!12}
-!12 = distinct !{!12, !13, !"_ZN6driver3src6driver9parse_val17ha73bd8f67194e04bE: %input.0"}
-!13 = distinct !{!13, !"_ZN6driver3src6driver9parse_val17ha73bd8f67194e04bE"}
-!14 = !{!12, !9}
-!15 = !{!16}
-!16 = distinct !{!16, !13, !"_ZN6driver3src6driver9parse_val17ha73bd8f67194e04bE: %val"}
-!17 = !{!18, !20, !22, !12, !9}
-!18 = distinct !{!18, !19, !"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E: %self.0"}
-!19 = distinct !{!19, !"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E"}
-!20 = distinct !{!20, !21, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$3get17h1ddea17ec99390eaE: %slice.0"}
-!21 = distinct !{!21, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$3get17h1ddea17ec99390eaE"}
-!22 = distinct !{!22, !23, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E: %slice.0"}
-!23 = distinct !{!23, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$5index17hf7cca2bc50785237E"}
-!24 = !{!25, !20, !22, !12, !9}
-!25 = distinct !{!25, !26, !"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E: %self.0"}
-!26 = distinct !{!26, !"_ZN4core3str21_$LT$impl$u20$str$GT$16is_char_boundary17h0d9ed69ee3a2c216E"}
-!27 = !{!12, !16, !9}
-!28 = !{i8 0, i8 2}
+!0 = !{!"rustc version 1.89.0-nightly (4d08223c0 2025-05-31)"}
+!1 = !{i32 8, !"PIC Level", i32 2}
+!2 = !{i32 2, !"RtLibUseGOT", i32 1}
+!3 = !{!4}
+!4 = distinct !{!4, !5, !"_ZN4core6result19Result$LT$T$C$E$GT$6expect17hf2c6b2de3892f9b7E: %self"}
+!5 = distinct !{!5, !"_ZN4core6result19Result$LT$T$C$E$GT$6expect17hf2c6b2de3892f9b7E"}
+!6 = !{i64 0, i64 2}
+!7 = !{}
+!8 = !{!"branch_weights", !"expected", i32 1, i32 2000}
+!9 = !{i64 1}
+!10 = !{!11}
+!11 = distinct !{!11, !12, !"_ZN6driver3src6driver6driver17h2c23777b7d0db7e7E: %input.0"}
+!12 = distinct !{!12, !"_ZN6driver3src6driver6driver17h2c23777b7d0db7e7E"}
+!13 = !{!14, !11}
+!14 = distinct !{!14, !15, !"_ZN6driver3src6driver9parse_val17ha8555453fc2552edE: %input.0"}
+!15 = distinct !{!15, !"_ZN6driver3src6driver9parse_val17ha8555453fc2552edE"}
+!16 = !{!17}
+!17 = distinct !{!17, !15, !"_ZN6driver3src6driver9parse_val17ha8555453fc2552edE: %val"}
+!18 = !{!19, !14, !11}
+!19 = distinct !{!19, !20, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$3get17h1d7727d32f072752E: %slice.0"}
+!20 = distinct !{!20, !"_ZN4core3str6traits108_$LT$impl$u20$core..slice..index..SliceIndex$LT$str$GT$$u20$for$u20$core..ops..range..Range$LT$usize$GT$$GT$3get17h1d7727d32f072752E"}
+!21 = !{!22, !14, !11}
+!22 = distinct !{!22, !23, !"_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h7fe3e74887e455a3E: %src.0"}
+!23 = distinct !{!23, !"_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h7fe3e74887e455a3E"}
+!24 = !{!25, !17}
+!25 = distinct !{!25, !23, !"_ZN4core3num21_$LT$impl$u20$i64$GT$16from_ascii_radix17h7fe3e74887e455a3E: %_0"}
+!26 = !{!27}
+!27 = distinct !{!27, !28, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E: %house"}
+!28 = distinct !{!28, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E"}
 !29 = !{!30}
-!30 = distinct !{!30, !31, !"_ZN4core3fmt9Arguments9new_const17h00a508d8cf4830ceE: argument 0"}
-!31 = distinct !{!31, !"_ZN4core3fmt9Arguments9new_const17h00a508d8cf4830ceE"}
+!30 = distinct !{!30, !31, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E: %house"}
+!31 = distinct !{!31, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E"}
 !32 = !{!33}
-!33 = distinct !{!33, !34, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E: %house"}
-!34 = distinct !{!34, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E"}
+!33 = distinct !{!33, !34, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E: %house"}
+!34 = distinct !{!34, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E"}
 !35 = !{!36}
-!36 = distinct !{!36, !37, !"_ZN6driver3src6driver9add_floor17he85eb5f3e469ae8cE: %house"}
-!37 = distinct !{!37, !"_ZN6driver3src6driver9add_floor17he85eb5f3e469ae8cE"}
+!36 = distinct !{!36, !37, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E: %house"}
+!37 = distinct !{!37, !"_ZN6driver3src6driver11print_house17h434d66910b1b4b16E"}
 !38 = !{!39}
-!39 = distinct !{!39, !40, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E: %house"}
-!40 = distinct !{!40, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E"}
-!41 = !{!42}
-!42 = distinct !{!42, !43, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E: %house"}
-!43 = distinct !{!43, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E"}
-!44 = !{!45}
-!45 = distinct !{!45, !46, !"_ZN6driver3src6driver12add_bedrooms17h372b766cc7aab3f2E: %house"}
-!46 = distinct !{!46, !"_ZN6driver3src6driver12add_bedrooms17h372b766cc7aab3f2E"}
-!47 = !{!48}
-!48 = distinct !{!48, !49, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E: %house"}
-!49 = distinct !{!49, !"_ZN6driver3src6driver11print_house17h03241215e1b223c9E"}
+!39 = distinct !{!39, !40, !"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E: %self"}
+!40 = distinct !{!40, !"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E"}
+!41 = !{i8 0, i8 2}
+!42 = !{!43}
+!43 = distinct !{!43, !40, !"_ZN66_$LT$core..option..Option$LT$T$GT$$u20$as$u20$core..fmt..Debug$GT$3fmt17h926f53430c2fdd54E: %f"}
+!44 = !{!39, !43}
+!45 = !{!46}
+!46 = distinct !{!46, !47, !"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE: %f"}
+!47 = distinct !{!47, !"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE"}
+!48 = !{!49}
+!49 = distinct !{!49, !47, !"_ZN4core3fmt3num49_$LT$impl$u20$core..fmt..Debug$u20$for$u20$u8$GT$3fmt17hf1b7d9efc52c483bE: %self"}

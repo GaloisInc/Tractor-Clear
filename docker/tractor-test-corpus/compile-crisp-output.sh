@@ -5,14 +5,18 @@ set -o nounset
 set -o pipefail
 set -x
 
-: "${LLVM_LINK:=llvm-link-21}"
-: "${LLVM_DIS:=llvm-dis-21}"
+: "${LLVM_LINK:=llvm-link-20}"
+: "${LLVM_DIS:=llvm-dis-20}"
 
 (
   echo "CRISP_LINKED_DIR: ${CRISP_LINKED_DIR}"
   echo "TARGET: ${TARGET}"
   echo "RUSTFLAGS: ${RUSTFLAGS}"
   echo "CARGO_BUILD_MODE: ${CARGO_BUILD_MODE}"
+
+  output_batch="$(basename "${PWD}")"
+  output_dir="${CRISP_LINKED_DIR}/${output_batch}"
+  mkdir -p "${output_dir}"
 
   for folder in *_lib/; do
     (
@@ -31,7 +35,7 @@ set -x
       # RUN sed -i 's/ dead_on_return//g' *.ll
       ${LLVM_LINK} *.ll -o linked.bc
       ${LLVM_DIS} linked.bc -o linked.ll
-      cp linked.ll ${CRISP_LINKED_DIR}/${lib}-linked.ll;
+      cp linked.ll "${output_dir}/${lib}-linked.ll";
       # Note: building the binary does not make sense for the libs, so it's annoying, would need
       # to inject some special main
       # echo "========== MINIFYING BITCODE ==========" &&
@@ -43,7 +47,7 @@ set -x
       # echo "========== DISASSEMBLING BITCODE ==========" &&
       # ${LLVM_DIS} opt.bc -o opt.ll &&
       # echo "========== COMPILING IR ==========" &&
-      # ${CLANG_BIN:-clang-21} opt.ll -o bin &&
+      # ${CLANG_BIN:-clang-20} opt.ll -o bin &&
       # echo "========== COPYING BINARY ==========" &&
       # cp bin ${CRISP_LINKED_DIR}/${lib}-bin;
     )
