@@ -71,7 +71,8 @@ RUN ln -s /rustc-wrapper.sh /usr/local/bin/rustc
 # crate, so that our mangling comes out exactly the same.
 # Having issues with this now, it complains that core was not compiled with the flag
 # ARG RUSTFLAGS_WRAPPER="--emit=llvm-ir,link -Zunstable-options -Cpanic=immediate-abort"
-ARG RUSTFLAGS="--emit=llvm-ir,link"
+# Include full debug information in the IR for crates, rebuilt std, and CRISP translations.
+ARG RUSTFLAGS="--emit=llvm-ir,link -C debuginfo=2"
 
 # Build one specific test with the cargo wrapper, so that we can extract the std bitcode.  This is
 # very slow, so we will only do it for one test, and reuse the std bitcode for all other tests.
